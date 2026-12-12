@@ -31,17 +31,19 @@ const portfolioContent = {
         "Image creation": [
           "FLUX.3 + FLUX.2 Image Workflows",
           "GPT Image 2.6 Flare + Sunburst",
-          "Nano Banana 2.1 + Gemini Image",
-          "Seedream 5.0 Flash + Pro"
+          "Nano Banana 3 / 2.1 + Gemini Image",
+          "Seedream 5.5 / 5.0 Flash + Pro",
+          "MiniMax H3 Image"
         ],
         "Editing & refinement": [
-          "Qwen Image Edit + LumiLayers",
+          "Seedream 5.5 Layers + LumiLayers",
           "Relighting + Material / Time-of-Day",
           "Magnific Precision Upscaler V2"
         ],
         "Video & 3D": [
           "Seedance 2.5 + Kling 4.0 / Omni",
           "WAN 3.0 + LTX-2.3 + Veo 3.1",
+          "Trellis 2 + Tripo H3.1 (Runway)",
           "Hunyuan3D + Marble Worlds"
         ],
         "Image analysis": [
@@ -67,6 +69,7 @@ const portfolioContent = {
         ],
         "Motion & performance": [
           "MiniMax H3 Max + HappyHorse 1.1",
+          "HappyWan",
           "Hailuo 3.0 + Gemini Omni Flash",
           "Act-Two Performance Transfer"
         ],
@@ -254,11 +257,12 @@ const portfolioContent = {
         "Image generation": [
           "FLUX.3 + FLUX.2 / Kontext",
           "GPT Image 2.6 Flare + Sunburst",
-          "Nano Banana 2.1 + Gemini Image",
-          "Seedream 5.0 Flash + Pro"
+          "Nano Banana 3 / 2.1 + Gemini Image",
+          "Seedream 5.5 / 5.0 Flash + Pro",
+          "MiniMax H3 Image"
         ],
         "Editing & vision": [
-          "Qwen Image Edit + LumiLayers",
+          "Seedream 5.5 Layers + LumiLayers",
           "SAM + Depth Anything",
           "Magnific Image + Video Upscalers"
         ],
@@ -266,10 +270,12 @@ const portfolioContent = {
           "Seedance 2.5 + Kling 4.0 / Omni",
           "WAN 3.0 + LTX-2.3 + Veo 3.1",
           "MiniMax H3 Max + HappyHorse 1.1",
+          "HappyWan",
           "Hailuo 3.0 + Gemini Omni Flash",
           "Aleph 2.0 + Act-Two"
         ],
         "3D & finishing": [
+          "Trellis 2 + Tripo H3.1 (Runway)",
           "Hunyuan3D + Marble",
           "FFmpeg Cut Assembly",
           "Runway Ruby HDR"
