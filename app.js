@@ -32,6 +32,12 @@ function stopReel() {
 
 function setActive(name, push = false) {
  if (!scenes.includes(name)) name = 'overview';
+ if (!projectReader.hidden && name !== 'projects') {
+  if (name === 'workspace' && projectReader.contains(workspaceLauncher)) {
+   readerScroll = readerBody.scrollTop;
+  }
+  closeReader(false);
+ }
  const previousScene = activeScene;
  const enteringWorkspace = name === 'workspace' && previousScene !== name;
  const leavingWorkspace = previousScene === 'workspace' && name !== previousScene;
@@ -84,8 +90,26 @@ main.addEventListener('keydown', event => {
  closeWorkspace();
 });
 document.querySelector('.skip-link').addEventListener('click', event => { event.preventDefault(); main.focus(); });
-window.addEventListener('hashchange', () => setActive(location.hash.slice(1).replace(/^panel-/, '')));
-window.addEventListener('popstate', () => setActive(location.hash.slice(1).replace(/^panel-/, '')));
+window.addEventListener('hashchange', () => {
+ if (history.state?.projectReader == null) setActive(location.hash.slice(1).replace(/^panel-/, ''));
+});
+window.addEventListener('popstate', event => {
+ if (!projectReader.hidden) {
+  closeReader();
+  return;
+ }
+ if (portfolioContent.lumify[event.state?.projectReader]) {
+  const returning = activeScene === 'workspace';
+  if (activeScene !== 'projects') setActive('projects');
+  openReader(event.state.projectReader);
+  if (returning) {
+   readerBody.scrollTop = readerScroll;
+   projectReader.querySelector('.reader-workspace').focus({preventScroll:true});
+  }
+  return;
+ }
+ setActive(location.hash.slice(1).replace(/^panel-/, ''));
+});
 document.getElementById('scenePrev').addEventListener('click', () => setActive(sections[(getSceneIndex() + sections.length - 1) % sections.length], true));
 document.getElementById('sceneNext').addEventListener('click', () => setActive(sections[(getSceneIndex() + 1) % sections.length], true));
 document.getElementById('year').textContent = new Date().getFullYear();
@@ -93,55 +117,43 @@ document.addEventListener('click', event => { if (!contactMenu.contains(event.ta
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && contactMenu.open) { contactMenu.open = false; contactMenu.querySelector('summary').focus(); } });
 contactMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => contactMenu.open = false));
 
-// Every original skill remains available within a focused discipline view.
-const disciplineDescriptions = [
- 'Shape images, motion, and worlds with guided model workflows. Model availability varies by workspace and provider connection.',
- 'Find the rhythm of a story. Bring image, sound, timing, and color together through editorial and finishing.',
- 'Build worlds that hold up to a closer look. Light, surface, sculpt, and assemble assets for real-time and production workflows.',
- 'Make experimentation repeatable. Connect model behavior, visual understanding, and reliable evaluation to creative workflows.',
- 'Keep the creative process connected. Coordinate jobs, assets, cost, and model capabilities without losing the artist’s decisions.',
- 'Give the creative work room to run. Design local and cloud inference around available hardware, predictable loading, and runtime health.',
- 'Carry a project from approved references to saved shots and a selected Cut. Review costs, compare takes, and keep selection in the artist’s hands.'
-];
-const disciplineIcons = ['wand-magic-sparkles','film','cube','brain','diagram-project','microchip','share-nodes'];
-const disciplineArtwork = {
-  1: ['video-post.webp', 'Smoked-glass cinema frames connected by a flowing amber ribbon of light'],
-  0: ['generative-vision.webp', 'Sculptural optical glass planes with cyan edges and warm refracted light'],
-  2: ['3d-real-time.webp', 'Faceted stone arch and smoked-glass sphere on sculptural stepped plinths'],
-  3: ['data-science.webp', 'Ordered glass rods form a wave around a warm amber sphere'],
-  4: ['pipeline-backend.webp', 'Connected glass modules carrying a warm light pulse through cyan channels'],
-  5: ['compute-ops.webp', 'Layered charcoal computing sculptures with glass spacers and an amber core'],
-  6: ['workflow-orchestration.webp', 'Translucent glass ribbons converge through a sculptural gate into one aligned path']
- };
-portfolioContent.skills.forEach((skill, index) => {
- const option = document.createElement('option'); option.value = index; option.textContent = skill.title; document.getElementById('disciplineSelect').append(option);
- const button = document.createElement('button');
- button.type = 'button'; button.dataset.discipline = index;
- button.style.setProperty('--discipline-art', `url("./assets/${disciplineArtwork[index][0]}")`);
- button.innerHTML = `<span class="discipline-index">0${index + 1}</span><i class="fa-solid fa-${disciplineIcons[index]}" aria-hidden="true"></i><span>${skill.title}</span><i class="fa-solid fa-chevron-right" aria-hidden="true"></i>`;
- button.addEventListener('click', () => showDiscipline(index));
- document.getElementById('disciplineNav').append(button);
-});
-document.getElementById('disciplineSelect').addEventListener('change', event => showDiscipline(Number(event.target.value)));
-function showDiscipline(index) {
- const art = document.querySelector('.discipline-art img');
-
- const [file, description] = disciplineArtwork[index] || ['cinematic-world.webp', 'Cinematic light and material study'];
- art.src = './assets/' + file;
- art.alt = description;
- document.getElementById('disciplineSelect').value = index;
- const skill = portfolioContent.skills[index];
- document.querySelectorAll('[data-discipline]').forEach(button => {
-  button.classList.toggle('is-active', Number(button.dataset.discipline) === index);
-  button.setAttribute('aria-pressed', String(Number(button.dataset.discipline) === index));
- });
- document.getElementById('disciplineKicker').textContent = `DISCIPLINE 0${index + 1} / 07`;
- document.getElementById('disciplineTitle').textContent = skill.title;
- document.getElementById('disciplineDescription').textContent = disciplineDescriptions[index];
- const list = document.getElementById('capabilityList'); list.replaceChildren();
- skill.items.forEach(item => { const li = document.createElement('li'); li.textContent = item; list.append(li); });
+// Native disclosures keep the overview and the full tool lists together.
+function createSummary(skill, tag) {
+ const summary = document.createElement(tag);
+ summary.className = 'skill-trigger';
+ const art = document.createElement('img');
+ art.src = './assets/' + skill.art;
+ art.alt = '';
+ const copy = document.createElement('span');
+ const title = document.createElement('strong');
+ title.textContent = skill.title;
+ const description = document.createElement('span');
+ description.textContent = skill.summary;
+ copy.append(title, description);
+ summary.append(art, copy);
+ return summary;
 }
-showDiscipline(0);
+function createDetailRow(skill) {
+ const row = document.createElement('details');
+ row.className = 'skill-row';
+ row.append(createSummary(skill, 'summary'));
+ const groups = document.createElement('dl');
+ for (const [label, tools] of Object.entries(skill.groups)) {
+  const term = document.createElement('dt');
+  const list = document.createElement('dd');
+  term.textContent = label;
+  list.textContent = tools.join('  ·  ');
+  groups.append(term, list);
+ }
+ row.append(groups);
+ row.addEventListener('toggle', () => {
+  if (row.open) row.scrollIntoView({block:'nearest'});
+ });
+ return row;
+}
+portfolioContent.skills.forEach(skill => {
+ document.getElementById(skill.category + 'Skills').append(createDetailRow(skill));
+});
 
 function renderReelPlacard(slot, reel) {
    const placard = document.createElement('div');
@@ -412,14 +424,79 @@ wireTabs('[data-project]', tab => {
  selectTab(tab);
  ['lumify','credits'].forEach(name => document.getElementById('project-' + name).hidden = name !== tab.dataset.project);
 });
-let detailGroup = 'Core workflows';
-function renderDetails() {
- const items = portfolioContent.groups[detailGroup];
- const list = document.getElementById('projectDetails'); list.replaceChildren();
- items.forEach(item => { const li = document.createElement('li'); li.textContent = item; list.append(li); });
+const projectDetails = document.getElementById('projectDetails');
+const projectReader = document.getElementById('projectReader');
+const readerBody = document.getElementById('readerBody');
+const readerGroups = document.getElementById('readerGroups');
+const overview = document.querySelectorAll('#project-lumify > .project-story, #project-lumify > .project-visual');
+let readerTrigger;
+let readerScroll = 0;
+function openReader(index) {
+ readerTrigger = projectDetails.children[index].querySelector('button');
+ readerTrigger.setAttribute('aria-expanded','true');
+ const section = portfolioContent.lumify[index];
+ document.getElementById('readerTitle').textContent = section.title;
+ document.getElementById('readerIntro').textContent = section.summary;
+ readerGroups.replaceChildren();
+ for (const [label, entries] of Object.entries(section.groups)) {
+  const group = document.createElement('section');
+  const heading = document.createElement('h3');
+  heading.textContent = label;
+  const list = document.createElement('ul');
+  for (const entry of entries) {
+   const item = document.createElement('li');
+   item.textContent = entry;
+   list.append(item);
+  }
+  group.append(heading, list);
+  readerGroups.append(group);
+ }
+ overview.forEach(part => part.hidden = true);
+ projectReader.hidden = false;
+ projectReader.querySelector('button').focus({preventScroll:true});
+ projectReader.querySelector('header').scrollIntoView({block:'nearest'});
+ readerBody.scrollTop = 0;
 }
-wireTabs('[data-detail]', tab => { selectTab(tab); detailGroup = tab.dataset.detail; document.getElementById('projectDetails').setAttribute('aria-labelledby', tab.id); renderDetails(); });
-renderDetails();
+portfolioContent.lumify.forEach((section, index) => {
+ const row = document.createElement('div');
+ row.className = 'skill-row';
+ const button = createSummary(section, 'button');
+ button.type = 'button';
+ button.setAttribute('aria-expanded', 'false');
+ button.setAttribute('aria-controls', 'projectReader');
+ button.addEventListener('click', () => {
+  openReader(index);
+  // Keep Back local to the reader, including in the offline preview.
+  try { history.pushState({projectReader:index}, ''); }
+  catch (error) { if (error.name !== 'SecurityError') throw error; }
+ });
+ row.append(button);
+ projectDetails.append(row);
+});
+function closeReader(restoreFocus = true) {
+ projectReader.hidden = true;
+ overview.forEach(part => part.hidden = false);
+ readerTrigger.setAttribute('aria-expanded','false');
+ if (restoreFocus) readerTrigger.focus();
+}
+function dismissReader() {
+ if (history.state?.projectReader != null) history.back();
+ else closeReader();
+}
+projectReader.querySelector('button').addEventListener('click', dismissReader);
+document.addEventListener('keydown', event => {
+ if (event.key === 'Escape' && !projectReader.hidden && !event.defaultPrevented) {
+  event.preventDefault();
+  dismissReader();
+ }
+});
+document.addEventListener('click', event => {
+ if (projectReader.hidden || projectDetails.contains(event.target) || projectReader.contains(event.target)) return;
+ if (event.target.closest('a,button,summary')) {
+  closeReader(false);
+  if (history.state?.projectReader != null) history.replaceState(null, '');
+ } else dismissReader();
+});
 portfolioContent.credits.forEach(credit => { const li = document.createElement('li'); li.textContent = credit; document.getElementById('creditList').append(li); });
 
 const resumeDialog = document.getElementById('resumeViewerDialog');

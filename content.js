@@ -1,177 +1,297 @@
 const portfolioContent = {
   "skills": [
     {
-      "title": "Generative and Vision",
-      "items": [
-        "FLUX.3 + FLUX.2 Image Workflows",
-        "GPT Image 2.6 Flare + Sunburst",
-        "Nano Banana 2.1 + Gemini Image",
-        "Qwen Image Edit + LumiLayers",
-        "Seedance 2.5 + Kling 4.0 / Omni",
-        "WAN 3.0 + LTX-2.3 + Veo 3.1",
-        "SAM Segmentation + Depth Anything",
-        "Vision Captioning + Reference Analysis",
-        "Relighting + Material / Time-of-Day",
-        "Magnific Precision Upscaler V2",
-        "Seedream 5.0 Flash + Pro",
-        "Hunyuan3D + Marble Worlds"
-      ]
+      "title": "3D & real-time environments",
+      "summary": "Build worlds, shape surfaces and light scenes in real time.",
+      "category": "craft",
+      "art": "3d-real-time.webp",
+      "groups": {
+        "Worldbuilding": [
+          "Unreal Engine",
+          "Worldbuilding",
+          "USD"
+        ],
+        "Modeling & effects": [
+          "Houdini",
+          "Blender",
+          "ZBrush"
+        ],
+        "Materials & lighting": [
+          "Substance Suite",
+          "Lookdev"
+        ]
+      }
     },
     {
-      "title": "Video and Post",
-      "items": [
-        "DaVinci",
-        "Premiere Pro",
-        "After Effects",
-        "Photoshop",
-        "Ableton Live",
-        "MiniMax H3 Max + HappyHorse 1.1",
-        "Hailuo 3.0 + Gemini Omni Flash",
-        "Aleph 2.0 Video Editing",
-        "Act-Two Performance Transfer",
-        "Magnific Video Upscaler",
-        "Runway Ruby HDR"
-      ]
+      "title": "Generative AI & image editing",
+      "summary": "Change the light, materials or time of day in a shot.",
+      "category": "craft",
+      "art": "generative-vision.webp",
+      "groups": {
+        "Image creation": [
+          "FLUX.3 + FLUX.2 Image Workflows",
+          "GPT Image 2.6 Flare + Sunburst",
+          "Nano Banana 2.1 + Gemini Image",
+          "Seedream 5.0 Flash + Pro"
+        ],
+        "Editing & refinement": [
+          "Qwen Image Edit + LumiLayers",
+          "Relighting + Material / Time-of-Day",
+          "Magnific Precision Upscaler V2"
+        ],
+        "Video & 3D": [
+          "Seedance 2.5 + Kling 4.0 / Omni",
+          "WAN 3.0 + LTX-2.3 + Veo 3.1",
+          "Hunyuan3D + Marble Worlds"
+        ],
+        "Image analysis": [
+          "SAM Segmentation + Depth Anything",
+          "Vision Captioning + Reference Analysis"
+        ]
+      }
     },
     {
-      "title": "3D and Real Time",
-      "items": [
-        "Unreal Engine",
-        "Houdini",
-        "Blender",
-        "USD",
-        "ZBrush",
-        "Substance Suite",
-        "Lookdev",
-        "Worldbuilding"
-      ]
+      "title": "Editing & post-production",
+      "summary": "Cut picture to sound, refine color and finish the sequence.",
+      "category": "craft",
+      "art": "video-post.webp",
+      "groups": {
+        "Editing & sound": [
+          "DaVinci",
+          "Premiere Pro",
+          "Ableton Live"
+        ],
+        "Compositing & design": [
+          "After Effects",
+          "Photoshop"
+        ],
+        "Motion & performance": [
+          "MiniMax H3 Max + HappyHorse 1.1",
+          "Hailuo 3.0 + Gemini Omni Flash",
+          "Act-Two Performance Transfer"
+        ],
+        "Finishing": [
+          "Aleph 2.0 Video Editing",
+          "Magnific Video Upscaler",
+          "Runway Ruby HDR"
+        ]
+      }
     },
     {
-      "title": "Data Science",
-      "items": [
-        "PyTorch + CUDA",
-        "Diffusers + Transformers",
-        "LoRA + PEFT Adapters",
-        "OpenCV + Kornia",
-        "Multimodal Vision Models",
-        "Model Input / Output Validation",
-        "Reference + Image Normalization",
-        "Reproducible Generation Metadata",
-        "Offline Regression + Contract Tests",
-        "Runtime Readiness Checks"
-      ]
+      "title": "Shot planning & direction",
+      "summary": "Plan camera moves, compare takes and choose the final cut.",
+      "category": "craft",
+      "art": "workflow-orchestration.webp",
+      "groups": {
+        "Planning": [
+          "Script Import + Project Setup",
+          "Approved Reference Libraries",
+          "Saved Shot + Camera Direction"
+        ],
+        "Shot creation": [
+          "Batch Still Setup + Cost Review",
+          "Shot Still + Video Generation",
+          "Explicit Starting-Frame Selection"
+        ],
+        "Review & handoff": [
+          "Retained Takes + Source Tracking",
+          "Generation Log + Approved Estimates",
+          "Revision-Aware Review + Handoff"
+        ],
+        "Editorial & audio": [
+          "Preview + Use in Cut Controls",
+          "Cut Timing + Video Export",
+          "Speech, Music + Sound Workflows"
+        ]
+      }
     },
     {
-      "title": "Pipeline and Backend",
-      "items": [
-        "Python + Flask APIs",
-        "Server-Controlled Provider Routing",
-        "Runway + fal.ai + World Labs",
-        "Durable Generation Claims",
-        "Async Jobs + Output Delivery",
-        "Reviewed Quotes + Charge Consent",
-        "Capability + Ownership Enforcement",
-        "SQLite Project + Run History",
-        "Revision-Checked Project Saves",
-        "Retained Assets + Source Lineage",
-        "Bounded Media + Export Pipelines"
-      ]
+      "title": "Production pipelines",
+      "summary": "Keep each shot connected to its sources, revisions and costs.",
+      "category": "tech",
+      "art": "pipeline-backend.webp",
+      "groups": {
+        "Connecting services": [
+          "Python + Flask APIs",
+          "Server-Controlled Provider Routing",
+          "Runway + fal.ai + World Labs"
+        ],
+        "Jobs & delivery": [
+          "Durable Generation Claims",
+          "Async Jobs + Output Delivery",
+          "Bounded Media + Export Pipelines"
+        ],
+        "Costs & access": [
+          "Reviewed Quotes + Charge Consent",
+          "Capability + Ownership Enforcement"
+        ],
+        "Project history": [
+          "SQLite Project + Run History",
+          "Revision-Checked Project Saves",
+          "Retained Assets + Source Lineage"
+        ]
+      }
     },
     {
-      "title": "Compute and Ops",
-      "items": [
-        "Local + Hosted Provider Runtimes",
-        "Deployment-Specific Capabilities",
-        "Docker + RunPod GPU Profiles",
-        "App + Sidecar Separation",
-        "On-Demand Model Loading",
-        "GPU Readiness + Memory Guards",
-        "Provider Health + Authentication Status",
-        "Job Recovery Without Blind Resubmission",
-        "Local FFmpeg Cut Rendering",
-        "Private Media Delivery"
-      ]
+      "title": "Machine learning & vision",
+      "summary": "Adapt models and test how they read reference images.",
+      "category": "tech",
+      "art": "data-science.webp",
+      "groups": {
+        "Model adaptation": [
+          "PyTorch + CUDA",
+          "Diffusers + Transformers",
+          "LoRA + PEFT Adapters"
+        ],
+        "Computer vision": [
+          "OpenCV + Kornia",
+          "Multimodal Vision Models",
+          "Reference + Image Normalization"
+        ],
+        "Testing & repeatability": [
+          "Model Input / Output Validation",
+          "Reproducible Generation Metadata",
+          "Offline Regression + Contract Tests",
+          "Runtime Readiness Checks"
+        ]
+      }
     },
     {
-      "title": "Workflow Orchestration",
-      "items": [
-        "Script Import + Project Setup",
-        "Approved Reference Libraries",
-        "Saved Shot + Camera Direction",
-        "Batch Still Setup + Cost Review",
-        "Shot Still + Video Generation",
-        "Retained Takes + Source Tracking",
-        "Explicit Starting-Frame Selection",
-        "Preview + Use in Cut Controls",
-        "Cut Timing + Video Export",
-        "Speech, Music + Sound Workflows",
-        "Generation Log + Approved Estimates",
-        "Revision-Aware Review + Handoff"
-      ]
+      "title": "GPU & cloud infrastructure",
+      "summary": "Run models on local or cloud GPUs and recover stalled jobs.",
+      "category": "tech",
+      "art": "compute-ops.webp",
+      "groups": {
+        "Deployment": [
+          "Local + Hosted Provider Runtimes",
+          "Deployment-Specific Capabilities",
+          "Docker + RunPod GPU Profiles",
+          "App + Sidecar Separation"
+        ],
+        "GPU resources": [
+          "On-Demand Model Loading",
+          "GPU Readiness + Memory Guards"
+        ],
+        "Health & recovery": [
+          "Provider Health + Authentication Status",
+          "Job Recovery Without Blind Resubmission"
+        ],
+        "Rendering & delivery": [
+          "Local FFmpeg Cut Rendering",
+          "Private Media Delivery"
+        ]
+      }
     }
   ],
-  "groups": {
-    "Core workflows": [
-      "Script Import + Saved Project Setup",
-      "Reference Library + Role Assignment",
-      "Image Generation + Guided Editing",
-      "Relighting, Material + Time-of-Day",
-      "Masks, Segmentation + Layering",
-      "Saved Shot + Camera Direction",
-      "Batch Still Setup + Quote Review",
-      "Shot Video from Approved Inputs",
-      "Retained Takes + Source-Still Tracking",
-      "Preview + Explicit Use in Cut",
-      "Cut Timing + Saved-Video Export",
-      "Speech, Music + Sound Workflows",
-      "Image-to-3D + World Generation",
-      "Generation History + Cost Estimates",
-      "Canvas Before / After Review",
-      "Reference Approval + Library Lock"
-    ],
-    "Stack": [
-      "Runway + fal.ai + World Labs",
-      "FLUX.3 + FLUX.2 / Kontext",
-      "GPT Image 2.6 Flare + Sunburst",
-      "Qwen Image Edit + LumiLayers",
-      "Nano Banana 2.1 + Gemini Image",
-      "Seedance 2.5 + Kling 4.0 / Omni",
-      "Seedream 5.0 Flash + Pro",
-      "SAM + Depth Anything",
-      "WAN 3.0 + LTX-2.3 + Veo 3.1",
-      "Python + Flask + SQLite",
-      "Hunyuan3D + Marble",
-      "FFmpeg Cut Assembly",
-      "PyTorch + Diffusers + Transformers",
-      "Durable Jobs + Retained Media",
-      "Server-Controlled Provider Routing",
-      "Reviewed Quotes + Credit Controls",
-      "Deployment Capability Policies",
-      "Revision + Source-Lineage Records",
-      "AI Toolkit",
-      "MiniMax H3 Max + HappyHorse 1.1",
-      "Hailuo 3.0 + Gemini Omni Flash",
-      "Aleph 2.0 + Act-Two",
-      "Magnific Image + Video Upscalers",
-      "Runway Ruby HDR"
-    ],
-    "Outcomes": [
-      "Review Costs Before Generating",
-      "Keep Creative Approval Explicit",
-      "Reuse Approved Visual References",
-      "Preserve Earlier Stills + Takes",
-      "Choose What Enters the Cut",
-      "Trace Takes to Their Starting Stills",
-      "Inspect Before / After Results",
-      "See Generation + Delivery Status",
-      "Track Approved Cost Estimates",
-      "Keep Preview Separate from Selection",
-      "Catch Unsupported Settings Early",
-      "Protect Saved Project Revisions",
-      "Assemble Selected Takes for Review",
-      "Retain Provider + Model Provenance"
-    ]
-  },
+  "lumify": [
+    {
+      "title": "From script to shot",
+      "summary": "Set the camera, shape the light and turn a still into motion.",
+      "art": "workflow-orchestration.webp",
+      "groups": {
+        "Script & references": [
+          "Script Import + Saved Project Setup",
+          "Reference Library + Role Assignment",
+          "Reference Approval + Library Lock"
+        ],
+        "Image editing": [
+          "Image Generation + Guided Editing",
+          "Relighting, Material + Time-of-Day",
+          "Masks, Segmentation + Layering",
+          "Canvas Before / After Review"
+        ],
+        "Shots & worlds": [
+          "Saved Shot + Camera Direction",
+          "Shot Video from Approved Inputs",
+          "Image-to-3D + World Generation"
+        ],
+        "Batch planning": [
+          "Batch Still Setup + Quote Review",
+          "Generation History + Cost Estimates"
+        ],
+        "Editing & sound": [
+          "Retained Takes + Source-Still Tracking",
+          "Preview + Explicit Use in Cut",
+          "Cut Timing + Saved-Video Export",
+          "Speech, Music + Sound Workflows"
+        ]
+      }
+    },
+    {
+      "title": "Artist review & approval",
+      "summary": "Check costs before generating and choose which takes enter the cut.",
+      "art": "video-post.webp",
+      "groups": {
+        "Cost & status": [
+          "Review Costs Before Generating",
+          "Track Approved Cost Estimates",
+          "See Generation + Delivery Status",
+          "Catch Unsupported Settings Early"
+        ],
+        "Visual review": [
+          "Reuse Approved Visual References",
+          "Inspect Before / After Results",
+          "Keep Creative Approval Explicit"
+        ],
+        "Take selection": [
+          "Keep Preview Separate from Selection",
+          "Choose What Enters the Cut",
+          "Assemble Selected Takes for Review"
+        ],
+        "History & sources": [
+          "Preserve Earlier Stills + Takes",
+          "Trace Takes to Their Starting Stills",
+          "Protect Saved Project Revisions",
+          "Retain Provider + Model Provenance"
+        ]
+      }
+    },
+    {
+      "title": "Technology behind Lumify",
+      "summary": "See which models and tools power image, video and 3D work.",
+      "art": "pipeline-backend.webp",
+      "groups": {
+        "Image generation": [
+          "FLUX.3 + FLUX.2 / Kontext",
+          "GPT Image 2.6 Flare + Sunburst",
+          "Nano Banana 2.1 + Gemini Image",
+          "Seedream 5.0 Flash + Pro"
+        ],
+        "Editing & vision": [
+          "Qwen Image Edit + LumiLayers",
+          "SAM + Depth Anything",
+          "Magnific Image + Video Upscalers"
+        ],
+        "Video & motion": [
+          "Seedance 2.5 + Kling 4.0 / Omni",
+          "WAN 3.0 + LTX-2.3 + Veo 3.1",
+          "MiniMax H3 Max + HappyHorse 1.1",
+          "Hailuo 3.0 + Gemini Omni Flash",
+          "Aleph 2.0 + Act-Two"
+        ],
+        "3D & finishing": [
+          "Hunyuan3D + Marble",
+          "FFmpeg Cut Assembly",
+          "Runway Ruby HDR"
+        ],
+        "Model providers": [
+          "Runway + fal.ai + World Labs",
+          "Server-Controlled Provider Routing",
+          "Deployment Capability Policies"
+        ],
+        "AI development": [
+          "PyTorch + Diffusers + Transformers",
+          "AI Toolkit"
+        ],
+        "Project data & costs": [
+          "Python + Flask + SQLite",
+          "Durable Jobs + Retained Media",
+          "Reviewed Quotes + Credit Controls",
+          "Revision + Source-Lineage Records"
+        ]
+      }
+    }
+  ],
   "credits": [
     "Trouble",
     "Trolls Holiday Special 2",
