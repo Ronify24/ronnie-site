@@ -2147,9 +2147,9 @@ body:has(.workspace-scene.is-maximized) { overflow:hidden; }
   padding:6px 7px 6px 22px;
   border-radius:100px;
   font:600 15px/1.2 var(--body);
-  letter-spacing:-.025em;
+  letter-spacing:-.01em;
   text-decoration:none;
-  color:#04242c;
+  color:#02141b;
   background:linear-gradient(112deg,#56a19e,#61a99b 58%,#80bdaa);
   box-shadow:inset 0 1px 0 #dafff959,0 6px 16px #0002;
 }
