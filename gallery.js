@@ -15,6 +15,36 @@
         const galleryFrame = document.getElementById("lumifyGalleryFrame");
         const galleryCount = document.getElementById("lumifyGalleryCount");
         const galleryThumbs = document.getElementById("lumifyGalleryThumbs");
+        const galleryJump = document.getElementById("galleryJump");
+        const galleryCaption = document.getElementById("galleryCaption");
+        const galleryCompact = matchMedia("(max-width: 679px), (max-width: 999px) and (max-height: 540px) and (orientation: landscape)");
+        const galleryFooter = galleryPanel.querySelector(".lumify-gallery-footer");
+        const galleryFigure = galleryImage.parentElement;
+        const galleryViews = {
+            Workspace: ["Canvas", "Shape the light, color and mood of an image while keeping the original within reach."],
+            Shots: ["Shots", "Set the camera direction and compare different takes of a shot."],
+            Cut: ["The cut", "Choose which takes enter the edit and preview the timing of the sequence."],
+            Assets: ["Assets", "Organize the images and materials you’ll reuse across shots."],
+            Reference: ["References", "Choose the visual references that keep characters and locations consistent."],
+            Audio: ["Sound", "Review dialogue, music and sound effects against the picture."],
+            Batch: ["Batch planning", "Select several shots and check the cost before generating stills."],
+            "Director Desk": ["Director’s desk", "Plan the framing, action and camera movement for a scene."],
+            GShaded: ["3D layout", "Check the staging in a gray 3D scene before exploring light and materials."],
+            Layers: ["Layers", "Move a musician independently while the rest of the scene stays in place."]
+        };
+        function mobileView(item) {
+            return galleryVersion === "v2" && Object.hasOwn(galleryViews, item.name)
+                ? galleryViews[item.name] : [galleryVersion === "v1" ? "Original view" : item.name, ""];
+        }
+        function positionGalleryNav() {
+            if (galleryCompact.matches) {
+                galleryFooter.prepend(galleryPrev);
+                galleryFooter.append(galleryNext);
+            } else {
+                galleryFigure.append(galleryPrev, galleryNext);
+            }
+            updateGalleryImageToggle();
+        }
         const gallerySiteChrome = document.querySelectorAll(".site-header, .site-footer, .skip-link");
         let galleryFiles = window.lumifyGalleryFiles || [];
         let galleryManifestRequest;
@@ -122,7 +152,7 @@
         function updateGalleryImageToggle() {
             const maximized = galleryPanel.classList.contains("is-maximized");
             const imageReady = galleryImage.complete && galleryImage.naturalWidth > 0;
-            galleryImageToggle.hidden = !maximized && !(imageReady && galleryPhoneLandscape.matches);
+            galleryImageToggle.hidden = !maximized && !(imageReady && galleryCompact.matches);
             galleryImageToggle.setAttribute("aria-expanded", String(!galleryChrome.hidden));
             galleryImageToggle.setAttribute("aria-label", !maximized ? "View image fullscreen" :
                 galleryChrome.hidden ? "Show gallery controls" : "Hide gallery controls");
@@ -177,7 +207,9 @@
 
         function renderGalleryThumbs() {
             galleryThumbs.innerHTML = "";
+            galleryJump.replaceChildren();
             galleryItems.forEach((item, index) => {
+                galleryJump.add(new Option(String(index + 1).padStart(2, "0") + "   " + mobileView(item)[0], index));
                 const button = document.createElement("button");
                 button.type = "button";
                 button.className = "lumify-gallery-thumb";
@@ -217,6 +249,8 @@
             galleryImage.alt = `Lumify ${galleryVersion.toUpperCase()} ${item.name || "creative platform interface"}, gallery view ${galleryCurrent + 1} of ${galleryItems.length}`;
             updateGalleryImageToggle();
             galleryFrame.textContent = item.name;
+            galleryJump.selectedIndex = galleryCurrent;
+            [document.getElementById("galleryViewName").textContent, galleryCaption.textContent] = mobileView(item);
             galleryCount.textContent = `${String(galleryCurrent + 1).padStart(2, "0")} / ${String(galleryItems.length).padStart(2, "0")}`;
             galleryEmpty.hidden = true;
             galleryPrev.disabled = galleryItems.length < 2;
@@ -240,6 +274,8 @@
             galleryItems = items;
             if (!items.length) {
                 galleryThumbs.innerHTML = "";
+                galleryJump.replaceChildren();
+                galleryCaption.textContent = "";
                 galleryImage.removeAttribute("src");
                 updateGalleryImageToggle();
                 galleryFrame.textContent = "Interface screenshots";
@@ -288,7 +324,7 @@
                 if (galleryPhoneLandscape.matches) resetGalleryZoom();
                 setGalleryControlsHidden(true);
             } else {
-                setGalleryMaximized(true, true);
+                setGalleryMaximized(true, galleryPhoneLandscape.matches);
             }
             if (galleryPhoneLandscape.matches && document.fullscreenEnabled && !document.fullscreenElement) {
                 galleryWindow.requestFullscreen({ navigationUI: "hide" }).catch(() => { /* Keep the viewport-sized viewer. */ });
@@ -305,6 +341,12 @@
         });
         galleryViewport?.addEventListener("resize", fitGalleryViewport);
         galleryViewport?.addEventListener("scroll", fitGalleryViewport);
+        positionGalleryNav();
+        galleryCompact.addEventListener("change", positionGalleryNav);
+        galleryJump.addEventListener("change", () => {
+            galleryCurrent = galleryJump.selectedIndex;
+            renderGalleryImage();
+        });
         galleryPrev.addEventListener("click", () => cycleGallery(-1));
         galleryNext.addEventListener("click", () => cycleGallery(1));
 
@@ -316,6 +358,7 @@
         });
 
         galleryPanel.addEventListener("keydown", (event) => {
+            if (event.target === galleryJump) return;
             if (event.key === "ArrowLeft") {
                 event.preventDefault();
                 cycleGallery(-1);

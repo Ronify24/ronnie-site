@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 <link rel="preload" href="./assets/tidal-vault.webp" as="image">
-<link href="./styles.css?v=20261212-bulb-glow" rel="stylesheet">
-<script src="./content.js?v=20261212-layers-3d" defer></script><script src="./gallery/local-manifest.js?v=20261128-webp" defer></script><script src="./gallery.js?v=20261128-webp" defer></script><script src="./app.js?v=20261212-entries" defer></script>
+<link href="./styles.css?v=20261212-workspace" rel="stylesheet">
+<script src="./content.js?v=20261212-layers-3d" defer></script><script src="./gallery/local-manifest.js?v=20261128-webp" defer></script><script src="./gallery.js?v=20261212-workspace" defer></script><script src="./app.js?v=20261212-entries" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -102,14 +102,14 @@
          <header class="lumify-gallery-header">
              <div class="lumify-gallery-titleblock">
                  <a class="workspace-projects" href="#projects" data-tab="projects"><span aria-hidden="true">←</span> Projects</a>
-                 <h1 id="lumifyGalleryTitle">Explore <em>Lumify Workspace</em></h1>
+                 <h1 id="lumifyGalleryTitle"><span>Explore </span><em>Lumify Workspace</em></h1>
              </div>
              <div class="lumify-gallery-chrome" id="lumifyGalleryChrome" role="group" aria-label="Workspace controls">
                  <button id="lumifyGalleryMaximize" type="button" aria-label="View image fullscreen" aria-pressed="false" title="View image fullscreen">
                      <span class="gallery-control-icon" aria-hidden="true">⛶</span>
                  </button>
                  <button id="lumifyGalleryClose" type="button" aria-label="Close workspace" title="Close workspace">
-                     <span class="gallery-control-icon" aria-hidden="true">×</span> Close
+                     <span class="gallery-control-icon" aria-hidden="true">×</span> <span>Close</span>
                  </button>
              </div>
          </header>
@@ -138,11 +138,16 @@
 
          <footer class="lumify-gallery-footer">
              <div class="lumify-gallery-progress">
+                 <label class="gallery-picker">
+                     <span id="galleryViewName" aria-hidden="true"></span>
+                     <select id="galleryJump" aria-label="Choose a workspace view"></select>
+                 </label>
                  <span id="lumifyGalleryFrame">Interface screenshots</span>
                  <strong id="lumifyGalleryCount" aria-live="polite">— / —</strong>
              </div>
              <div class="lumify-gallery-thumbs" id="lumifyGalleryThumbs" role="group" aria-label="Choose a gallery image"></div>
              <p class="lumify-gallery-hint"><kbd aria-label="Left arrow key">←</kbd> <kbd aria-label="Right arrow key">→</kbd> Cycle&nbsp;&nbsp;·&nbsp;&nbsp;<kbd>Esc</kbd> Close</p>
+             <p id="galleryCaption" class="gallery-caption"></p>
          </footer>
          <div class="gallery-tools">
              <div class="gallery-versions" role="group" aria-label="Gallery version">
