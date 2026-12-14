@@ -60,13 +60,12 @@ def footer(page):
  c.showPage()
 def lumify(y):
  y=role('Co-Founder & Chief Creative Technology Officer','Lumify AI','2024 – Present',y)
- y=bullet('Lead product strategy, creative direction and UX design for a browser-based workspace where artists create images, direct video shots and build 3D worlds.',y)
- y=bullet('Designed controls that let artists relight a scene, change a surface or shift the time of day, then compare the result with the original frame.',y)
- y=bullet('Built a side-by-side take viewer so artists can compare versions of a shot without changing the edit. Each take stays linked to its starting frame.',y)
+ y=bullet('Lead product strategy, creative direction and UX design for Lumify, a generative AI platform that connects image creation, video production and 3D world building in one workspace.',y)
+ y=bullet('Translated look development and cinematography practices into controls for lighting, materials and camera direction, giving artists a consistent way to shape shots across AI models.',y)
+ y=bullet('Integrated Runway, fal.ai and World Labs through a shared JavaScript interface and Python/Flask services that preserve project history across providers.',y)
+ y=bullet('Built a non-destructive production workflow that traces each take back to its source and keeps experimental revisions separate from the approved edit.',y)
  if full:
-  y=bullet('Designed a shared reference library so artists can approve a visual direction, lock the source material and reuse it across shots.',y)
-  y=bullet('Added a cost preview and approval step before artists submit a batch of shots. Built recovery controls so teams can check interrupted jobs before paying for another run.',y)
- y=bullet('Built the JavaScript interface and Python/Flask services that connect Runway, fal.ai and World Labs to a single project history.',y)
+  y=bullet('Built cost approval and job recovery into batch processing so production teams can review expenses before generation and check interrupted jobs before resubmitting work.',y)
  return y
 def dream(y):
  y=role('Department Chair  /  Look Development Supervisor  /  Environment Surfacing Lead','DreamWorks Animation','2010 – 2021',y)
@@ -106,8 +105,11 @@ def first():
  footer(1)
 def second():
  txt('Ronnie Cleland',L,737,21,'Display');txt('Creative Technology  /  AI Product Design',R,738,10.5,'Bold',teal,True);rule(720)
- y=section('Selected product design work at Lumify',701)
- for name,s in [('Directing a sequence','Connected script import to shot planning. Artists can assign visual references, save camera direction and choose the starting frame for each take.'),('Reviewing the edit','Connected shot selection to a timeline where artists adjust timing, add speech, music and sound, and export a review cut with FFmpeg.'),('Integrating new models','Designed controls around the capabilities of each model, from layered image edits in Seedream 5.5 to 3D mesh generation with Trellis 2 and Tripo H3.1.')]:
+ y=section('Lumify product architecture',701)
+ for name,s in [
+ ('Creative continuity','Designed a shared reference library that links approved artwork to individual shots. Artists can establish a consistent look across a sequence while varying the staging of each shot.'),
+ ('Model integration','Mapped the capabilities of different AI models to familiar creative tasks, from editing individual image layers with Seedream 5.5 to building 3D meshes with Trellis 2 and Tripo H3.1.'),
+ ('Editorial pipeline','Connected shot review to a timeline where artists sequence approved takes, refine timing and add dialogue and sound. Integrated FFmpeg to assemble and export review cuts.')]:
   y=para('<b>'+name+'</b> &nbsp; '+s,y,11,15)-11
  y=section('Additional studio experience',y-10)
  for org,title,dates,s in [
