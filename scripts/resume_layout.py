@@ -69,16 +69,16 @@ def lumify(y):
  return y
 def dream(y):
  y=role('Department Chair  /  Look Development Supervisor  /  Environment Surfacing Lead','DreamWorks Animation','2010 – 2021',y)
- y=bullet('Led artists in defining the look of animated environments, translating the art director’s vision into color, texture and the way surfaces respond to light.',y)
+ y=bullet('Led environment look development and surfacing for animated features, translating art direction into decisions about color, texture and how materials respond to light.',y)
  if full:
-  y=bullet('Guided shot reviews and adjusted surfacing priorities as story changes and deadlines reshaped production.',y)
+  y=bullet('Guided shot reviews and set surfacing priorities to maintain visual continuity as sequences evolved.',y)
  y=para('<b>Selected credits</b> &nbsp; How to Train Your Dragon: The Hidden World, The Croods: A New Age, Kung Fu Panda 3, The Boss Baby and Puss in Boots.',y-1,10.3,14,x=L+14,color=muted)
  return y
 def recent(y):
  y=compact('FableLight Studios','Digital Innovation','2023 – 2024',y)
- y=para('Collaborated with artists on tools for developing story ideas and visual concepts.',y)-11
+ y=para('Co-designed tools and workflows with artists to turn early story ideas into visual concepts.',y)-11
  y=compact('Spire Animation','Unreal Look Development Designer','2021 – 2023',y)
- return para('Developed the look of Trouble in Unreal Engine and Substance with the previsualization team.',y)
+ return para('Built environments for Trouble in Unreal Engine and Substance for real-time shot planning.',y)
 def tools(y):
  y=section('Technical skills',y)
  y=para('<b>Art &amp; design</b> &nbsp; Look development, interaction design, Unreal Engine, Substance, Maya, Photoshop',y)-4
@@ -100,7 +100,7 @@ def first():
  else:
   y=section('Real-time production',y-20)
   y=role('Unreal Look Development Designer','Spire Animation','2021 – 2023',y)
-  y=para('Created environments for Trouble with the previsualization team. Used Unreal Engine and Substance to explore how materials and lighting would read on camera in real time.',y)
+  y=para('Developed environments for Trouble with the previsualization team, refining materials in Substance and using Unreal Engine to review lighting changes in real time.',y)
  print(full,'p1 bottom',y)
  footer(1)
 def second():
@@ -113,12 +113,12 @@ def second():
   y=para('<b>'+name+'</b> &nbsp; '+s,y,11,15)-11
  y=section('Additional studio experience',y-10)
  for org,title,dates,s in [
- ('FableLight Studios','Digital Innovation','2023 – 2024','Collaborated with artists on tools for developing story ideas and visual concepts.'),
- ('Asylum VFX','Texture Artist','2008 – 2010','Created textures for The Curious Case of Benjamin Button, The Sorcerer’s Apprentice, Prince of Persia and commercial projects.'),
- ('Rhythm & Hues','Texture TD','2008 – 2009','Served as a primary texture artist on Land of the Lost, Night at the Museum 2 and Cirque du Freak.'),
- ('Gentle Giant','Next-Generation Character Development','2007 – 2008','Refined scanned characters and creatures for film and toys. Created game art for Golden Axe: Beast Rider.'),
- ('Look FX','Matte Painter & Rotoscope Artist','2006','Painted environments for a NASA simulation ride and contributed rotoscoping to Pirates of the Caribbean: Dead Man’s Chest, Rocky Balboa and The Nightmare Before Christmas.'),
- ('Sony Pictures Imageworks','Dust-Busting Roto Artist','2005','Cleaned up film frames on Ghost Rider and trained in Maya and studio production workflows.')]:
+ ('FableLight Studios','Digital Innovation','2023 – 2024','Co-designed tools and workflows with artists to turn early story ideas into visual concepts.'),
+ ('Asylum VFX','Texture Artist','2008 – 2010','Textured assets for The Curious Case of Benjamin Button, The Sorcerer’s Apprentice, Prince of Persia and a Verizon Droid commercial.'),
+ ('Rhythm & Hues','Texture TD','2008 – 2009','Primary texture artist for Land of the Lost, Night at the Museum 2 and Cirque du Freak.'),
+ ('Gentle Giant','Next-Generation Character Development','2007 – 2008','Refined the surfaces of scanned characters and creatures for film and toys. Created game art for Golden Axe: Beast Rider.'),
+ ('Look FX','Matte Painter & Rotoscope Artist','2006','Created matte paintings for a NASA simulation ride and rotoscoped shots for Pirates of the Caribbean: Dead Man’s Chest, Rocky Balboa and The Nightmare Before Christmas.'),
+ ('Sony Pictures Imageworks','Dust-Busting Roto Artist','2005','Removed dust and film artifacts from Ghost Rider footage. Trained in Maya and the studio’s VFX pipeline.')]:
   y=compact(org,title,dates,y);y=para(s,y,10.6,14.5)-12
  y=tools(y-5)
  y=section('Education',y-16)
