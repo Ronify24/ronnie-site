@@ -1,50 +1,52 @@
 main:has(#frame[data-project=hermes]) h1{font-size:min(4.48vw,8.4dvh)}
 #frame[data-project=hermes]{container-name:hermesMonitor}
 #frame[data-project=hermes] #stage{container-type:size;background:#0c161f;box-shadow:0 16px 60px #0005,inset 0 0 0 1px #b7e8ff30;flex:none}
-#hermesStudy{position:absolute;inset:0;display:grid;padding:0 1.45cqw 1.55cqw;grid-template-columns:72% 25%;column-gap:3%;grid-template-rows:6.5cqw auto 1fr 9cqw;font:600 1.6cqw/1.2 Arial;user-select:none}
+#hermesStudy{position:absolute;inset:0;display:grid;grid-template-columns:1fr 19.5%;grid-template-rows:7cqw minmax(0,1fr) 5.5cqw;column-gap:1.6cqw;padding:0 1.65cqw;font:600 1.76cqw/1.2 Arial;user-select:none}
 #hermesHead,#hermesHead strong,#hermesModes,#hermesTransport,#hermesChapters{display:flex;align-items:center}
 #hermesHead{grid-column:1/-1;justify-content:space-between}
 #hermesHead strong{font-size:1.24em;gap:.45em}
 #hermesHead img{width:1.42em}
-#hermesHead span{font-size:.75em;color:#a9bfc9;font-weight:500;border-left:1px solid #405361;margin-left:.33em;padding-left:1em}
 #hermesModes{gap:.4em}
-#hermesModes button{border-radius:.38em;padding:.56em .83em;border:1px solid #324351;font-size:.95em}
+#hermesModes button{border-radius:.38em;padding:.55em .78em;border:1px solid #324351;font-size:.95em}
 #hermesModes [aria-pressed=true]{background:#1e3e43;border-color:#70ccc2;color:#b8fff6}
-#hermesGate{position:relative;aspect-ratio:16/9;border-radius:.56em;overflow:hidden;background:#030a0d;align-self:center;isolation:isolate}
-#hermesGate img,#hermesWipe,#hermesLinks{position:absolute;inset:0;width:100%;height:100%}
-#hermesAfter{clip-path:inset(0 calc(100% - var(--reveal)) 0 0)}
-#hermesDivider{display:none;position:absolute;left:var(--reveal);height:100%;border-left:2px solid var(--mint);filter:drop-shadow(0 0 3px #05080477)}
+#hermesBoard{grid-column:1/-1;grid-row:2/-1;display:grid;grid-template-rows:minmax(0,1fr) 5.5cqw;justify-items:center}
+#hermesGrid{display:grid;width:min(100%,85cqw);grid-template-columns:repeat(2,1fr);gap:1cqw;align-self:center}
+:is(#hermesGrid,#hermesStrip) button{position:relative;aspect-ratio:16/9;border-radius:.52em;overflow:hidden}
+:is(#hermesGrid,#hermesStrip) button:is(:hover,[aria-pressed=true]){outline:2px solid var(--mint);outline-offset:1px}
+:is(#hermesGrid,#hermesStrip,#hermesGate) img,#hermesWipe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hermesGrid img+img,#hermesAfter{clip-path:inset(0 calc(100% - var(--night)) 0 0)}
+#hermesGrid span,#hermesStrip span,#hermesNote{position:absolute;left:4%;bottom:6%;background:#031014cf;color:white;padding:.3em .44em;font-size:.94em;border-radius:.32em;pointer-events:none}
+#hermesFollow,#hermesAll{color:var(--mint);padding:.4em .8em;place-self:center}
+#hermesFollow:hover,#hermesAll:hover{color:white}
+#hermesAll{grid-column:1/-1}
+#hermesStrip{display:grid;align-content:space-between;padding:.9cqw 0}
+#hermesStrip button{width:100%;opacity:.65;transition:opacity .25s}
+#hermesStrip button:is([aria-pressed=true],:hover){opacity:1}
+#hermesStrip span{font-size:.88em}
+#hermesGate{position:relative;align-self:center;aspect-ratio:16/9;border-radius:.56em;overflow:hidden;background:#030a0d;isolation:isolate}
+#hermesNote{left:2%;bottom:3%;padding:.5em .72em;white-space:pre}
+#hermesDivider{display:none;position:absolute;left:var(--night);height:100%;border-left:2px solid var(--mint);filter:drop-shadow(0 0 3px #05080477)}
 .split #hermesDivider{display:block}
 #hermesDivider:before{content:"↔";position:absolute;top:50%;transform:translate(-52%,-50%);border-radius:50%;border:1px solid var(--mint);background:#08191ddd;display:grid;place-items:center;font-size:1.22em;width:1.9em;aspect-ratio:1}
 #hermesWipe{margin:0;appearance:none;cursor:ew-resize;opacity:0;touch-action:pan-y}
 #hermesWipe::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
 #hermesGate:has(:focus-visible){outline:2px solid white;outline-offset:2px}
-#hermesNote,#hermesStrip span{position:absolute;left:2%;bottom:3%;padding:.5em .72em;font-size:.94em;font-weight:600;background:#061216d9;border-radius:.36em;pointer-events:none;white-space:pre}
-#hermesRail,#hermesRefs{display:flex;flex-direction:column;justify-content:space-between}
-#hermesRail{padding:.7cqw 0;gap:1.35cqw}
-#hermesRail strong{font-size:1.32em;letter-spacing:-.018em}
-#hermesRefs{flex:1;gap:1.1cqw}
-#hermesRefs button{flex:1;display:grid;grid-template-columns:7cqw auto;column-gap:1.05cqw;align-content:center;text-align:left;border:1px solid #283a47;border-radius:.6em;padding:.62cqw;background:#14212c;transition:background .3s,border-color .3s}
-#hermesRefs button:is([aria-pressed=true],:hover){background:#163438;border-color:#62f5df}
-#hermesRefs button>span:first-child{grid-row:span 2;aspect-ratio:1;overflow:hidden;position:relative;border-radius:.4em}
-#hermesRefs img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;transform:scale(2.2)}
-#hermesRefs button:first-child img{object-position:0 50%;transform-origin:12% 38%}
-#hermesRefs button:nth-child(2) img{object-position:65% 50%;transform-origin:69% 61%;transform:scale(3.5)}
-#hermesRefs button:nth-child(3) img{object-position:left;transform-origin:0 15%;transform:scale(1.55)}
-#hermesRefs b{align-self:end;font-size:1.1em;margin-bottom:.25em}
-#hermesRefs span:last-child{font-size:.91em;color:#c3d6dc;font-weight:500}
-#hermesReference{font-size:.95em;color:var(--mint);align-self:start;padding-block:.26em}
-#hermesReference:hover{color:white}
-#hermesLinks{pointer-events:none;fill:none;stroke:#6cfce2;stroke-width:1.45;stroke-linejoin:round}
-#hermesLinks path{opacity:.5;stroke-dasharray:1;animation:traceReference .48s ease-out}
-#hermesLinks .selected{opacity:1;stroke-width:2}
-@keyframes traceReference{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-#hermesStrip{grid-column:1/-1;grid-row:4;display:grid;grid-template-columns:repeat(6,1fr);gap:1.05cqw}
-#hermesStrip button{position:relative;border-radius:.4em;transition:opacity .32s;opacity:.48}
-#hermesStrip button:is(.linked,:hover){opacity:1;box-shadow:0 0 0 1px #65d4c98a}
-#hermesStrip [aria-pressed=true]{outline:2px solid var(--mint);outline-offset:2px}
-#hermesStrip img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;border-radius:inherit}
-#hermesStrip span{font-size:.89em;padding:.23em .42em;left:4%;bottom:7%}
+
+/* Keep the original Shots workspace and replace its old brief with the four-shot direction. */
+#hermesDesk{position:absolute;inset:0;overflow:hidden;border-radius:10px;background:#081218}
+#hermesScreen{position:absolute;width:100%;aspect-ratio:1600/982;top:50%;transform:translateY(-50%)}
+#hermesScreen img{display:block;width:100%;height:auto}
+#hermesScreen:after{content:'';position:absolute;inset:42% 1.8% 18% 65.8%;background:#0b202b;border-radius:.5em}
+#hermesCompose{position:absolute;right:3%;top:50%;width:47%;padding:2cqw;transform-origin:90% 80%;transform:translateY(-45%) scale(calc(.93 + .07 * var(--lift)));background:linear-gradient(120deg,#102933,#0b1922);border:1px solid #69c6ca;border-radius:1.3cqw;box-shadow:0 1.8cqw 5cqw #000c,0 0 0 125cqw #020b1038;font:500 1.8cqw/1.35 Arial}
+#hermesCompose strong{display:flex;align-items:center;gap:.48em;font-size:1.22em;margin-bottom:.9em}
+#hermesCompose strong span{margin-left:auto;color:#b1cacd;font:500 .78em Arial}
+#hermesCompose img{width:1.45em}
+#hermesPrompt{background:#091e27;box-shadow:0 0 0 .18cqw #8ae7e9,inset 0 0 0 .3cqw #0f4753;border-radius:.6em;margin:.55em 0 1em;padding:.8em;height:7.6em;font-size:1.11em;line-height:1.38}
+#hermesPrompt i{border-right:.11em solid var(--mint)}
+#hermesDraft{background:linear-gradient(110deg,#126478,#17537a);display:flex;align-items:center;gap:.48em;padding:.72em .92em;border:1px solid #71cfd7;border-radius:.5em;font-weight:bold}
+#hermesDraft svg{width:1.1em}
+#hermesCompose.drafted #hermesDraft,#hermesDraft:hover{color:#041219;background:var(--mint);box-shadow:0 0 2cqw #62f5df4d}
+
 #hermesTransport{gap:10px;min-width:0;flex:1}
 #hermesPlay{color:var(--mint);width:32px;height:40px;display:grid;place-items:center}
 #hermesTransport>div{min-width:0;flex:1}
@@ -52,143 +54,28 @@ main:has(#frame[data-project=hermes]) h1{font-size:min(4.48vw,8.4dvh)}
 #hermesChapters button{min-height:26px}
 #hermesSeek{display:block;width:100%;height:18px;margin:0;appearance:none;cursor:ew-resize;background:linear-gradient(90deg,var(--mint) var(--played),#ffffff40 var(--played)) center/100% 3px no-repeat;accent-color:var(--mint)}
 #hermesSeek::-webkit-slider-thumb{appearance:none;background:var(--mint);width:11px;height:11px;border-radius:50%}
-:is(#hermesInfo,#hermesSheet) h2{font-size:clamp(35px,5vw,58px)}
-:is(#hermesInfo,#hermesSheet) p{font-size:16px;margin-bottom:1em;max-width:none}
+#hermesInfo h2{font-size:clamp(35px,5vw,58px)}
+#hermesInfo p{font-size:16px;margin-bottom:1em;max-width:none}
 #hermesInfo p:last-child{margin:0}
-#hermesSheet{width:min(92vw,740px);padding:clamp(20px,3vw,40px)}
-#hermesSheet img{max-width:100%;display:block;border-radius:7px;margin-bottom:.65em}
-#hermesSheet>img{margin:0 auto 1em;max-height:45dvh}
-#hermesSheet>div{display:flex;gap:1em}
-#hermesSheet>div button{width:33%}
+@media(prefers-reduced-motion:no-preference){
+ #hermesGrid,#hermesGate,#hermesStrip{animation:hermesEnter .35s ease-out}
+ @keyframes hermesEnter{from{opacity:0;transform:translateY(.45cqw)}}
+}
 @media(max-aspect-ratio:11/10){
  main:has(#frame[data-project=hermes]) h1{font-size:min(8.6vw,5.9dvh)}
- main #frame[data-project=hermes]{flex-basis:min(120vw + 60px,57dvh)}
+ main #frame[data-project=hermes]{flex-basis:min(96vw + 60px,57dvh)}
 }
 @container hermesMonitor (max-aspect-ratio:1/1){
- #frame[data-project=hermes] #stage{aspect-ratio:.87;width:min(98%,calc((100cqh - 60px)*.87))}
+ #frame[data-project=hermes] #stage{aspect-ratio:1.06;width:min(98%,calc((100cqh - 60px)*1.06))}
  #frame[data-project=hermes] #tools{width:97%}
- #hermesStudy{font-size:3.15cqw;padding:0 2.4cqw 2.4cqw;grid-template-columns:100%;grid-template-rows:12cqw auto 1fr 6cqw 11cqw}
- #hermesHead span{display:none}
- #hermesModes button{padding:.7em .6em}
- #hermesRail{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;align-items:center;padding:1cqw 0 0;gap:.6cqw}
- #hermesRail strong{font-size:1.12em}
- #hermesReference{justify-self:end;padding-block:.65em;font-size:1em}
- #hermesRefs{grid-column:1/-1;grid-row:2;flex-direction:row;height:100%;gap:1.65cqw}
- #hermesRefs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7cqw;text-align:center}
- #hermesRefs b{align-self:center;font-size:1em;margin:0}
- #hermesRefs button>span:first-child{width:12.5cqw}
- #hermesStrip{grid-row:5;gap:1.65cqw}
- #hermesStrip span{font-size:.88em}
-}
-@media(max-width:390px){
- #hermesTransport{gap:4px}
- #hermesChapters{font-size:10px}
-}
-#hermesChapters button{text-align:left;flex-basis:0;white-space:nowrap}
-#hermesChapters button:last-child{text-align:right}
-@container hermesMonitor (max-aspect-ratio:1/1){
-
- #hermesModes button{padding:.55em .5em}
- #hermesHead{padding-bottom:.65cqw}
-}
-
-#hermesStudy.onBoard :is(#hermesGate,#hermesRail,#hermesLinks,#hermesStrip),
-#hermesStudy:not(.onBoard) #hermesBoard{display:none}
-#hermesBoard{grid-column:1/-1;grid-row:2/-1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding-top:.5cqw}
-#hermesBoard small{font-size:.84em}
-#hermesBoard h3{font:normal 3.9cqw/1 Barlow,sans-serif;text-transform:uppercase;margin:.14em 0 0}
-#hermesGrid{display:grid;width:100%;grid-template-columns:repeat(3,1fr);gap:.86cqw}
-#hermesGrid button{aspect-ratio:16/9;overflow:hidden;position:relative;border-radius:.45em}
-#hermesGrid button:hover{outline:2px solid var(--mint);outline-offset:1px}
-#hermesGrid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#hermesGrid img+img,#hermesStrip img+img{clip-path:inset(0 calc(100% - var(--night)) 0 0)}
-#hermesGrid span{position:absolute;left:4%;bottom:6%;background:#031014cf;padding:.3em .44em;font-size:.9em;border-radius:.32em}
-#hermesFollow{color:var(--mint);padding:.44em 1em}
-#hermesFollow:hover{color:white}
-#hermesSheet>div{display:grid;grid-template-columns:repeat(3,1fr);row-gap:1em}
-#hermesSheet>div button{width:100%}
-#hermesSheet>img{max-height:34dvh}
-#hermesChapters button{text-align:center}
-#hermesChapters button:first-child{text-align:left}
-#hermesChapters button:last-child{text-align:right}
-@container hermesMonitor (max-aspect-ratio:1/1){
- #hermesBoard h3{font-size:6.3cqw}
- #hermesGrid{grid-template-columns:repeat(2,1fr);gap:1.55cqw}
- #hermesBoard small{display:none}
- #hermesFollow{padding:.36em}
- #hermesRefs span:last-child{font-size:.85em}
-}
-
-/* Saved Lumify workspace and a magnified replay of the direction field. */
-#hermesStudy.inDesk #hermesBoard{display:none}
-#hermesDesk{position:absolute;inset:0;overflow:hidden;border-radius:10px;background:#081218}
-#hermesScreen{position:absolute;width:100%;aspect-ratio:1600/982;top:50%;transform:translateY(-50%)}
-#hermesScreen img{display:block;width:100%;height:auto}
-#hermesFocus{position:absolute;pointer-events:none;border-radius:1cqw}
-#hermesFocus.entry{left:65.8%;width:32.6%;top:43%;height:33%;background:linear-gradient(#0b202bf7,#0b202bf2);backdrop-filter:blur(5px)}
-/* Magnify the same right-hand review pane without moving the exterior. */
-#hermesFocus:is(.review,.notes){
- left:65.8%;width:32.6%;top:38.1%;height:45.6%;
- background-size:306.75% auto;background-position:97.63% 70.04%;
- transform-origin:95% 75%;transform:scale(calc(1 + .79 * var(--detail)));
- box-shadow:0 0 0 .1cqw #76d8ca,0 1cqw 3cqw #0009,0 0 0 110cqw #020b1045
-}
-#hermesFocus.notes:after{content:"";position:absolute;inset:63% 1% 1%;border:.12cqw solid var(--mint);border-radius:.42cqw;background:#62f5df09}
-#hermesCompose{position:absolute;right:4%;top:50%;width:57%;padding:2.25cqw;transform-origin:90% 80%;transform:translateY(-45%) scale(calc(.81 + .19 * var(--lift)));opacity:var(--lift);background:linear-gradient(120deg,#102933,#0b1922);border:1px solid #69c6ca;border-radius:1.3cqw;box-shadow:0 1.8cqw 5cqw #000c,0 0 0 125cqw #020b1050;font:500 1.8cqw/1.35 Arial}
-#hermesCompose strong{display:flex;align-items:center;gap:.48em;font-size:1.22em;margin-bottom:1.12em}
-#hermesCompose strong span{margin-left:auto;color:#b1cacd;font:500 .73em Arial}
-#hermesCompose img{width:1.45em}
-#hermesPrompt{background:#091e27;box-shadow:0 0 0 .18cqw #8ae7e9,inset 0 0 0 .3cqw #0f4753;border-radius:.6em;margin:.55em 0 1em;padding:.85em;height:7.45em;font-size:1.11em;line-height:1.38;text-wrap:pretty}
-#hermesPrompt i{border-right:.11em solid var(--mint)}
-#hermesDraft{background:linear-gradient(110deg,#126478,#17537a);display:flex;align-items:center;gap:.48em;padding:.72em .92em;border:1px solid #71cfd7;border-radius:.5em;font-weight:bold}
-#hermesDraft svg{width:1.1em}
-#hermesCompose.drafted #hermesDraft,#hermesDraft:hover{color:#041219;background:var(--mint);box-shadow:0 0 2cqw #62f5df4d}
-#hermesScreenOpen{position:absolute;bottom:2.5%;left:2%;background:#05151cf5;border:1px solid #456670;border-radius:.45em;color:var(--mint);padding:.6em .85em}
-#hermesReview,#hermesOpen{color:var(--mint)}
-#hermesOpen strong{color:white}
-#hermesOpen:hover strong,#hermesReveal{color:var(--mint)}
-#hermesReview:hover,#hermesReveal:hover{color:white}
-#hermesStudy.inBrief #hermesGrid button{opacity:.42;transition:opacity .35s}
-#hermesStudy.inBrief #hermesGrid button:hover{outline-color:white;opacity:.65}
-#hermesStudy.inBrief #hermesGrid button[aria-pressed=true]{opacity:1;outline:.22cqw solid var(--mint);outline-offset:.16cqw}
-#hermesStudy.inBrief #hermesGrid span{background:#061016e8}
-#hermesCue{width:98%;min-height:7.6cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.42em}
-#hermesCue p{margin:0;color:white;font:500 1.97cqw/1.23 Arial;max-width:45em;text-wrap:balance}
-#hermesRoute,#hermesGroups{display:flex;align-items:center;gap:.4em}
-#hermesRoute{width:100%;justify-content:space-between}
-#hermesGroups button,#hermesReview{border:1px solid #355260;padding:.5em .84em;border-radius:.45em}
-#hermesGroups [aria-pressed=true]{background:#16383e;border-color:#70cec1;color:#c1fff9}
-#hermesChapters{gap:.48em}
-#hermesChapters button{flex:0 1 auto}
-#hermesInterface{width:min(96vw,132dvh);padding:clamp(12px,2vw,28px);background:#0b1820}
-#hermesInterface small{padding:.6em 3em .6em 0}
-#hermesInterface>div{display:flex;gap:.36em;margin:.7em 0 1em}
-#hermesInterface>div button{border:1px solid #44616d;border-radius:.42em;padding:.6em .7em;font-size:clamp(11px,1.2vw,16px)}
-#hermesInterface>div button[aria-pressed=true]{border-color:var(--mint);background:#143435}
-#hermesZoom{display:block;position:relative;width:100%;aspect-ratio:1600/982;overflow:hidden;cursor:zoom-in}
-#hermesZoom img{position:absolute;right:0;top:0;width:100%}
-#hermesZoom.enlarged{cursor:zoom-out}
-#hermesZoom.enlarged img{width:284%;top:-142%}
-@container hermesMonitor (max-aspect-ratio:1/1){
- #hermesScreen{top:0;transform:none}
- #hermesCompose{top:49%;width:94%;right:3%;padding:3cqw;border-radius:2cqw;font-size:3.25cqw;transform:translateY(-12%);opacity:1;box-shadow:0 1cqw 5cqw #000b}
+ #hermesStudy{font-size:3.1cqw;padding:0 2.4cqw;grid-template-columns:100%;grid-template-rows:13cqw auto 17cqw 10cqw}
+ #hermesHead strong{font-size:1.03em}
+ #hermesModes button{padding:.65em .48em}
+ #hermesBoard{grid-template-rows:1fr 13cqw}
+ #hermesGrid{width:100%;gap:1.7cqw}
+ #hermesStrip{grid-template-columns:repeat(4,1fr);gap:1.65cqw;align-content:center}
+ #hermesScreen{top:0;transform:none;width:154%;clip-path:inset(0 36% 0 0)}
+ #hermesCompose{top:auto;bottom:3%;width:94%;right:3%;padding:3cqw;border-radius:2cqw;font-size:3.25cqw;transform:none;box-shadow:0 1cqw 5cqw #000b}
  #hermesCompose strong{margin-bottom:.4em}
  #hermesPrompt{height:6em;margin:.5em 0 .65em}
- #hermesScreenOpen{bottom:1.3%;left:3%}
- #hermesFocus:is(.review,.notes){left:3%;width:94%;top:82%;height:85%;background-position:97.63% 54.04%;transform:none;box-shadow:0 0 0 1px #76d8ca,0 1cqw 4cqw #0009}
- #hermesFocus.notes{background-position-y:76.6%}
- #hermesFocus.notes:after{top:45%}
- #hermesStudy.inBrief #hermesGrid{width:91%}
- #hermesCue{min-height:14cqw;gap:.5cqw}
- #hermesCue p{font-size:3.2cqw}
- #hermesCue small{display:block;font-size:.8em}
- #hermesGroups{gap:1cqw}
- #hermesGroups button{padding:.5em .58em;font-size:.94em}
- #hermesRoute{font-size:.96em}
- #hermesChapters{font-size:clamp(9px,2.6cqw,14px);gap:.3em}
-}
-@media(max-width:680px){
- #hermesZoom.enlarged{aspect-ratio:560/680}
- #hermesZoom.enlarged img{top:-38%}
- #hermesInterface>div{margin-top:1.6em}
 }

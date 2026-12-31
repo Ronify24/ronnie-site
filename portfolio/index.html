@@ -34,12 +34,12 @@ document.addEventListener('error',({target})=>{
 <script defer src="light.js?v=stag1"></script>
 <link rel="stylesheet" href="sparks.css?v=flight3">
 <script defer src="sparks.js?v=distance4"></script>
-<link rel="stylesheet" href="hermes.css?v=inside8">
-<script defer src="hermes.js?v=references"></script>
+<link rel="stylesheet" href="hermes.css?v=four1">
+<script defer src="hermes.js?v=four1"></script>
 <link rel="stylesheet" href="inside.css?v=flight3">
 <link rel="stylesheet" href="atelier.css?v=12">
 <script defer src="atelier.js?v=12"></script>
-<script defer src="portfolio.js?v=workshop-first2"></script>
+<script defer src="portfolio.js?v=four1"></script>
 </head>
 <body>
 <header>
@@ -115,35 +115,24 @@ document.addEventListener('error',({target})=>{
    <div id="hermesStudy" hidden>
     <div id="hermesDesk" hidden>
      <div id="hermesScreen">
-      <img alt="Lumify’s Shots view with the restaurant exterior and the Hermes starting image panel">
-      <img alt="Hermes review brief and starting-frame composition">
-      <img alt="Hermes lighting notes for the six shots">
-      <div id="hermesFocus"></div>
+      <img alt="Lumify’s Shots workspace with the restaurant exterior in daylight">
      </div>
      <div id="hermesCompose">
-      <strong><img src="media/hermes/mark.svg" alt="">Image brief <span>Starting image</span></strong>
+      <strong><img src="media/hermes/mark.svg" alt="">Hermes <span>Image brief</span></strong>
       <div>Your description</div>
       <div id="hermesPrompt"><span></span><i aria-hidden="true"></i></div>
-      <button id="hermesDraft"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 11 22 2l-6 20-5-7 7-9-9 8z"/></svg>Draft image brief</button>
+      <button id="hermesDraft"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 11 22 2l-6 20-5-7-9-4zm9 4L22 2"/></svg>Draft image brief</button>
      </div>
-     <button id="hermesScreenOpen" aria-haspopup="dialog">Inspect workspace ↗</button>
     </div>
     <div id="hermesHead">
-     <button id="hermesOpen" aria-haspopup="dialog" aria-label="Inspect Lumify interface"><strong><img src="media/hermes/mark.svg" alt="">Creative Workflow ↗</strong></button>
-     <button id="hermesReview" aria-haspopup="dialog">Review brief ↗</button>
+     <strong><img src="media/hermes/mark.svg" alt="">Parade night</strong>
      <div id="hermesModes" role="group" aria-label="Frame comparison">
       <button>Daylight</button><button>Compare</button><button>Mardi Gras</button>
      </div>
     </div>
     <div id="hermesBoard">
-     <div><small>Creative direction</small><h3>Move lunch to Mardi Gras night.</h3></div>
-     <div id="hermesCue" hidden><small></small><p></p></div>
      <div id="hermesGrid" role="group" aria-label="Choose a shot to inspect"></div>
-     <div id="hermesRoute" hidden>
-      <div id="hermesGroups" role="group" aria-label="Lighting notes by shot"></div>
-      <button id="hermesReveal">Reveal all six →</button>
-     </div>
-     <button id="hermesFollow">Follow the references →</button>
+     <button id="hermesFollow">Inspect shots →</button>
     </div>
     <div id="hermesGate">
      <img id="hermesBefore" alt="">
@@ -152,13 +141,8 @@ document.addEventListener('error',({target})=>{
      <input id="hermesWipe" type="range" min="0" max="100" aria-label="Reveal revised frame from the left">
      <span id="hermesNote"></span>
     </div>
-    <div id="hermesRail">
-     <strong>Shared references</strong>
-     <div id="hermesRefs" role="group" aria-label="Trace a shared reference"></div>
-     <button id="hermesReference" aria-haspopup="dialog">Review notes ↗</button>
-    </div>
-    <svg id="hermesLinks" aria-hidden="true"></svg>
-    <div id="hermesStrip" role="group" aria-label="Six linked shots"></div>
+    <div id="hermesStrip" role="group" aria-label="Four parade shots"></div>
+    <button id="hermesAll">← All four shots</button>
    </div>
    <div id="sparkStudy" hidden>
     <div id="sparkGate">
@@ -547,29 +531,12 @@ document.addEventListener('error',({target})=>{
  <p>Separate the artist from the room, change the finish on the brush pot, then turn the artist toward the moonlit window.</p>
  <p>This guided reconstruction uses Lumify interface assets and prepared images. The textured Hunyuan model rotates in place around its vertical axis. Choose Before lens to isolate the glow from the lighting change. No generation runs here.</p>
 </dialog>
-<dialog id="hermesInterface" aria-labelledby="hermesInterfaceTitle">
- <button class="circle close" aria-label="Close Lumify interface">×</button>
- <small id="hermesInterfaceTitle">Lumify · Starting image</small>
- <div role="group" aria-label="Captured workflow">
-  <button>Direction</button><button>Review brief</button><button>Lighting notes</button>
- </div>
- <button id="hermesZoom" aria-label="Enlarge Hermes panel"><img alt=""></button>
-</dialog>
 <dialog id="hermesInfo" aria-labelledby="hermesHeading">
  <button class="circle close" aria-label="Close walkthrough notes">×</button>
  <small>Inside Lumify · Hermes</small>
  <h2 id="hermesHeading">Parade night</h2>
- <p>Move a sunny lunch to Mardi Gras night. Keep the framing, cast and performances in place.</p>
- <p>In Lumify, Hermes drafted the exterior brief and traced the parade light through all six shots. The gold crescent fills the street. By the last shot, only its glow reaches the boy.</p>
- <p>Select a shot to follow its references, or drag across the frame to compare daylight and parade night.</p>
-</dialog>
-<dialog id="hermesSheet" aria-labelledby="hermesSource">
- <button class="circle close" aria-label="Close reference">×</button>
- <small>Shared reference · Parade night</small>
- <h2 id="hermesSource"></h2>
- <img alt="">
- <p></p>
- <div role="group" aria-label="Inspect a linked shot"></div>
+ <p>Hermes used the restaurant exterior as the lighting reference for three interiors. Look for the gold crescent through the dining room window and the violet light along the kitchen door.</p>
+ <p>Select a shot and drag the divider to compare daylight with Mardi Gras night.</p>
 </dialog>
 <dialog id="sparkInfo" aria-labelledby="sparkHeading">
  <button class="circle close" aria-label="Close shot breakdown">×</button>

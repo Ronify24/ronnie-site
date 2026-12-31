@@ -37,7 +37,7 @@ const projects = [
  {
   id:'hermes', tool:'Hermes', label:'Intelligent Art Direction', title:['Intelligent','Art Direction'],
   credit:'Inside Lumify', thumb:'hermes', thumbnail:'media/hermes/parade/thumb.jpg',
-  story:'Carry the glow of a passing float through six shots.'
+  story:'Carry the glow of a passing float through four shots.'
  }
 ];
 
