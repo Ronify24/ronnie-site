@@ -35,8 +35,9 @@ To migrate another reel, replace its Vimeo entry with:
 The count and navigation automatically follow the array length. Vimeo entries
 use `{ type: 'vimeo', src: 'https://player.vimeo.com/video/ID', title: 'Title' }`.
 
-VFX and Feature Film follow Animation as `placeholder` entries. Replace their
-type with `vimeo` or `mp4` and add a `src` to connect each finished reel.
+Inside Lumify opens in 01 and Animation follows in 02. The five Vimeo films
+occupy 03–07. Add VFX and Feature Film only when playable files are ready.
+See [the edit handoff](scripts/inside-reel/HANDOFF.md) for the portfolio cut.
 
 Animation has a `sources` map for HDR/SDR selection. Both sources are connected. Publish both MP4 files with the player update. Auto prefers HDR
 when the display reports high dynamic range and the browser reports HEVC

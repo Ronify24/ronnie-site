@@ -13,9 +13,8 @@ function getSceneIndex() {
 }
 // Add MP4 or Vimeo entries here; the first entry is selected by default.
 const videos = [
+ { type: 'mp4', src: './assets/inside-lumify.mp4?v=take-flight-150-holds', poster: './assets/inside-lumify.jpg', title: 'Inside Lumify' },
  { type: 'mp4', src: './assets/GenAI_Animation_HDR_v2.mp4', sources: { hdr: './assets/GenAI_Animation_HDR_v2.mp4', sdr: './assets/GenAI_Animation_SDR.mp4' }, poster: './assets/Ronnie Cleland Generative Media Studio.webp', title: 'Generative Media | Animation' },
- { type: 'placeholder', title: 'Generative Media | VFX' },
- { type: 'placeholder', title: 'Generative Media | Feature Film' },
  { type: 'vimeo', src: 'https://player.vimeo.com/video/1123301848', poster: './assets/reel-1123301848.jpg', title: '2024 Locations Reel' },
  { type: 'vimeo', src: 'https://player.vimeo.com/video/462445892?h=3cdd3f57a6', poster: './assets/reel-462445892.jpg', title: 'The Croods: A New Age | Locations Look Development' },
  { type: 'vimeo', src: 'https://player.vimeo.com/video/464816152?h=d1eb93eae4', poster: './assets/reel-464816152.jpg', title: 'How to Train Your Dragon: The Hidden World | Locations Look Development' },
@@ -57,7 +56,7 @@ function setActive(name, push = false) {
   history.pushState(enteringWorkspace ? { workspaceEntry: true } : null, '', '#' + name);
  }
  if (previousScene === 'reel' && name !== 'reel') { stopReel(); reelRendered = false; }
- if (name === 'reel' && !reelRendered) { renderReel(); reelRendered = true; }
+ if (name === 'reel' && !reelRendered) { currentReel = 0; renderReel(); reelRendered = true; }
  if (enteringWorkspace) selectGalleryVersion('v2');
  const sceneIndex = getSceneIndex();
  document.getElementById('sceneNumber').textContent = String(sceneIndex + 1).padStart(2, '0');
@@ -169,7 +168,7 @@ function renderReelPlacard(slot, reel) {
    kicker.className = 'eyebrow'; kicker.textContent = 'RONNIE CLELAND / SELECTED MOTION';
    const title = document.createElement('h2'); title.textContent = reel.title;
    const detail = document.createElement('p');
-   detail.className = 'reel-placard-detail'; detail.textContent = 'A new reel is taking shape.';
+   detail.className = 'reel-placard-detail'; detail.textContent = 'This video couldn’t load. Try again or choose another reel.';
    placard.append(kicker, title, detail);
    slot.replaceChildren(placard);
    document.querySelector('.reel-note').textContent = reel.title;
@@ -332,9 +331,7 @@ function renderReel(resume = null) {
   const stage = document.createElement('div'); stage.className = 'reel-stage'; slot.before(stage); stage.append(slot);
  }
  renderRangeControls(reel);
- if (reel.type === 'placeholder') {
-  renderReelPlacard(slot, reel);
- } else if (reel.type === 'mp4') {
+ if (reel.type === 'mp4') {
   const video = document.createElement('video');
   video.controls = false; video.playsInline = true; video.preload = 'metadata';
   video.setAttribute('aria-label', reel.title);
@@ -401,7 +398,7 @@ function renderReel(resume = null) {
   const layoutFrame = requestAnimationFrame(fit);
   cleanupReelLayout = () => { cancelAnimationFrame(layoutFrame); observer.disconnect(); stage.classList.remove('has-passive-frame'); slot.style.removeProperty('width'); slot.style.removeProperty('height'); stage.parentElement.style.removeProperty('--fitted-player-width'); };
  }
- document.querySelector('.reel-note').textContent = reel.type === 'placeholder' ? reel.title : reel.title + ' · Press play. Let the work speak.';
+ document.querySelector('.reel-note').textContent = reel.title + ' · Press play. Let the work speak.';
  document.getElementById('reelCount').textContent = `${String(currentReel + 1).padStart(2,'0')} / ${String(videos.length).padStart(2,'0')}`;
  const dots = document.getElementById('dots'); dots.replaceChildren();
  videos.forEach((_, index) => { const button = document.createElement('button'); button.type = 'button'; button.className = 'dot'; button.setAttribute('aria-label', `Show ${videos[index].title}`); button.setAttribute('aria-pressed', String(index === currentReel)); button.textContent = String(index + 1).padStart(2,'0'); button.addEventListener('click', () => { currentReel = index; renderReel(); }); dots.append(button); });
