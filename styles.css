@@ -559,6 +559,14 @@ main {
 }
 .skill-row dt { color:#a4e4db; font-weight:500; }
 .skill-row dd { margin:0; color:var(--muted); }
+.skill-example {
+  display:inline-block;
+  margin:0 0 18px 22px;
+  color:var(--cyan);
+  font-size:14px;
+  font-weight:600;
+}
+.skill-example:hover { text-decoration:underline; }
 .skill-projects {
   display:flex;
   align-items:center;
@@ -2131,13 +2139,21 @@ body:has(.workspace-scene.is-maximized) { overflow:hidden; }
   filter:drop-shadow(0 0 13px #46c9bf60);
   transition-duration:.06s;
 }
+.skills-scene .section-heading>p {
+  display:block;
+  max-width:46ch;
+  font-size:14px;
+  line-height:1.5;
+}
 @media(max-width:1199px) {
-  .skills-scene .section-heading>p { display:none; }
+  .skills-scene .section-heading { flex-wrap:wrap; gap:14px; }
+  .skills-scene .section-heading>p { order:1; flex-basis:100%; max-width:80ch; }
 }
 @media(max-width:999px) {
   .skills-scene .section-heading,.projects-scene .section-heading { flex-wrap:wrap; gap:18px; }
 }
 @media(max-width:620px) {
+  .skills-scene .section-heading>p { order:0; }
   .document-actions { width:100%; gap:8px; flex-wrap:wrap; }
   .document-actions a {
     flex:1 0 auto;
@@ -2171,8 +2187,23 @@ body:has(.workspace-scene.is-maximized) { overflow:hidden; }
 }
 
 /* The résumé opens directly to both pages; the brief is a secondary exit. */
-#resumeViewerDialog { overflow:hidden; }
+#resumeViewerDialog { overflow:visible; }
+/* End the backlight just outside the dialog's 1px top border. */
+#resumeViewerDialog::before {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  inset:auto 0 calc(100% + 1px);
+  height:165px;
+  background:
+    radial-gradient(ellipse 85% 18px at bottom, #8cefff27, transparent),
+    radial-gradient(ellipse 80% 72px at bottom, #12c6f523, transparent),
+    radial-gradient(ellipse 70% 100% at bottom, #007bc216, transparent);
+  mask-image:linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
 #resumeViewerDialog .resume-viewer-window {
+  overflow:hidden;
+  border-radius:inherit;
   display:grid;
   grid-template-columns:minmax(0,1fr);
   grid-template-rows:auto minmax(0,1fr) auto;

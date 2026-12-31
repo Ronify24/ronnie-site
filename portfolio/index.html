@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selected work · Ronnie Cleland</title>
+<meta name="description" content="Interactive examples of Ronnie Cleland’s tools for camera direction, layer editing, shot continuity, video editing, lighting, storyboarding, art direction and filmmaking.">
+<meta name="theme-color" content="#040e12">
+<link rel="icon" href="../assets/Bulb_webLogo.png">
+<script>
+// Retry interrupted UI assets once in place, preserving stylesheet order.
+document.addEventListener('error',({target})=>{
+ if(!(target instanceof Element) || target.dataset.retried)return;
+ const sheet=target.matches('link[rel="stylesheet"]');
+ if(!sheet && !target.matches('img[src^="media/workflows/"]'))return;
+ target.dataset.retried='1';
+ const key=sheet?'href':'src';
+ const url=new URL(target[key]);
+ url.searchParams.set('retry','1');
+ target[key]=url.href;
+},true);
+</script>
+<link rel="prefetch" href="media/workflows/plan.webp" as="image">
+<link rel="preload" href="media/world-0.webp" as="image">
+<link rel="stylesheet" href="portfolio.css?v=demo-notes">
+<link rel="stylesheet" href="world-view.css?v=demo-notes">
+<link rel="stylesheet" href="living.css?v=restage">
+<script defer src="living.js?v=restage"></script>
+<link rel="stylesheet" href="continuity.css?v=demo-notes">
+<script defer src="continuity.js?v=demo-notes"></script>
+<link rel="stylesheet" href="directors-pass.css?v=demo-notes">
+<script defer src="directors-pass.js?v=demo-notes"></script>
+<link rel="stylesheet" href="light.css?v=demo-notes">
+<script defer src="light.js?v=demo-notes"></script>
+<link rel="stylesheet" href="sparks.css?v=flight3">
+<script defer src="sparks.js?v=kling45"></script>
+<link rel="stylesheet" href="hermes.css?v=inside8">
+<script defer src="hermes.js?v=references"></script>
+<link rel="stylesheet" href="ultramarine.css?v=smooth-cut">
+<script defer src="cut-audio.js?v=inside8"></script>
+<script defer src="ultramarine.js?v=smooth-cut"></script>
+<link rel="stylesheet" href="inside.css?v=flight3">
+<script defer src="portfolio.js?v=flight3"></script>
+</head>
+<body>
+<header>
+ <a href="../index.html" class="brand">Ronnie Cleland<small>Artist &amp; Platform Architect</small></a>
+     <button id="ultramarineListen" role="switch" aria-label="Portfolio audio" aria-checked="false"><svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path id="ultramarineSpeaker" d="M16 9l6 6m0-6-6 6"/></svg><span>Audio off</span></button>
+ <button id="autoTour" aria-label="Auto tour" role="switch" aria-checked="false">Auto tour</button>
+ <button id="bio">About<span> Ronnie</span></button>
+ <a href="../index.html">Main site</a>
+ <a href="../index.html" class="circle" aria-label="Return to main site">×</a>
+</header>
+<main>
+ <section id="frame" aria-label="Interactive artwork">
+  <div id="stage">
+   <div id="ultramarineStudy" hidden>
+    <div id="ultramarineWelcome" hidden>
+     <div id="cutReview">
+      <div class="studioHeading"><strong><small>Story Review</small>Cut</strong><span>5 shots &nbsp; · &nbsp; 26.5 s</span></div>
+      <button id="ultramarinePreview" aria-label="Pause film"></button>
+      <div id="studioShots" role="group" aria-label="Jump to a shot"></div>
+     </div>
+     <aside id="studioIntro">
+      <img src="media/workflows/studio.webp" alt="Audio Studio in Cut with Score and Listen and mix selected">
+      <div id="studioSolo" role="group" aria-label="Listen to individual tracks"></div>
+      <button id="studioMix">▶ &nbsp; Play full mix</button>
+     </aside>
+    </div>
+    <div id="ultramarineDesk">
+    <div id="ultramarineGate">
+     <video id="ultramarineFilm" playsinline muted preload="none" aria-label="A cellist brings a painted blue horse to life."></video>
+     <div id="ultramarinePass" hidden>
+      <div id="ultramarineArt"></div>
+      <div id="ultramarineScope" hidden>
+       <div id="ultramarineSafe"></div><strong></strong>
+       <div id="ultramarineMeter"><canvas width="192" height="64"></canvas><span></span></div>
+      </div>
+     </div>
+     <div id="ultramarineSplit" hidden><span aria-hidden="true">↔</span></div>
+     <input id="ultramarineWipe" type="range" min="0" max="100" value="50" aria-label="Compare production stage with final film" hidden>
+    </div>
+    <div id="ultramarineWaves" aria-label="Synchronized audio tracks"></div>
+    </div>
+    <div id="ultramarineLine">
+     <strong><b>Lumify</b></strong>
+     <span id="ultramarineShot"></span>
+     <button id="ultramarineStudio" aria-expanded="false" aria-controls="projectCutAudioStudio"></button>
+     <button id="ultramarineCompare" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 1v18M7 4H2v12h5m6 0h5V4h-5"/></svg>Compare</button>
+    </div>
+    <div id="ultramarineStages" role="group" aria-label="Production stages"></div>
+   </div>
+   <div id="hermesStudy" hidden>
+    <div id="hermesDesk" hidden>
+     <div id="hermesScreen">
+      <img alt="Lumify’s Shots view with the restaurant exterior and the Hermes starting image panel">
+      <img alt="Hermes review brief and starting-frame composition">
+      <img alt="Hermes lighting notes for the six shots">
+      <div id="hermesFocus"></div>
+     </div>
+     <div id="hermesCompose">
+      <strong><img src="media/hermes/mark.svg" alt="">Image brief <span>Starting image</span></strong>
+      <div>Your description</div>
+      <div id="hermesPrompt"><span></span><i aria-hidden="true"></i></div>
+      <button id="hermesDraft"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 11 22 2l-6 20-5-7 7-9-9 8z"/></svg>Draft image brief</button>
+     </div>
+     <button id="hermesScreenOpen" aria-haspopup="dialog">Inspect workspace ↗</button>
+    </div>
+    <div id="hermesHead">
+     <button id="hermesOpen" aria-haspopup="dialog" aria-label="Inspect Lumify interface"><strong><img src="media/hermes/mark.svg" alt="">Creative Workflow ↗</strong></button>
+     <button id="hermesReview" aria-haspopup="dialog">Review brief ↗</button>
+     <div id="hermesModes" role="group" aria-label="Frame comparison">
+      <button>Daylight</button><button>Compare</button><button>Mardi Gras</button>
+     </div>
+    </div>
+    <div id="hermesBoard">
+     <div><small>Creative direction</small><h3>Move lunch to Mardi Gras night.</h3></div>
+     <div id="hermesCue" hidden><small></small><p></p></div>
+     <div id="hermesGrid" role="group" aria-label="Choose a shot to inspect"></div>
+     <div id="hermesRoute" hidden>
+      <div id="hermesGroups" role="group" aria-label="Lighting notes by shot"></div>
+      <button id="hermesReveal">Reveal all six →</button>
+     </div>
+     <button id="hermesFollow">Follow the references →</button>
+    </div>
+    <div id="hermesGate">
+     <img id="hermesBefore" alt="">
+     <img id="hermesAfter" alt="">
+     <span id="hermesDivider"></span>
+     <input id="hermesWipe" type="range" min="0" max="100" aria-label="Reveal revised frame from the left">
+     <span id="hermesNote"></span>
+    </div>
+    <div id="hermesRail">
+     <strong>Shared references</strong>
+     <div id="hermesRefs" role="group" aria-label="Trace a shared reference"></div>
+     <button id="hermesReference" aria-haspopup="dialog">Review notes ↗</button>
+    </div>
+    <svg id="hermesLinks" aria-hidden="true"></svg>
+    <div id="hermesStrip" role="group" aria-label="Six linked shots"></div>
+   </div>
+   <div id="sparkStudy" hidden>
+    <div id="sparkGate">
+     <div id="sparkBoard" role="group" aria-label="Six-shot storyboard"></div>
+     <button id="sparkSketch" aria-label="Compare sketch and color"><img alt="Beulah’s pencil sketch"><img alt="Beulah in her blue biplane"><span></span></button>
+     <img id="sparkStill" alt="Beulah in her biplane">
+    </div>
+    <div id="sparkCinema" hidden>
+     <video id="sparkFilm" muted playsinline preload="none" aria-label="Beulah herds the sheep home by plane · Animated short"></video>
+     <div><button id="sparkBack">← Board</button><div id="sparkCuts" role="group" aria-label="Storyboard · Jump to a shot"></div><button id="sparkReplay">Replay ↻</button></div>
+    </div>
+    <div id="sparkRail">
+     <strong><svg viewBox="0 0 88 80" aria-hidden="true"><defs>
+            <radialGradient id="sparkGlass" cx=".35" cy=".22" r=".8">
+                <stop stop-color="#b9fff5"/><stop offset=".4" stop-color="#41939a"/>
+                <stop offset=".8" stop-color="#133d47"/><stop offset="1" stop-color="#71e3df"/>
+            </radialGradient>
+            <g id="sparkArt">
+                <g transform="rotate(18 32 37)" stroke="#99e5df" stroke-width="2.5" stroke-linecap="round">
+                    <path fill="url(#sparkGlass)" d="M21 60C20 49 5 45 5 28a27 27 0 0 1 54 0c0 17-15 21-16 32Z"/>
+                    <path d="M21 65h22m-20 5h18m-14 5h10" stroke-width="4"/>
+                </g>
+                <path fill="currentColor" d="M35 12Q37 29 50 30Q36 32 34 48Q32 32 19 31Q32 29 35 12"/>
+                <path fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" d="M63 9l4-7m2 16 11-8m-9 17 13-2"/>
+            </g>
+        </defs><use href="#sparkArt"/></svg><span id="sparkMode">Sparks</span></strong>
+     <div><span id="sparkStep"></span><h3 id="sparkTitle"></h3><p id="sparkNote"></p></div>
+     <div id="sparkPlan" role="group" aria-label="Story beats"></div>
+     <div id="sparkStyle">Style &amp; Mood <b>Animated</b></div>
+     <dl id="sparkDirection"></dl>
+     <button id="sparkAction"></button>
+     <button id="sparkDetails" aria-haspopup="dialog">Shot breakdown ↗</button>
+    </div>
+   </div>
+   <video id="worldDesk" aria-label="Lumify World View recording · adjusting the lens and orbit" hidden muted playsinline preload="none" poster="media/world-desk.jpg?v=registered" src="media/world-opening.mp4?v=registered"></video>
+   <div id="camera">
+    <div class="camera-head">
+     <strong><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-4v12l-6-4z"/></svg> Nano Camera</strong>
+     <div id="modes" role="group" aria-label="Inspect this angle">
+      <button data-mode="original">Master</button>
+      <button data-mode="guide">Guide</button>
+      <button data-mode="result">Result</button>
+      <button data-mode="compare">Compare</button>
+     </div>
+    </div>
+    <div id="gate">
+     <video id="capture" muted playsinline loop preload="none" poster="media/world-0.webp" src="media/world-process-v5.mp4" data-fallback="media/world-process-v5.webm" aria-label="World View camera replay" aria-describedby="demoNote"></video>
+     <div id="promptCue" hidden><b>Prompt HUD</b><span></span></div>
+     <span id="gapKey" hidden>Areas to generate</span>
+     <img id="guide" alt="Projected camera guide with uncovered areas shown in teal" hidden>
+     <img id="before" alt="First camera pass before correction" hidden>
+     <img id="intermediate" alt="First camera edit before the final adjustment" hidden>
+     <img id="result" alt="" hidden>
+     <img id="original" alt="Original station wide shot" src="media/world-0.webp" hidden>
+     <div id="divider" hidden aria-hidden="true"><span>‹ ›</span></div>
+     <input id="wipe" type="range" min="0" max="100" value="50" aria-label="Reveal the result over the selected image" hidden>
+    </div>
+    <aside id="cameraRail">
+     <strong>Orbit</strong>
+     <div id="pad" role="group" aria-label="Saved camera positions"><i></i></div>
+     <div id="meters" aria-hidden="true"></div>
+     <div id="extraPose" hidden></div>
+     <div id="coverage"></div>
+    </aside>
+    <div class="camera-foot">
+     <span id="phase"></span>
+     <div id="compareBase" role="group" aria-label="Compare the result with" hidden>
+      <button data-base="guide">Guide</button>
+      <button data-base="original">Master</button>
+      <button data-base="pass">Camera</button>
+      <button data-base="edit">Edit 1</button>
+     </div>
+     <button id="editInfo" aria-haspopup="dialog" hidden aria-label="Edit breakdown">Edit<span> breakdown</span> ↗</button>
+
+    </div>
+   </div>
+   <img id="art" hidden alt="">
+   <div id="layerWelcome" hidden><img alt="Lumify workspace with the tiger scene and Layers palette" draggable="false"></div>
+   <div id="living" hidden>
+    <div class="camera-head">
+     <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Layerize <span>Seedream 5.5</span></strong>
+     <div id="layerModes" role="group" aria-label="Layer views">
+      <button data-mode="source">Source</button>
+      <button data-mode="spread">Stack</button>
+      <button data-mode="edit">Edit</button>
+      <button data-mode="compare">Compare</button>
+     </div>
+    </div>
+    <div id="layerGate" role="group" aria-label="Tiger leaping through water in a flooded temple">
+     <div id="planes"></div>
+     <div id="layerBefore" aria-hidden="true" hidden></div>
+     <img id="layerSource" alt="The original tiger, egrets and temple" draggable="false">
+     <div id="layerSplit" hidden><span>‹ ›</span></div>
+     <input id="layerWipe" aria-label="Reveal the initial staging over the edited layers" type="range" min="0" max="100" value="50" hidden>
+     <div id="layerTag" hidden></div>
+    </div>
+    <div id="layerDesk" hidden role="group" aria-label="LumiLayers palette">
+     <img src="media/living/stack.webp" alt="">
+     <img src="media/living/solo.webp" alt="">
+     <img src="media/living/plate.webp" alt="">
+    </div>
+    <aside id="layerRail" aria-label="Layer stack">
+     <div class="railTitle">Layers <span id="visibleCount"></span></div>
+     <div id="layerRows"></div>
+     <div id="layerAdjust"><b id="layerName"></b><button id="layerSolo">Solo</button><button id="layerEye">Hide</button><button id="layerUp" aria-label="Move layer forward" title="Move forward">↑</button><button id="layerDown" aria-label="Move layer back" title="Move back">↓</button></div>
+    </aside>
+    <div class="camera-foot">
+     <span id="layerPhase"></span>
+     <button id="layerReset" title="Restore all layers to their initial positions">↺ Reset</button>
+     <button id="layerInfo" aria-haspopup="dialog">Layer breakdown ↗</button>
+    </div>
+   </div>
+   <div id="continuity" hidden>
+    <div id="cutWelcome" hidden>
+     <button id="cutCanvas" aria-label="Pause sequence"><span><img alt="Quartet on the Lumify canvas" draggable="false"><img alt="" draggable="false"></span></button>
+     <div id="cutPlan">
+      <div class="cutPlanHead">Multi Shot Video <small>Seedance 2.6</small></div>
+      <div class="cutDirection"><small>Sequence direction</small>Pass the melody around the room. Bring everyone back on the downbeat.</div>
+      <small>Shot beats <span>5 shots</span></small>
+      <div id="cutPlanRows"></div>
+      <div class="cutOutput">1080p &nbsp; · &nbsp; Landscape <span>✓ Audio</span></div>
+     </div>
+    </div>
+    <div class="camera-head">
+     <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true"><path d="M2 10h20v10H2zM2 10V6l19-4 1 4zM6 5l4 3M13 4l4 3M7 10l3 4m4-4 3 4M2 14h20"/></svg>Shot Beats <span>Seedance 2.6</span></strong>
+     <div id="cutModes" role="group" aria-label="Sequence views">
+      <button data-view="source">Source</button>
+      <button data-view="sequence">Sequence</button>
+      <button data-view="match">Match</button>
+     </div>
+    </div>
+    <div id="cutGate">
+     <video id="jazzFilm" playsinline muted loop preload="none" aria-label="Jazz quartet performing on a nightclub stage"></video>
+     <div id="cutSource" hidden><img id="jazzMaster" alt="Opening still of a jazz quartet in an Art Deco club" draggable="false"></div>
+     <span id="matchLeft" hidden>Source</span><span id="matchRight" hidden>Sequence</span>
+     <div id="cutPins" hidden>
+      <button data-shot="1" aria-label="Jump to clarinet cue">02</button>
+      <button data-shot="2" aria-label="Jump to piano reply">03</button>
+      <button data-shot="3" aria-label="Jump to drummer">04</button>
+      <button data-shot="4" aria-label="Jump to the full band">05</button>
+     </div>
+     <button id="cutToggle" aria-label="Pause sequence"></button>
+    </div>
+    <aside id="cutRail" aria-label="Timed shots">
+     <div>Timed shots <span>18.5 s</span></div>
+     <div id="cutBeats" hidden></div>
+     <div id="cutRows">
+      <button><img alt=""><span>01</span><b>Quartet</b></button>
+      <button><img alt=""><span>02</span><b>Cue</b></button>
+      <button><img alt=""><span>03</span><b>Reply</b></button>
+      <button><img alt=""><span>04</span><b>Fill</b></button>
+      <button><img alt=""><span>05</span><b>Groove</b></button>
+     </div>
+    </aside>
+    <div class="camera-foot">
+     <span id="cutNote"></span>
+     <button id="cutInfo" aria-haspopup="dialog">Shot breakdown ↗</button>
+    </div>
+   </div>
+   <div id="directing" hidden>
+    <div id="passWelcome" hidden>
+     <div id="passStage">
+      <div class="passHeading">Director Pass <span>Aleph 2.0</span></div>
+      <div id="passAnchor"></div>
+      <div id="passChecks" role="group" aria-label="Compare the performance at three moments">
+       <button>The lean</button><button>The catch</button><button>The wobble</button>
+      </div>
+     </div>
+     <div id="passDirection">
+      <img src="media/workflows/replace.webp" alt="VFX Edit with Replace Object selected">
+      <img src="media/workflows/brief.webp" alt="Replace pink frosting with dark chocolate ganache and gold piping. Keep the cherries and brass stand.">
+     </div>
+    </div>
+    <div class="camera-head">
+     <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M12 1v22M5 12h4m-2-2 2 2-2 2m12-2h-4m2-2-2 2 2 2"/></svg>VFX Edit <span>Aleph 2.0</span></strong>
+     <div id="passModes" role="group" aria-label="Creative direction views">
+      <button data-pass="source">Source</button>
+      <button data-pass="compare">Compare</button>
+      <button data-pass="result">Result</button>
+     </div>
+    </div>
+    <div id="passGate">
+     <video id="passMovie" muted loop playsinline preload="none" aria-hidden="true"></video>
+     <canvas id="passScreen" width="1280" height="720" role="img" aria-label="A raccoon chef saves a leaning wedding cake, shown with pink icing or chocolate ganache"></canvas>
+     <button id="passToggle" aria-label="Pause the clip"></button>
+     <div id="passSplit" hidden><b>‹ ›</b></div>
+     <input id="passWipe" aria-label="Reveal original cake over chocolate cake" type="range" min="0" max="100" value="70" hidden>
+     <button id="passFull" hidden>↙ Full shot</button>
+    </div>
+    <aside id="passRail" aria-label="Editing settings">
+     <div id="passSetup" class="hudPair" hidden>
+      <img src="media/workflows/replace.webp" alt="VFX Edit with Replace Object selected">
+      <img src="media/workflows/brief.webp" alt="Replace the pink frosting with chocolate and gold. Keep the cherries and stand.">
+     </div>
+     <div id="passBrief">
+      <span>Recipe</span>
+      <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a9 9 0 0 1 15-4l3 3m0-6v6h-6m6 7a9 9 0 0 1-15 4l-3-3m0 6v-6h6"/></svg>Replace Object</strong>
+      <span>Creative brief</span>
+      <p>Dark chocolate ganache with gold piping. Keep the performance.</p>
+     </div>
+     <div id="passDetails">
+      <div id="passPair">
+       <button data-target="source" aria-label="Show source clip"><canvas width="280" height="230" aria-hidden="true"></canvas>Source</button>
+       <button data-target="result" aria-label="Show edited clip"><canvas width="280" height="230" aria-hidden="true"></canvas>Result</button>
+      </div>
+      <div id="passPicks" role="group" aria-label="Inspect details">
+       <button data-detail="cake">Cake</button><button data-detail="paws">Paws</button><button data-detail="chef">Chef</button>
+      </div>
+     </div>
+    </aside>
+    <div class="camera-foot">
+     <span id="passNote"></span>
+     <button id="passInfo" aria-haspopup="dialog">Edit breakdown ↗</button>
+    </div>
+   </div>
+   <div id="lightStudy" hidden>
+    <div id="lightWelcome" hidden>
+     <div id="lightWorkspace">
+      <img id="lightCapture" alt="Lumify Living LookDev with Living Environment selected">
+      <div id="lightAnchor"></div>
+      <div id="lightCue"><small>Living Light Sweep · 8 s</small>Lock the camera. Let the valley fall dark, then bring sunlight back across the stone.</div>
+      <div id="lightBeats" role="group" aria-label="Inspect the eight-second light sweep"></div>
+     </div>
+    </div>
+    <div class="camera-head">
+     <strong><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"/></svg><span id="lightTitle">Environment</span></strong>
+     <div id="lightModes" role="group" aria-label="Lighting workflows">
+      <button data-light="sweep">Light Sweep</button><button data-light="inspect">Inspect</button><button data-light="shift">Shift Light</button>
+     </div>
+    </div>
+    <div id="lightGate">
+     <video id="lightMovie" muted playsinline loop preload="none" aria-label="An eclipse casts a moving shaft of sunlight over a rider between two stone guardians"></video>
+     <button id="lightToggle" aria-label="Pause eclipse"></button>
+     <div id="lightRegion" hidden></div>
+     <div id="lightMap" hidden>
+      <img id="lightBase" alt="First Light, the original eclipse still" draggable="false">
+      <div id="lightGuides">
+       <svg viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true"><line id="lightRay" stroke="#8affeb" stroke-width="4" stroke-dasharray="17 12"/></svg>
+       <button id="lightOrigin" aria-label="Move source light" title="Drag to move the light"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3 20 4"/></svg></button>
+       <button id="lightAim" title="Drag to aim" aria-label="Aim light ray"><i></i></button>
+      </div>
+      <div id="lightPlates"></div>
+     </div>
+    </div>
+    <aside id="lightRail" aria-label="Light sweep controls">
+     <div id="lightSetup" class="hudPair" hidden>
+      <img src="media/workflows/light.webp" alt="Environment Presets with Living Light Sweep selected">
+      <img src="media/workflows/modifiers.webp" alt="Preserve world layout, no new subjects, motivated atmosphere and lighting continuity">
+     </div>
+     <div id="lightRecipe">
+      <span>Environment</span><strong>Living Light Sweep</strong>
+      <div><b>✓</b> Preserve world layout</div>
+      <div><b>✓</b> Lighting continuity</div>
+      <div><b>✓</b> Motivated atmosphere</div>
+      <div><b>✓</b> No new subjects</div>
+     </div>
+     <div id="lightSamples" hidden><span>Sample area</span><div id="lightSpots" role="group" aria-label="Measure an area"></div></div>
+     <div id="lightGraph">
+      <div>Mean luma <output id="lightReading"></output></div>
+      <div id="lightPlot">
+       <svg viewBox="0 0 192 65" preserveAspectRatio="none" aria-hidden="true">
+        <defs><linearGradient id="sunFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffbd61" stop-opacity=".38"/><stop offset="1" stop-color="#ffbd61" stop-opacity=".02"/></linearGradient></defs>
+        <path id="lightArea" fill="url(#sunFill)"/><path id="lightLine" fill="none" stroke="#ffbe66" stroke-width="2" vector-effect="non-scaling-stroke"/>
+       </svg>
+       <i></i><input id="lightMeter" aria-label="Scrub brightness trace" type="range" min="0" max="191" value="0">
+      </div>
+     </div>
+    </aside>
+    <aside id="lightPlace" hidden aria-label="Shift Light controls">
+     <div id="lightSettings">
+      <span>Exterior · Natural</span>
+      <strong id="lightState">Placement guide</strong>
+      <div>Source <b id="lightCoord"></b></div>
+      <div>Ray angle <b id="lightAngle"></b></div>
+     </div>
+     <div id="lightPositions" role="group" aria-label="Light positions"></div>
+    </aside>
+    <div class="camera-foot"><span id="lightNote"></span><button id="lightInfo" aria-haspopup="dialog">Lighting breakdown ↗</button></div>
+   </div>
+  </div>
+  <div id="reelTitle" aria-hidden="true"><span></span><strong></strong></div>
+  <div id="tools">
+   <div id="ultramarineTransport" hidden>
+    <button id="ultramarinePlay" aria-label="Play film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg></button>
+    <button id="ultramarineSetup" title="Replay the Audio Studio introduction">Setup</button>
+    <input id="ultramarineSeek" type="range" min="0" max="636" step="1" value="0" aria-label="Scrub film">
+    <span id="ultramarineTime">00:00.0 / 00:26.5</span>
+   </div>
+   <div id="hermesTransport" hidden>
+    <button id="hermesPlay" aria-label="Play walkthrough"></button>
+    <div>
+     <div id="hermesChapters" role="group" aria-label="Review chapters"></div>
+     <input id="hermesSeek" type="range" min="0" value="0" step=".01" aria-label="Scrub art direction walkthrough">
+    </div>
+   </div>
+   <div id="sparkTransport" hidden>
+    <button id="sparkPlay" aria-label="Play walkthrough"></button>
+    <div id="sparkTrack"><div id="sparkChapters"></div>
+     <input type="range" id="sparkSeek" min="0" step=".01" value="0" aria-label="Scrub Sparks walkthrough">
+    </div>
+   </div>
+   <div id="lightTransport" hidden>
+    <button id="lightPlay" aria-label="Play light sweep"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg></button>
+    <div id="lightTimeline"><div id="lightMarks" role="group" aria-label="Eclipse moments"></div><input id="lightSeek" type="range" min="0" max="191" value="0" aria-label="Scrub the eclipse by frame"></div>
+    <span id="lightClock" title="Seconds and frames">00:00</span>
+    <button id="lightSpeed" aria-label="Change light sweep speed">1×</button>
+    <div id="lightActions" hidden>
+     <button id="lightReset">↺ Reset</button>
+     <div id="lightViews" role="group" aria-label="Shift Light stages"><button data-view="source">Source</button><button data-view="guide">Guide</button><button data-view="result">Result</button></div>
+     <button id="lightReturn">▶ <span>Light Sweep</span></button>
+    </div>
+   </div>
+   <div id="passTransport" hidden>
+    <button id="passPlay" aria-label="Play Creative Direction"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg></button>
+    <div id="passTrack"><span id="passLead" aria-hidden="true">Setup</span>
+     <div id="passStrip" aria-hidden="true"></div>
+     <input id="passSeek" aria-label="Scrub both clips by frame" type="range" min="0" max="95" step="1" value="0">
+    </div>
+    <span id="passClock" title="Seconds and frames">00:00</span>
+    <button id="passSpeed" title="Change playback speed">1×</button>
+    <button id="passReplay" aria-label="Replay edit breakdown" title="Replay edit breakdown">↺ <span>Replay edit</span></button>
+   </div>
+   <div id="cutTransport" hidden>
+    <button id="cutPlay" aria-label="Play sequence"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg></button>
+    <div id="cutTrack"><span id="cutSetupLabel" aria-hidden="true">Setup</span>
+     <div id="cutStrip" aria-hidden="true"></div>
+     <input id="cutSeek" type="range" min="0" step="1" value="0" aria-label="Scrub sequence by frame">
+    </div>
+    <div id="cutSteps">
+     <button id="cutPrev" title="Previous frame" aria-label="Previous frame"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 4h2v12H3zM16 4 6 10l10 6z"/></svg></button>
+     <span id="cutClock" title="Seconds and frames"></span>
+     <button id="cutNext" title="Next frame" aria-label="Next frame"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M15 4h2v12h-2zM4 4l10 6-10 6z"/></svg></button>
+    </div>
+   </div>
+   <div id="layerTransport" hidden>
+    <button id="layerPlay" aria-label="Play layer demo"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg></button>
+    <div id="layerChapters" role="group" aria-label="Layer replay chapters">
+     <input type="range" id="layerScrub" aria-label="Scrub layer replay" min="0" step="0.01" value="0">
+    </div>
+    <button id="layerEdit" aria-label="Edit layers" title="Edit layers"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M4 7h7m5 0h4M4 17h3m5 0h8"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg><span>Edit layers</span></button>
+   </div>
+   <div id="transport">
+    <button id="playDemo" aria-label="Play demo">
+     <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg>
+    </button>
+    <div id="chapters" role="group" aria-label="Nano Camera demonstrations">
+     <input id="scrub" aria-label="Scrub camera replay" type="range" min="0" max="23.8" value="0" step="0.01">
+    </div>
+   </div>
+   <button id="review" aria-controls="views" aria-expanded="false">
+    <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M6 20h12M4 13l5-5 4 4 3-3 5 5"/></svg>
+    <span>Frames</span><b></b>
+   </button>
+   <div id="views" role="group" aria-label="Artwork views"></div>
+   <button id="expand" class="circle" aria-label="Expand artwork"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+  </div>
+ </section>
+ <article>
+  <div class="openingTitle" aria-hidden="true">Inside <em>Lumify</em></div>
+  <div id="credit"></div>
+  <h1></h1>
+  <p id="story" aria-live="polite"></p>
+  <dl id="settings" hidden aria-label="Camera guide settings">
+   <div><dt>Lens</dt><dd></dd></div>
+   <div><dt></dt><dd></dd></div>
+   <div><dt></dt><dd></dd></div>
+  </dl>
+  <div class="actions">
+   <button id="replayFrame" hidden>Replay this camera</button>
+   <button id="demoInfo" aria-haspopup="dialog" aria-controls="demo"><span aria-hidden="true">i</span> About this demo</button>
+  </div>
+ </article>
+</main>
+<footer>
+ <nav aria-label="Selected work"></nav>
+ <div id="arrows">
+  <button class="circle" id="prev" aria-label="Previous project">←</button>
+  <button class="circle" id="next" aria-label="Next project">→</button>
+ </div>
+</footer>
+<dialog id="ultramarineInfo" aria-labelledby="ultramarineHeading">
+ <button class="circle close" aria-label="Close film notes">×</button>
+ <small>Inside Lumify · Audio Studio</small>
+ <h2 id="ultramarineHeading">Music, SFX, and Dialogue Creation</h2>
+ <p>A cellist draws her bow. A streak of blue breaks free of the gallery wall and gallops back to her.</p>
+ <p>Turn on audio to hear the cello give way to hoofbeats. Select a track to hear it on its own or choose Full mix.</p>
+ <p>Switch stages during playback, or pause and drag the Compare line across a frame.</p>
+ <p>This playback demo combines an Eleven Music v2.5 score with Mirelo SFX 2.1 effects, edited and mixed locally.</p>
+ <small>Kling 4.5 + custom brush animation · 1080p · 26.5 seconds · 24 fps</small>
+</dialog>
+<dialog id="hermesInterface" aria-labelledby="hermesInterfaceTitle">
+ <button class="circle close" aria-label="Close Lumify interface">×</button>
+ <small id="hermesInterfaceTitle">Lumify · Starting image</small>
+ <div role="group" aria-label="Captured workflow">
+  <button>Direction</button><button>Review brief</button><button>Lighting notes</button>
+ </div>
+ <button id="hermesZoom" aria-label="Enlarge Hermes panel"><img alt=""></button>
+</dialog>
+<dialog id="hermesInfo" aria-labelledby="hermesHeading">
+ <button class="circle close" aria-label="Close walkthrough notes">×</button>
+ <small>Inside Lumify · Hermes</small>
+ <h2 id="hermesHeading">Parade night</h2>
+ <p>Move a sunny lunch to Mardi Gras night. Keep the framing, cast and performances in place.</p>
+ <p>In Lumify, Hermes drafted the exterior brief and traced the parade light through all six shots. The gold crescent fills the street. By the last shot, only its glow reaches the boy.</p>
+ <p>Select a shot to follow its references, or drag across the frame to compare daylight and parade night.</p>
+</dialog>
+<dialog id="hermesSheet" aria-labelledby="hermesSource">
+ <button class="circle close" aria-label="Close reference">×</button>
+ <small>Shared reference · Parade night</small>
+ <h2 id="hermesSource"></h2>
+ <img alt="">
+ <p></p>
+ <div role="group" aria-label="Inspect a linked shot"></div>
+</dialog>
+<dialog id="sparkInfo" aria-labelledby="sparkHeading">
+ <button class="circle close" aria-label="Close shot breakdown">×</button>
+ <small>Inside Lumify · Sparks</small>
+ <h2 id="sparkHeading">Beulah Takes Flight</h2>
+ <p>Select a storyboard panel to see how the camera and character direction work together. Play from any shot.</p>
+ <p>This six-panel preview extends the current four-panel Sparks layout. Each shot was animated with Kling 4.5 through Lumify.</p>
+</dialog>
+<dialog id="lightBreakdown" aria-labelledby="lightHeading">
+ <button class="circle close" aria-label="Close lighting breakdown">×</button>
+ <small>Inside Lumify · Living LookDev</small>
+ <h2 id="lightHeading">Light in motion</h2>
+ <p>Select a moment to see how the brightness changes on the stone, dust or cloak.</p>
+ <div id="lightFrames"></div>
+ <p>The graph tracks the selected area across all eight seconds.</p>
+ <h3>Shift Light</h3>
+ <p id="lightExplanation"></p><button id="lightTry">Open Shift Light ↗</button>
+</dialog>
+<dialog id="passBreakdown" aria-labelledby="passTitle">
+ <button class="circle close" aria-label="Close edit breakdown">×</button>
+ <small>VFX Edit · Aleph 2.0</small>
+ <h2 id="passTitle">Keep the catch</h2>
+ <p>The icing changes from pink to chocolate and gold. Watch the chef’s paws as he catches the cake.</p>
+ <div id="passMoments">
+  <button data-frame="5"><img alt="">The lean ↗</button>
+  <button data-frame="20"><img alt="">The catch ↗</button>
+  <button data-frame="29"><img alt="">The wobble ↗</button>
+ </div>
+ <p>Select a moment to pause both clips. Drag the divider over the cake or choose Paws to inspect the contact up close.</p>
+
+</dialog>
+<dialog id="cutBreakdown" aria-labelledby="cutTitle">
+ <button class="circle close" aria-label="Close shot breakdown">×</button>
+ <small>Seedance 2.6 · Native audio</small>
+ <h2 id="cutTitle">The handoff</h2>
+ <p>Follow the cue from clarinet to piano to drums. Select a shot to inspect the cut, or use Match to compare it with the opening frame.</p>
+ <div class="eyelines">
+  <button data-frame="62"><img alt="The clarinetist"><span>02 &nbsp; Cue ↗</span></button>
+  <button data-frame="116"><img alt="The pianist"><span>03 &nbsp; Reply ↗</span></button>
+  <button data-frame="182"><img alt="The drummer"><span>04 &nbsp; Fill ↗</span></button>
+  <button data-frame="420"><img alt="The full quartet"><span>05 &nbsp; Groove ↗</span></button>
+ </div>
+ <p class="cutSpec">1920 × 1080 &nbsp;·&nbsp; 24 fps &nbsp;·&nbsp; Stereo</p>
+ <p>Seedance generated the picture and sound together. The encore comes from a second performance.</p>
+</dialog>
+<dialog id="layerBreakdown" aria-labelledby="layerTitle">
+ <button class="circle close" aria-label="Close layer breakdown">×</button>
+ <small>Seedream 5.5 · Layerize</small>
+ <h2 id="layerTitle">Living layers</h2>
+ <p>Select a layer to inspect it, then open it in Edit to move or hide it.</p>
+ <div id="layerInspect"><img alt=""></div>
+ <div id="layerPicks" role="group" aria-label="Inspect a layer"></div>
+ <p id="layerNote" aria-live="polite"></p>
+ <button id="layerTry">Open in Edit ↗</button>
+</dialog>
+<dialog id="demo" aria-labelledby="demoTitle">
+ <button class="circle close" aria-label="Close demo details">×</button>
+ <small>Inside Lumify</small>
+ <h2 id="demoTitle">Nano Camera</h2>
+ <p id="demoNote">Explore five angles from one frame. Teal marks areas outside the original view.</p>
+ <p>For the aerial shot, the camera rises above the platform until the entire whale comes into view.</p>
+ <button id="interface" aria-haspopup="dialog">▶ Full World View recording</button>
+</dialog>
+<dialog id="direction" aria-labelledby="editTitle">
+ <button class="circle close" aria-label="Close low angle comparison">×</button>
+ <small>World View · Camera 04</small>
+ <h2 id="editTitle">Low angle edit</h2>
+ <div class="inputs">
+  <figure><img loading="lazy" src="media/aerial.webp" alt="Original aerial reference for Low"><figcaption>Target source</figcaption></figure>
+  <figure><img loading="lazy" src="media/low-pass.webp" alt="Low camera pass"><figcaption>Camera reference</figcaption></figure>
+ </div>
+ <p>The camera drops below the girl’s hand. The platform slips out of view as the whale fills the sky.</p>
+</dialog>
+<dialog id="aerialEdit" aria-labelledby="aerialTitle">
+ <button class="circle close" aria-label="Close aerial breakdown">×</button>
+ <small>World View · Camera 05</small>
+ <h2 id="aerialTitle">Aerial edit</h2>
+ <div id="editSteps" role="group" aria-label="Aerial process"></div>
+ <div id="editPreview">
+  <img id="editBefore" alt="">
+  <div id="editCrop"><img id="editAfter" alt=""></div>
+  <video id="topDown" playsinline muted controls preload="none" hidden poster="media/overlook-level.webp" src="media/world-top-down-v5.mp4" aria-label="From Overlook to the full aerial, including the track correction"></video>
+  <div id="editLine" aria-hidden="true"><span>‹ ›</span></div>
+  <input type="range" id="editRange" min="0" max="100" value="50" aria-label="Reveal the edited image">
+ </div>
+ <div id="editLegend"><span>After</span><span>Before</span></div>
+ <p id="editCaption" aria-live="polite"></p>
+</dialog>
+<dialog id="recording" aria-labelledby="recordTitle">
+ <button class="circle close" aria-label="Close interface recording">×</button>
+ <h2 id="recordTitle">Inside Lumify</h2>
+ <video controls playsinline muted preload="none" poster="media/nano-camera.webp" src="media/world-interface-v5.mp4" aria-label="Lumify World View controls and aerial edit walkthrough"></video>
+ <p>World View screen recording followed by the stabilized Overlook guide, platform repair and aerial edit.</p>
+</dialog>
+<dialog id="about" aria-labelledby="name">
+ <button class="circle close" aria-label="Close biography">×</button>
+ <small>Artist &amp; Platform Architect</small>
+ <h2 id="name">Ronnie <em>Cleland</em></h2>
+ <p>I’ve spent over 20 years working in animation, visual effects and real-time production. I still think about software in terms of the shot I’m working on.</p>
+ <p>I co-founded Lumify AI, where I design and build tools for artists. These eight showcases use saved Lumify work to explore camera position, layers, continuity, video editing, light, storyboarding, art direction and filmmaking.</p>
+ <a href="../index.html#skills">More about my work →</a>
+</dialog>
+<dialog id="large" aria-label="Expanded artwork">
+ <button class="circle close" aria-label="Close expanded artwork">×</button>
+</dialog>
+</body>
+</html>

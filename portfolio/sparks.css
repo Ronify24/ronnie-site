@@ -1,0 +1,105 @@
+#frame[data-project=sparks] #stage{aspect-ratio:1.63;container-type:size;background:#0c161f;box-shadow:0 16px 60px #0005,inset 0 0 0 1px #b7e8ff24}
+#sparkStudy{position:absolute;inset:0;padding:1.6cqw;display:flex;gap:3cqw;align-items:center;font:600 1.65cqw/1.2 Arial}
+#sparkGate{height:100%;aspect-ratio:1;position:relative;overflow:hidden;border-radius:.65em;background:#03090d}
+#sparkBoard,#sparkStill{position:absolute;inset:0;width:100%;height:100%}
+#sparkBoard{display:grid;grid-template-columns:1fr 1fr;gap:.4em}
+#sparkBoard button{position:relative;border-radius:.48em;overflow:hidden}
+#sparkBoard button:is(:hover,[aria-pressed=true]){outline:.24em solid var(--mint);outline-offset:-.24em}
+#sparkRail{flex:1;min-width:0;padding-right:1.5cqw;display:flex;flex-direction:column;height:96%;justify-content:space-between}
+#sparkRail strong{display:flex;align-items:center;font-size:1.4em;gap:.35em}
+#sparkRail svg{width:1.55em;color:#a2fdf1}
+#sparkStep,#sparkDetails{color:var(--mint)}
+#sparkStep{letter-spacing:.08em;text-transform:uppercase;font-size:.82em}
+#sparkRail h3{font:normal 3.9cqw/1 Barlow,sans-serif;text-transform:uppercase;margin:.27em 0}
+#sparkNote{font:400 1.75cqw/1.36 Arial;color:#cedce1;min-height:2.72em;margin:0}
+#sparkAction{background:var(--mint);color:#04161c;border-radius:2em;padding:.82em 0}
+#sparkAction:hover{background:#adfff2}
+#sparkDetails{align-self:center;font-size:.94em}
+#sparkTransport{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+#sparkPlay{font-size:18px;color:var(--mint);width:32px;height:40px}
+#sparkTrack{flex:1;min-width:0}
+#sparkChapters{display:flex;justify-content:space-between;font-size:clamp(10px,1vw,15px)}
+#sparkSeek{display:block;width:100%;height:18px;margin:0;appearance:none;cursor:ew-resize;background:linear-gradient(90deg,var(--mint) var(--played),#ffffff40 var(--played)) center/100% 3px no-repeat;accent-color:var(--mint)}
+#sparkSeek::-webkit-slider-thumb{appearance:none;background:var(--mint);width:11px;height:11px;border-radius:50%}
+@media(max-aspect-ratio:11/10){
+ main #frame[data-project=sparks]{flex-basis:min(114vw + 60px,54dvh)}
+}
+#sparkBoard button{background-size:cover}
+#sparkStill{object-fit:contain}
+#sparkNote{font-size:2.05cqw;border:1px solid #ffffff30;padding:1em;border-radius:.6em;background:#060f16;color:#fff}
+#sparkStyle{display:flex;align-items:center;justify-content:space-between;color:#bdd0db}
+#sparkStyle b{border:1px solid #74cfc8;border-radius:.5em;padding:.65em;color:#b8fff6;background:#153637}
+#sparkPlan{display:grid;gap:.45em;counter-reset:shot}
+#sparkPlan button{display:flex;align-items:center;gap:.75em;text-align:left;border-radius:.45em;padding:.65em;font-size:1.54cqw;background:#16242e;counter-increment:shot}
+#sparkPlan button::before{content:counter(shot,decimal-leading-zero);color:var(--mint);font-size:.9em}
+#sparkPlan button:hover,#sparkPlan [aria-pressed=true]{background:#204047}
+#sparkCinema{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+#sparkFilm{display:block;width:100%;aspect-ratio:16/9;min-height:0;object-fit:contain;background:#020506}
+@container (max-aspect-ratio: 6/5){
+ #frame[data-project=sparks] #stage{width:min(100%,calc((100cqh - 60px)*.89));aspect-ratio:.89}
+ #sparkStudy{display:block;padding:3cqw;font-size:3cqw}
+ #sparkGate{height:56cqw;width:56cqw;margin:0 auto}
+ #sparkRail{position:static;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:2cqw;padding:0;margin-top:3cqw;height:47cqw}
+ #sparkRail strong{position:absolute;left:3%;top:4%;font-size:3.1cqw;flex-direction:column}
+ #sparkRail>div:nth-child(2){grid-column:span 2;display:flex;gap:3cqw;align-items:center;flex-wrap:wrap}
+ #sparkRail h3{font-size:4.7cqw;margin:0}
+ #sparkNote{font-size:3.45cqw;padding:2cqw;width:100%}
+ #sparkPlan,#sparkStyle{grid-column:span 2}
+ #sparkPlan{grid-template-columns:1fr 1fr;gap:1cqw}
+ #sparkPlan button{font-size:2.85cqw;gap:1.5cqw;padding:1.6cqw}
+ #sparkAction,#sparkDetails{font-size:3cqw}
+}
+@media(max-width:600px){
+ #sparkPlan button{font-size:max(10px,2.85cqw)}
+}
+/* The board belongs to the film, independent of the fading page transport. */
+#frame[data-project=sparks]:has(#sparkStudy[data-step="3"]){--panel:min(100%,calc((100cqh - 60px)*1.5))}
+#frame[data-project=sparks] #stage:has(#sparkStudy[data-step="3"]){width:var(--panel);aspect-ratio:1.5;flex:none}
+#sparkCinema>div{display:grid;grid-template-columns:1fr 72% 1fr;align-items:center;flex:1;color:var(--mint);font-size:clamp(10px,1.55cqw,21px)}
+#sparkCinema>div>button{min-height:36px}
+#sparkCuts{display:grid;grid-template-columns:repeat(6,1fr);gap:1.3cqw}
+#sparkCuts button{position:relative;aspect-ratio:16/9;border-radius:.35em;background:#000}
+#sparkCuts img{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;opacity:.62;transition:opacity .15s}
+#sparkCuts :is(button:hover,[aria-pressed=true]) img{opacity:1}
+#sparkCuts [aria-pressed=true]{outline:clamp(2px,.28cqw,4px) solid var(--mint);outline-offset:.23cqw}
+#sparkGate{display:flex;flex-direction:column;justify-content:center;background:transparent;gap:1.4cqw}
+#sparkStill{position:static;height:auto;max-height:80%;border-radius:.55em;order:-1}
+#sparkBoard{height:auto;inset:auto 0;align-self:center}
+#sparkBoard button{aspect-ratio:16/9}
+#sparkPlan button{padding:.58em .75em}
+#sparkRail h3{font-size:3.3cqw}
+@container (max-aspect-ratio: 6/5){
+ #sparkGate{width:94cqw;height:56cqw;align-items:center}
+ #sparkRail strong{display:none}
+ #sparkRail h3{font-size:4.7cqw}
+ #sparkRail>div:nth-child(2){gap:1.4cqw}
+ #sparkBoard{grid-template-columns:repeat(3,1fr)}
+ #sparkPlan button{padding:1.45cqw}
+ #sparkStyle b{padding:.32em}
+ #sparkCinema>div{grid-template-columns:1fr 67% 1fr}
+}#sparkSketch{position:relative;width:100%;aspect-ratio:700/466;background:white;border-radius:.7em;overflow:hidden}
+#sparkSketch img{position:absolute;inset:0;width:100%;height:100%}
+#sparkSketch img+img{clip-path:inset(0 100% 0 0);transition:clip-path .85s ease-in-out}
+#sparkSketch.paint img+img{clip-path:inset(0)}
+#sparkSketch span{position:absolute;bottom:3%;left:2%;padding:.6em .85em;border-radius:.45em;background:#10232c;color:var(--mint);font-size:.95em}
+#sparkPlan button{border:1px solid #29414a;background:#09181e}
+#sparkPlan button::before{border-radius:50%;padding:.32em;background:#123335}
+#sparkPlan button[aria-pressed=true]{border-color:#70d8cb;background:#153238}
+#sparkBoard{gap:.65em}
+#sparkStudy[data-step="2"] #sparkBoard{position:static;width:100%;grid-template-columns:repeat(6,1fr);gap:.45em}
+#sparkStudy[data-step="2"] #sparkBoard button{border-radius:.22em}
+#sparkDirection{display:grid;grid-template-columns:1fr auto;align-items:center;margin:0;gap:.5em;color:#c5d6db}
+#sparkDirection dd{margin:0;background:#153238;border:1px solid #326360;color:#bcfff4;border-radius:.5em;padding:.48em .7em;text-align:center}
+#sparkStudy[data-step="2"] #sparkNote{padding:0;border:0;background:none;color:#c5d6db;min-height:0}
+@media(prefers-reduced-motion:reduce){#sparkSketch img+img{transition:none}}
+@container (max-aspect-ratio:6/5){
+ #sparkSketch{width:82cqw}
+ #sparkSketch span{font-size:.78em}
+ #sparkBoard{gap:1.4cqw}
+ #sparkStudy[data-step="2"] #sparkStill{max-width:100%;width:auto}
+ #sparkDirection{grid-column:span 2;grid-template-columns:repeat(3,1fr);text-align:center;gap:1cqw}
+ #sparkDirection dt{grid-row:1;font-size:.9em}
+ #sparkDirection dd{padding:.45em 0}
+ #sparkPlan button{padding:.8cqw}
+ #sparkStudy[data-step="2"] #sparkRail>div:nth-child(2){align-content:center}
+}

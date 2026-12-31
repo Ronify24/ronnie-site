@@ -1,0 +1,173 @@
+/* Keep the tool and its purpose together, independent of the carousel title. */
+.toolStory #credit{
+ display:flex;align-items:center;gap:.64em;white-space:nowrap;
+ font:700 clamp(14px,1.48vw,30px)/1.14 Barlow,Arial,sans-serif;
+ letter-spacing:.035em;text-transform:uppercase
+}
+.toolStory #credit strong{
+ color:#f3fafb;font:inherit;letter-spacing:0;text-transform:none;
+ padding-left:.65em;border-left:1px solid #73c3ba99
+}
+.toolStory h1{font-size:min(6.15vw,10.8dvh);margin:.24em 0 .28em}
+.toolStory #story{max-width:20vw;font-size:clamp(14px,1.18vw,22px);line-height:1.42}
+#worldDesk{
+ position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+ z-index:5;background:#071117;cursor:pointer;transform-origin:40% 53%
+}
+#frame[data-project=world] #chapters{grid-template-columns:var(--segments)}
+#layerDesk{
+ position:absolute;right:2.95%;aspect-ratio:320/675;height:73%;top:13.5%;
+ opacity:var(--palette);cursor:pointer
+}
+#layerDesk img{width:100%;height:100%;object-fit:contain}
+#layerRail{opacity:calc(1 - var(--palette,0))}
+#large #reelTitle strong{font-size:clamp(11px,1.2vw,20px)}
+@media(max-aspect-ratio:11/10){
+ .toolStory #credit{justify-content:center;font-size:clamp(16px,4.4vw,25px)}
+ main:has(#frame) article.toolStory h1{font-size:min(10.8vw,6.4dvh);margin:.15em 0}
+ .toolStory #story{max-width:min(88vw,32em);font-size:clamp(13px,2.1vw,19px)}
+}
+@media(max-height:575px) and (orientation:landscape){
+ .toolStory h1{font-size:min(6.1vw,9dvh)}
+ .toolStory #story{font-size:12px;line-height:1.24}
+}
+@container monitor (width < 715px){
+ #frame[data-project=world] #chapters{display:grid;gap:0;grid-template-columns:1fr 1.27fr 1.17fr 1fr .73fr 1fr}
+ #frame[data-project=world] #chapters button{font-size:clamp(8px,2.4cqw,11px);text-align:center}
+}
+@container (aspect-ratio < 1.35){
+ #living #layerDesk{height:68%;right:1.6%;top:15%}
+ #living #layerGate{transform-origin:left center;transform:translateY(calc(18% * var(--palette,0))) scale(calc(1 - .34 * var(--palette,0)))}
+}
+@container (width < 440px){
+ #frame[data-project=world] #review{font-size:0;gap:0;padding:0 6px;height:31px}
+ #frame[data-project=world]:not(.reviewing) #review svg{display:block;width:17px}
+ #frame[data-project=world].reviewing #review{font-size:10px}
+ #frame[data-project=world] #review b{display:none}
+ #large #reelTitle{gap:.6em}
+ #large #reelTitle strong{padding-left:.6em;font-size:clamp(9px,2.9vw,12px)}
+}
+
+#large:has([data-project=world]) .close{z-index:10}
+#layerDesk img{display:block;pointer-events:none}
+#layerDesk button{position:absolute;left:0;width:100%;height:11.2%;border-radius:.7em}
+#layerDesk button:is(:hover,:focus-visible){box-shadow:inset 0 0 0 1px var(--mint);background:#62f5df12}
+#large #reelTitle.toolSlate span{font:normal clamp(15px,1.5vw,26px) Barlow;letter-spacing:.02em;text-transform:uppercase}
+#large #reelTitle.toolSlate strong{font-weight:600}
+@container (width < 540px){
+ #large #reelTitle.toolSlate span{font-size:clamp(11px,3.8cqw,16px)}
+ #large #reelTitle.toolSlate strong{font-size:clamp(9px,3cqw,12px)}
+}
+
+@container monitor (width < 360px){
+ #large #frame[data-project=world] #chapters button{font-size:0}
+ #large #frame[data-project=world] #chapters{counter-reset:shot -1}
+ #large #frame[data-project=world] #chapters button::before{counter-increment:shot;content:counter(shot,decimal-leading-zero);font-size:10px}
+ #large #frame[data-project=world] #chapters button:first-child::before{content:'Setup';font-size:9px}
+}
+
+/* Frame-synced crops of Lumify's In Context controls. */
+#cutBeats{display:grid;align-items:center;min-height:0;overflow:hidden}
+#cutBeats img,.hudPair img{width:100%;height:auto;display:block}
+.hudPair{width:100%;display:grid;align-items:center;gap:.85cqw}
+#passSetup:not([hidden])~#passBrief,#lightSetup:not([hidden])~#lightRecipe{display:none}
+#lightRail:has(#lightSetup:not([hidden])) #lightGraph{height:30%}
+#sparkRail strong svg{flex-shrink:0}
+#large #reelTitle.toolSlate{max-width:98%;text-align:center}
+#large #reelTitle.toolSlate strong{white-space:normal;text-wrap:balance}
+@media(prefers-reduced-motion:no-preference){
+ #cutBeats img,.hudPair,#passBrief,#lightRecipe,.projectCutAudioStudioBody>strong{animation:hud-in .32s ease both}
+ @keyframes hud-in{from{opacity:0;transform:translateY(.4em)}}
+}
+@media(max-aspect-ratio:11/10){
+ main:has([data-project=director]) article.toolStory h1{font-size:min(9.5vw,6.2dvh)}
+ main:has([data-project=continuity]) article.toolStory h1{font-size:min(9vw,6.1dvh)}
+ main:has(#frame[data-project=hermes]) article.toolStory h1{font-size:min(7.15vw,5.3dvh)}
+ main:has(#frame[data-project=cinema]) article.toolStory h1{font-size:min(7.1vw,4.9dvh);text-wrap:balance}
+}
+@container (aspect-ratio >= 1.35){
+ #continuity,#directing,#lightStudy{grid-template-columns:73% 27%}
+ #cutRail{height:39.99cqw}
+ #cutRail:has(#cutBeats:not([hidden])){grid-template-rows:7% 37% 56%}
+ #cutRail:has(#cutBeats:not([hidden])) #cutRows :is(span,b){align-self:center}
+ #cutBeats img{height:100%;object-fit:contain;min-height:0}
+ #cutRail:has(#cutBeats:not([hidden])) #cutRows{gap:.24em}
+ #cutRail:has(#cutBeats:not([hidden])) #cutRows button{display:flex;align-items:center;gap:.35em;font-size:.9em}
+ #cutRail:has(#cutBeats:not([hidden])) #cutRows img{width:44%;margin-right:.2em}
+ #passRail:has(#passSetup:not([hidden])) #passDetails{flex-direction:row;gap:.45em}
+ #passRail:has(#passSetup:not([hidden])) #passPicks{flex-direction:column;width:45%;gap:.26em}
+ #passRail:has(#passSetup:not([hidden])) #passPicks button{padding:.28em .4em;font-size:.86em}
+}
+@container (aspect-ratio < 1.35){
+ #cutRail:has(#cutBeats:not([hidden])){display:grid;grid-template-columns:54% 44%;gap:2%;grid-template-rows:100%;align-items:center}
+ #cutBeats{height:100%}
+ #cutBeats img{object-fit:cover;object-position:50% 95%;height:100%;min-height:0}
+ #cutRail:has(#cutBeats:not([hidden])) #cutRows{gap:2px;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #cutRail:has(#cutBeats:not([hidden])) #cutRows b{display:none}
+ #cutRail:has(#cutBeats:not([hidden])) #cutRows button{justify-content:end;padding:.15em}
+ #passRail:has(#passSetup:not([hidden])),#lightRail:has(#lightSetup:not([hidden])){grid-template-columns:100%;padding:0;overflow:hidden}
+ .hudPair{height:100%;grid-template-columns:1fr 1fr;gap:2%;min-height:0}
+ .hudPair img{height:100%;object-fit:contain;min-height:0}
+ #passSetup:not([hidden])~#passDetails,#lightSetup:not([hidden])~#lightGraph{display:none}
+}
+@container (max-aspect-ratio:6/5){
+}
+
+@media(min-aspect-ratio:11/10){
+ main:has(#frame[data-project=hermes]) article.toolStory h1{font-size:min(4.05vw,8dvh)}
+}
+@media(max-aspect-ratio:11/10) and (max-height:740px){
+ main #frame:is([data-project=hermes],[data-project=cinema]){flex-shrink:1;min-height:0}
+ main:has(#frame:is([data-project=hermes],[data-project=cinema])){min-height:0}
+}
+@container (aspect-ratio < 1.35){
+ #cutRail:has(#cutBeats:not([hidden])) #cutRows button{font-size:2.4cqw}
+ #cutRail:has(#cutBeats:not([hidden])) #cutRows span{padding:.1em}
+}
+
+/* Keep the article's footprint fixed as the opening gives way to Spatial Camera. */
+.openingTitle{display:none}
+.opening article>:not(.openingTitle){opacity:var(--details)}
+.opening .openingTitle{
+ display:block;position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);
+ font:normal min(7.25vw,13dvh)/.9 Barlow,Impact,sans-serif;
+ text-transform:uppercase;letter-spacing:-.018em;opacity:var(--welcome)
+}
+.openingTitle em{display:block;color:var(--mint);font-style:normal}
+.opening #camera{visibility:hidden}
+.opening #large.idle #reelTitle.visible{opacity:1}
+.opening #large #reelTitle strong{display:none}
+.opening #large #reelTitle span{font:normal clamp(20px,3.6dvh,46px)/1 Barlow;letter-spacing:.02em}
+@media(max-aspect-ratio:11/10){
+ .opening .openingTitle{left:0;width:100%;font-size:min(14vw,8dvh)}
+ .openingTitle em{display:inline}
+}
+
+/* A soft 40° beam, anchored to the title so the existing fade drives both. */
+.opening main{overflow:clip}
+.opening .openingTitle,.opening #large #reelTitle span{
+ isolation:isolate;
+ text-shadow:0 0 .32em #9de9ff17
+}
+.opening .openingTitle::before,.opening #large #reelTitle span::before{
+ content:"";position:absolute;pointer-events:none;z-index:-1;
+ width:5.3em;height:5.7em;left:-2em;top:-2.15em;
+ background:
+  conic-gradient(from 90deg at 0 0,transparent 5deg,#5daeff11 18deg,#66bfff23 32deg,
+    #a0e4ff2b 40deg,#66c4ff20 48deg,#57adff0e 62deg,transparent 78deg),
+  radial-gradient(ellipse at 36% 34%,#569fff18,transparent 65%);
+ mask-image:radial-gradient(ellipse 71% 72% at 27% 26%,black 10%,#000b 51%,transparent 100%);
+ filter:blur(.29em)
+}
+.opening #large #reelTitle span{position:relative}
+.opening #large #reelTitle span::before{
+ left:50%;top:50%;transform:translate(-50%,-50%);width:130%;height:2em;
+ background:radial-gradient(ellipse,#78cfff23,transparent 70%);mask-image:none
+}
+@media(max-aspect-ratio:11/10){
+ .opening .openingTitle::before{left:50%;transform:translateX(-55%);top:-1.95em}
+}
+
+@media (aspect-ratio > 11/10){
+ main:has(#frame[data-project=layers]) article.toolStory h1{font-size:min(5vw,9dvh)}
+}

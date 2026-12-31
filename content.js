@@ -1,14 +1,43 @@
 const portfolioContent = {
   "skills": [
     {
-      "title": "3D & real-time environments",
-      "summary": "Build worlds, shape surfaces and light scenes in real time.",
+      "title": "AI Image & Video Creation",
+      "summary": "Turn sketches and reference images into cinematic shots.",
+      "category": "craft",
+      "art": "generative-vision.webp",
+      "groups": {
+        "Image generation": [
+          "Concept art",
+          "Reference-guided images"
+        ],
+        "Image editing": [
+          "Relighting",
+          "Material changes",
+          "Selective edits"
+        ],
+        "Video generation": [
+          "Image-to-video",
+          "Camera movement",
+          "Performance transfer"
+        ],
+        "Visual consistency": [
+          "Character continuity",
+          "Style matching"
+        ]
+      },
+      "example": {
+        "slug": "directors-pass",
+        "title": "Keep the Catch"
+      }
+    },
+    {
+      "title": "3D Worlds & Environments",
+      "summary": "Build worlds and shape their atmosphere with light and texture.",
       "category": "craft",
       "art": "3d-real-time.webp",
       "groups": {
         "Worldbuilding": [
           "Unreal Engine",
-          "Worldbuilding",
           "USD"
         ],
         "Modeling & effects": [
@@ -18,170 +47,139 @@ const portfolioContent = {
         ],
         "Materials & lighting": [
           "Substance Suite",
-          "Lookdev"
+          "Look development"
         ]
+      },
+      "example": {
+        "slug": "world-view",
+        "title": "World View"
       }
     },
     {
-      "title": "Generative AI & image editing",
-      "summary": "Change the light, materials or time of day in a shot.",
-      "category": "craft",
-      "art": "generative-vision.webp",
-      "groups": {
-        "Image creation": [
-          "FLUX.3 + FLUX.2 Image Workflows",
-          "GPT Image 2.6 Flare + Sunburst",
-          "Nano Banana 3 / 2.1 + Gemini Image",
-          "Seedream 5.5 / 5.0 Flash + Pro",
-          "MiniMax H3 Image"
-        ],
-        "Editing & refinement": [
-          "Seedream 5.5 Layers + LumiLayers",
-          "Relighting + Material / Time-of-Day",
-          "Magnific Precision Upscaler V2"
-        ],
-        "Video & 3D": [
-          "Seedance 2.5 + Kling 4.0 / Omni",
-          "WAN 3.0 + LTX-2.3 + Veo 3.1",
-          "Trellis 2 + Tripo H3.1 (Runway)",
-          "Hunyuan3D + Marble Worlds"
-        ],
-        "Image analysis": [
-          "SAM Segmentation + Depth Anything",
-          "Vision Captioning + Reference Analysis"
-        ]
-      }
-    },
-    {
-      "title": "Editing & post-production",
-      "summary": "Cut picture to sound, refine color and finish the sequence.",
-      "category": "craft",
-      "art": "video-post.webp",
-      "groups": {
-        "Editing & sound": [
-          "DaVinci",
-          "Premiere Pro",
-          "Ableton Live"
-        ],
-        "Compositing & design": [
-          "After Effects",
-          "Photoshop"
-        ],
-        "Motion & performance": [
-          "MiniMax H3 Max + HappyHorse 1.1",
-          "HappyWan",
-          "Hailuo 3.0 + Gemini Omni Flash",
-          "Act-Two Performance Transfer"
-        ],
-        "Finishing": [
-          "Aleph 2.0 Video Editing",
-          "Magnific Video Upscaler",
-          "Runway Ruby HDR"
-        ]
-      }
-    },
-    {
-      "title": "Shot planning & direction",
-      "summary": "Plan camera moves, compare takes and choose the final cut.",
+      "title": "Art Direction & Storytelling",
+      "summary": "Plan the framing, color and movement that carry a story across shots.",
       "category": "craft",
       "art": "workflow-orchestration.webp",
       "groups": {
-        "Planning": [
-          "Script Import + Project Setup",
-          "Approved Reference Libraries",
-          "Saved Shot + Camera Direction"
+        "Storyboarding": [
+          "Script breakdown",
+          "Shot planning"
         ],
-        "Shot creation": [
-          "Batch Still Setup + Cost Review",
-          "Shot Still + Video Generation",
-          "Explicit Starting-Frame Selection"
+        "Camera direction": [
+          "Composition",
+          "Lens choice",
+          "Camera moves"
         ],
-        "Review & handoff": [
-          "Retained Takes + Source Tracking",
-          "Generation Log + Approved Estimates",
-          "Revision-Aware Review + Handoff"
-        ],
-        "Editorial & audio": [
-          "Preview + Use in Cut Controls",
-          "Cut Timing + Video Export",
-          "Speech, Music + Sound Workflows"
+        "Continuity": [
+          "Visual references",
+          "Lighting across shots",
+          "Take selection"
         ]
+      },
+      "example": {
+        "slug": "intelligent-art-direction",
+        "title": "Parade Night"
       }
     },
     {
-      "title": "Production pipelines",
-      "summary": "Keep each shot connected to its sources, revisions and costs.",
-      "category": "tech",
-      "art": "pipeline-backend.webp",
+      "title": "Editing & Post-Production",
+      "summary": "Bring picture, color and sound together in the final cut.",
+      "category": "craft",
+      "art": "video-post.webp",
       "groups": {
-        "Connecting services": [
-          "Python + Flask APIs",
-          "Server-Controlled Provider Routing",
-          "Runway + fal.ai + World Labs"
+        "Editing & color": [
+          "DaVinci Resolve",
+          "Premiere Pro"
         ],
-        "Jobs & delivery": [
-          "Durable Generation Claims",
-          "Async Jobs + Output Delivery",
-          "Bounded Media + Export Pipelines"
+        "Compositing": [
+          "After Effects",
+          "Photoshop"
         ],
-        "Costs & access": [
-          "Reviewed Quotes + Charge Consent",
-          "Capability + Ownership Enforcement"
-        ],
-        "Project history": [
-          "SQLite Project + Run History",
-          "Revision-Checked Project Saves",
-          "Retained Assets + Source Lineage"
+        "Sound design": [
+          "Ableton Live",
+          "Dialogue",
+          "Music and effects"
         ]
+      },
+      "example": {
+        "slug": "from-concept-to-cinema",
+        "title": "Ultramarine"
       }
     },
     {
-      "title": "Machine learning & vision",
-      "summary": "Adapt models and test how they read reference images.",
+      "title": "AI Creative Tools",
+      "summary": "Give artists control over camera angles, lighting and layers in AI images.",
       "category": "tech",
       "art": "data-science.webp",
       "groups": {
-        "Model adaptation": [
-          "PyTorch + CUDA",
-          "Diffusers + Transformers",
-          "LoRA + PEFT Adapters"
+        "Camera controls": [
+          "Lens choice",
+          "Camera position",
+          "3D scene navigation"
         ],
-        "Computer vision": [
-          "OpenCV + Kornia",
-          "Multimodal Vision Models",
-          "Reference + Image Normalization"
+        "Image controls": [
+          "Layer separation",
+          "Selective edits",
+          "Relighting"
         ],
-        "Testing & repeatability": [
-          "Model Input / Output Validation",
-          "Reproducible Generation Metadata",
-          "Offline Regression + Contract Tests",
-          "Runtime Readiness Checks"
+        "Reference tools": [
+          "Image analysis",
+          "Depth estimation",
+          "Object selection"
         ]
       }
     },
     {
-      "title": "GPU & cloud infrastructure",
-      "summary": "Run models on local or cloud GPUs and recover stalled jobs.",
+      "title": "Creative Workflows",
+      "summary": "Connect storyboards, AI shots and the final edit in one workspace.",
+      "category": "tech",
+      "art": "pipeline-backend.webp",
+      "groups": {
+        "Planning": [
+          "Script import",
+          "Storyboards",
+          "Shared references"
+        ],
+        "Shot creation": [
+          "Starting frames",
+          "Image and video generation"
+        ],
+        "Review & editing": [
+          "Take comparison",
+          "Version history",
+          "Timeline editing"
+        ]
+      }
+    },
+    {
+      "title": "Platform Architecture",
+      "summary": "Connect AI models, keep track of revisions and deliver finished media.",
       "category": "tech",
       "art": "compute-ops.webp",
       "groups": {
-        "Deployment": [
-          "Local + Hosted Provider Runtimes",
-          "Deployment-Specific Capabilities",
-          "Docker + RunPod GPU Profiles",
-          "App + Sidecar Separation"
+        "AI integration": [
+          "Runway",
+          "fal.ai",
+          "World Labs",
+          "Local models"
         ],
-        "GPU resources": [
-          "On-Demand Model Loading",
-          "GPU Readiness + Memory Guards"
+        "Machine learning": [
+          "PyTorch",
+          "Diffusers",
+          "LoRA",
+          "Computer vision"
         ],
-        "Health & recovery": [
-          "Provider Health + Authentication Status",
-          "Job Recovery Without Blind Resubmission"
+        "App development": [
+          "Python",
+          "Flask",
+          "APIs",
+          "SQLite"
         ],
-        "Rendering & delivery": [
-          "Local FFmpeg Cut Rendering",
-          "Private Media Delivery"
+        "Cloud & GPUs": [
+          "Docker",
+          "RunPod",
+          "CUDA",
+          "Job management"
         ]
       }
     }

@@ -146,6 +146,13 @@ function createDetailRow(skill) {
   groups.append(term, list);
  }
  row.append(groups);
+ if (skill.example) {
+  const link = document.createElement('a');
+  link.className = 'skill-example';
+  link.href = './portfolio/index.html#' + skill.example.slug;
+  link.textContent = 'View ' + skill.example.title + ' →';
+  row.append(link);
+ }
  row.addEventListener('toggle', () => {
   if (row.open) row.scrollIntoView({block:'nearest'});
  });

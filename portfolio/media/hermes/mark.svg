@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="rim" x2=".85" y2=".65">
+      <stop stop-color="#ecfefe"/><stop offset=".5" stop-color="#83eed4"/><stop offset="1" stop-color="#35cde8"/>
+    </linearGradient>
+    <radialGradient id="orb" cx=".3" cy=".2" r=".8">
+      <stop stop-color="#53bace"/><stop offset=".48" stop-color="#075675"/><stop offset="1" stop-color="#000f19"/>
+    </radialGradient>
+  </defs>
+  <circle cx="20.5" cy="11" r="8" fill="url(#orb)" stroke="url(#rim)" stroke-width="1.6"/>
+  <path d="M15.5 9Q16.5 6 19.5 6" stroke="#ecfefe" stroke-linecap="round" stroke-width="1.4" fill="none"/>
+  <path d="M2 23L10 19Q12 18 15 20L20 21Q22 23 19 24L13 23L19 26L29 19Q32 19 30 22L21 30Q20 31 17 30L9 27L5 29Z" fill="url(#rim)"/>
+</svg>

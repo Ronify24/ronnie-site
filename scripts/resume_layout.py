@@ -46,7 +46,7 @@ def compact(org,title,dates,y):
  return y-17
 def heading():
  txt('Ronnie Cleland',L,724,34,'Display')
- txt('Creative Technology Leader  /  AI Product Designer',L,699,15,'Bold',teal)
+ txt('Platform Architect  /  AI Product Designer',L,699,15,'Bold',teal)
  link('ronnie@lumifyai.com','mailto:ronnie@lumifyai.com',L,677)
  link('ronniecleland.com','https://ronniecleland.com',166,677)
  link('linkedin.com/in/ronniecleland','https://www.linkedin.com/in/ronniecleland/',274,677)
@@ -59,7 +59,7 @@ def footer(page):
   txt(str(page)+'  /  2',R,27,9,'Bold',teal,True)
  c.showPage()
 def lumify(y):
- y=role('Co-Founder & Chief Creative Technology Officer','Lumify AI','2024 – Present',y)
+ y=role('Co-Founder & Chief Platform Architect','Lumify AI','2024 – Present',y)
  y=bullet('Lead product strategy, creative direction and UX design for Lumify, a generative AI platform that connects image creation, video production and 3D world building in one workspace.',y)
  y=bullet('Translated look development and cinematography practices into controls for lighting, materials and camera direction, giving artists a consistent way to shape shots across AI models.',y)
  y=bullet('Integrated Runway, fal.ai and World Labs through a shared JavaScript interface and Python/Flask services that preserve project history across providers.',y)
@@ -104,7 +104,7 @@ def first():
  print(full,'p1 bottom',y)
  footer(1)
 def second():
- txt('Ronnie Cleland',L,737,21,'Display');txt('Creative Technology  /  AI Product Design',R,738,10.5,'Bold',teal,True);rule(720)
+ txt('Ronnie Cleland',L,737,21,'Display');txt('Platform Architect  /  AI Product Designer',R,738,10.5,'Bold',teal,True);rule(720)
  y=section('Lumify product architecture',701)
  for name,s in [
  ('Creative continuity','Designed a shared reference library that links approved artwork to individual shots. Artists can establish a consistent look across a sequence while varying the staging of each shot.'),
@@ -132,7 +132,7 @@ def build(detailed):
     file = out / (stem + '.pdf')
     c = canvas.Canvas(str(file), pagesize=(612, 792), invariant=1)
     c.setAuthor('Ronnie Cleland')
-    c.setTitle('Ronnie Cleland | Creative Technology & AI Product Design')
+    c.setTitle('Ronnie Cleland | Platform Architect / AI Product Designer')
     first()
     if full:
         second()
