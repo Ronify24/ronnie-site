@@ -86,18 +86,21 @@ labels = [
 edit = [
     # Crop, painter, separate, glaze, moonlight, turn and lens finish.
     [
-        (0.24, 1.58, 1),
-        (2.42, 6.68, 2),
-        (11.92, 14.8, 2),
-        (18.52, 23.78, 2.5),
-        (27.21, 32.12, 2.25),
-        # Keep the daylight and candlelight bookends around a slower relight.
-        (35.73, 37.84, 1.5),
-        (37.84, 39.16, 2.75),
-        (39.16, 40.79, 1.5),
-        (47.34, 54.86, 3.75),
-        (60.35, 61.84, 1.25),
-        (61.84, 63.74, 2),
+        (0.16, 6.92, 5),
+        (11.96, 14.89, 3.5),
+        (17.65, 23.89, 4.5),
+        # Let the viewer locate the jug, see the new glaze and pull back out.
+        (24.08, 26, 1.25),
+        (27.64, 31.52, 2.75),
+        (31.53, 32.97, 1),
+        (35.46, 37.84, 2),
+        (37.85, 39.16, 3),
+        (39.17, 40.89, 2),
+        # Follow the complete turn and let the selection clear before Lens Finish.
+        (47.12, 54.87, 6.5),
+        (57.8, 60.3, 2.25),
+        (60.31, 61.83, 1.75),
+        (61.84, 63.86, 3),
     ],
     # The tour enters World View directly from Canvas Edit. Allow 36 extra
     # frames on each of the two settled Prompt HUDs.

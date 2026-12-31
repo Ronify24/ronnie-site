@@ -9,8 +9,11 @@ def ff(*args):
     sp.run(["ffmpeg", "-loglevel", "error", "-y", *map(str, args)], check=True)
 
 
+# Extend Take Flight by one eight-bar phrase during the Workshop.
+extension = 16
+runtime = 150 + extension
 # Film start, music fade lead and overlap, embedded mix gain in dB.
-cues = {2: (49.5, 0.55, 1.5, 0), 3: (79, 1.1, 1.1, -1.6)}
+cues = {2: (49.5 + extension, 0.55, 1.5, 0), 3: (79 + extension, 1.1, 1.1, -1.6)}
 
 
 def mix():
@@ -27,16 +30,26 @@ def mix():
             .astype("float32")
             / 32768
         )
-    # Match the final four bars to the credit, keeping the original cadence.
     smooth = lambda x: 0.5 - 0.5 * np.cos(np.pi * np.clip(x, 0, 1))
     rate = 48000
-    clock = np.arange(150 * rate) / rate
-    samples = (
-        samples[: len(clock)]
-        + (samples[30 * rate :] - samples[: len(clock)])
-        * smooth((clock - 141.75) / 0.5)[:, None]
-    )
-    gain = smooth(clock / 0.015) * smooth((150 - clock) / 1.3)
+    clock = np.arange(runtime * rate) / rate
+
+    def splice(track, at, source):
+        # Blend a half-second around matching beats in the existing score.
+        count = rate // 2
+        a = round(at * rate) - count // 2
+        b = round(source * rate) - count // 2
+        fade = smooth(np.arange(count) / count)[:, None]
+        blend = track[a : a + count] * (1 - fade) + track[b : b + count] * fade
+        return np.concatenate(
+            (track[:a], blend.astype(track.dtype), track[b + count :])
+        )
+
+    # Repeat the phrase before the crescendo, then land the last four bars on the credit.
+    samples = splice(samples, 28.7, 28.7 - extension)
+    samples = splice(samples, runtime - 8, len(samples) / rate - 8)
+    assert len(samples) == len(clock)
+    gain = smooth(clock / 0.015) * smooth((runtime - clock) / 1.3)
     # Leave the crescendo intact. Let its quiet plucks trail over the first notes.
     # Start earlier on the busier Sparks groove to keep the plane and flock clear.
     for i, (start, lead, tail, _) in cues.items():
@@ -45,7 +58,7 @@ def mix():
             (end + 0.95 - clock) / 0.95
         )
     # Lift the quieter second movement while the quartet has the foreground.
-    gain *= 1.02 + 0.15 * smooth((clock - 55) / 10)
+    gain *= 1.02 + 0.15 * smooth((clock - 55 - extension) / 10)
     samples *= gain[:, None]
     for i, (start, _, _, db) in cues.items():
         src, duration = films[i]
@@ -132,7 +145,7 @@ def encode():
         3.5,
         "scale=1920:1080:out_color_matrix=bt709,fade=in:d=0.55,fade=out:st=2.8:d=0.7,",
     )
-    assert total == 150
+    assert total == runtime
     n = len(filters)
     filters.append(
         "".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[video]"

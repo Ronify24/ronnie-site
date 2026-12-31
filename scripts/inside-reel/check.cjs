@@ -13,7 +13,7 @@ const assert = require('node:assert/strict');
       await page.goto('http://127.0.0.1:4173/index.html#reel', { waitUntil: 'domcontentloaded' });
       const video = page.locator('#reel-slot video');
       const lead = async () => {
-        await page.waitForFunction(() => document.querySelector('#reel-slot video')?.duration === 150);
+        await page.waitForFunction(() => document.querySelector('#reel-slot video')?.duration === 166);
         assert.equal(await video.getAttribute('aria-label'), 'Inside Lumify');
         assert.equal(await page.locator('#reelCount').textContent(), '01 / 07');
         assert(await video.evaluate(v => v.paused && !v.loop && !v.muted));
@@ -44,7 +44,7 @@ const assert = require('node:assert/strict');
       }
       await page.click('#reel-scrubber [aria-label="Pause"]');
       const range = page.locator('[aria-label="Seek video"]');
-      for (const t of [102.8, 119, 52, 144, 149.5]) {
+      for (const t of [13, 24.5, 31, 39, 68, 102, 135, 160, 165.5]) {
         await range.evaluate((r, t) => { r.value = t; r.dispatchEvent(new Event('input')); }, t);
         await page.waitForFunction(t => {
           const v = document.querySelector('#reel-slot video');
