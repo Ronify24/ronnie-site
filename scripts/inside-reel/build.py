@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont
 
 root = Path("../..")
 assets = root / "assets"
@@ -34,10 +34,8 @@ def bg():
 def slate(end):
     im = bg()
     if not end:
-        scene = Image.open(
-            "cap0/" + str(abs(data(0)[1] - data(0)[2][0] - 0.94).argmin()) + ".jpg"
-        ).crop((119, 43, 1805, 990))
-        im.paste(ImageOps.contain(scene, (1140, 760)), (723, 220))
+        with Image.open("moonlight.png") as scene:
+            im.paste(scene, (0, 0), scene)
     draw = ImageDraw.Draw(im)
     if end:
         draw.text((960, 509), "RONNIE CLELAND", anchor="mm", font=font(152), fill=white)
@@ -77,50 +75,67 @@ def data(g):
 
 
 labels = [
+    "Canvas Edit   /   The Workshop",
     "World View   /   Spatial Camera",
-    "LumiLayers   /   Layer Extraction",
-    "Audio Studio   /   Cinematic Continuity",
-    "Director Pass   /   Creative Direction",
-    "Living LookDev   /   Light in Motion",
+    "Multi Shot   /   Cinematic Continuity",
     "Sparks   /   Story to Film",
+    "LumiLayers   /   Layer Extraction",
+    "Living LookDev   /   Light in Motion",
+    "Director Pass   /   Creative Direction",
     "Hermes   /   Intelligent Art Direction",
 ]
-# Source seconds in each workspace, then length on screen
+# Source seconds in each workspace, then length on screen.
 edit = [
-    # Keep World View at 23 seconds. Hold each settled Prompt HUD for
-    # 36 extra frames and recover the time in setup and earlier moves.
+    # Crop, painter, separate, glaze, moonlight, turn and lens finish.
     [
-        (0.8, 8.95, 4.5),
-        (9.02, 21.35, 7.5),
-        (21.41, 23.54, 1.5),
-        (23.54, 23.54, 1.5),
-        (23.60, 28.97, 3.875),
-        (28.97, 28.97, 1.5),
-        (29.03, 32.6, 2.625),
+        (0.24, 1.58, 1),
+        (2.42, 6.68, 2),
+        (11.92, 14.8, 2),
+        (18.52, 23.78, 2.5),
+        (27.21, 32.12, 2.25),
+        # Keep the daylight and candlelight bookends around a slower relight.
+        (35.73, 37.84, 1.5),
+        (37.84, 39.16, 2.75),
+        (39.16, 40.79, 1.5),
+        (47.34, 54.86, 3.75),
+        (60.35, 61.84, 1.25),
+        (61.84, 63.74, 2),
     ],
-    [(0.52, 23.35, 18)],
-    [(0.5, 3.94, 4.5)],
-    [(0.55, 4.4, 3), (8.53, 16.24, 9)],
-    [(0.52, 12.38, 9), (12.55, 23.29, 5)],
+    # The tour enters World View directly from Canvas Edit. Allow 36 extra
+    # frames on each of the two settled Prompt HUDs.
+    [
+        (0.55, 4.03, 2),
+        (4.04, 16.4, 7.5),
+        (16.41, 18.54, 1.5),
+        (18.54, 18.54, 1.5),
+        (18.6, 23.97, 3.875),
+        (23.97, 23.97, 1.5),
+        (24.03, 27.6, 2.625),
+    ],
+    [(0.5, 3.94, 3.5)],
     # Cut directly to decoded color previews. Keep shot 05 up for 2.5 seconds.
     [(0.55, 10.94, 6.5), (11.12, 13.94, 2), (14.12, 16.94, 2.5)],
+    [(0.52, 3.96, 1.75), (4.1, 8.8, 3), (10.5, 14.6, 2), (14.65, 23.57, 6.25)],
+    [(0.52, 12.38, 5.5), (12.55, 23.29, 5.5)],
+    [(0.55, 4.4, 2.5), (8.53, 16.24, 5.5)],
+    # Direction, synchronized four-up comparison, then 01, 09, 12 and 16.
     [
-        (0.52, 4, 2.5),
-        (5, 12, 4.5),
-        (39.85, 44.69, 5),
-        (44.93, 48.15, 3.5),
-        (55.26, 58.49, 3.5),
-        (58.72, 61.95, 4.5),
+        (0.52, 5.89, 3.5),
+        (6.29, 11.91, 4.5),
+        (12.32, 14.94, 2.25),
+        (15.24, 17.94, 2.25),
+        (18.24, 20.94, 2.25),
+        (21.24, 23.91, 2.75),
     ],
 ]
 films = {
     2: ("jazz-swing.mp4", 18.5),
-    5: ("beulah/flight.mp4", 18),
+    3: ("beulah/flight.mp4", 18),
 }
 
 
 def render(i):
-    d, t, s = data(0 if i < 4 else 4)
+    d, t, s = data(0 if i < 2 else 2 if i < 4 else 4)
     if t[-1] - s[i] < edit[i][-1][1] - 0.1:
         raise ValueError("Incomplete recording for " + labels[i])
     frames = []
@@ -143,7 +158,9 @@ def render(i):
     draw.text((x + 108, 1043), label, anchor="ls", font=font(35), fill=white)
     title.save(f"title{i}.png")
     dur = len(frames) / 24
-    filt = f"[0:v]scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p[v];[1:v]format=rgba,fade=in:d=0.25:alpha=1,fade=out:st={min(3.55, dur - 0.52)}:d=0.45:alpha=1[o];[v][o]overlay=shortest=1,fade=in:d=0.22,fade=out:st={dur - 0.2}:d=0.2"
+    # Canvas Edit fills the full height. Leave its step buttons above the caption.
+    framing = "w=1824:h=1026:" if i == 0 else ""
+    filt = f"[0:v]scale={framing}in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p,pad=1920:1080:(ow-iw)/2:0:color=0x040e13[v];[1:v]format=rgba,fade=in:d=0.25:alpha=1,fade=out:st={min(3.55, dur - 0.52)}:d=0.45:alpha=1[o];[v][o]overlay=shortest=1,fade=in:d=0.22,fade=out:st={dur - 0.2}:d=0.2"
     p = sp.Popen(
         [
             "ffmpeg",

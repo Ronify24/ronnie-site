@@ -2,12 +2,15 @@ import subprocess as sp
 import wave
 
 import numpy as np
-
 from build import assets, edit, films, media, root
 
 
 def ff(*args):
     sp.run(["ffmpeg", "-loglevel", "error", "-y", *map(str, args)], check=True)
+
+
+# Film start, music fade lead and overlap, embedded mix gain in dB.
+cues = {2: (49.5, 0.55, 1.5, 0), 3: (79, 1.1, 1.1, -1.6)}
 
 
 def mix():
@@ -36,7 +39,7 @@ def mix():
     gain = smooth(clock / 0.015) * smooth((150 - clock) / 1.3)
     # Leave the crescendo intact. Let its quiet plucks trail over the first notes.
     # Start earlier on the busier Sparks groove to keep the plane and flock clear.
-    for i, start, lead, tail in [(2, 49.5, 0.55, 1.5), (5, 105, 1.1, 1.1)]:
+    for i, (start, lead, tail, _) in cues.items():
         end = start + films[i][1]
         gain *= 1 - smooth((clock - start + lead) / (lead + tail)) * smooth(
             (end + 0.95 - clock) / 0.95
@@ -44,7 +47,7 @@ def mix():
     # Lift the quieter second movement while the quartet has the foreground.
     gain *= 1.02 + 0.15 * smooth((clock - 55) / 10)
     samples *= gain[:, None]
-    for i, start, db in [(2, 49.5, 0), (5, 105, -1.6)]:
+    for i, (start, _, _, db) in cues.items():
         src, duration = films[i]
         raw = sp.check_output(
             [
@@ -109,15 +112,15 @@ def encode():
 
     part(
         "start.png",
-        4,
-        "scale=3840:2160:out_color_matrix=bt709,zoompan=z=1+0.032*on/96:x=iw/2-iw/zoom/2:y=ih/2-ih/zoom/2:d=1:fps=24:s=1920x1080,fade=out:st=3.7:d=0.3,",
+        3,
+        "scale=3840:2160:out_color_matrix=bt709,zoompan=z=1+0.032*on/96:x=iw/2-iw/zoom/2:y=ih/2-ih/zoom/2:d=1:fps=24:s=1920x1080,fade=out:st=2.7:d=0.3,",
     )
     for i in range(len(edit)):
         dur = sum(row[2] for row in edit[i])
         part(f"u{i}.mp4", dur)
         if i in films:
             src, length = films[i]
-            assert total == {2: 49.5, 5: 105}[i], "Update mix cues for new timing"
+            assert total == cues[i][0], "Update mix cues for new timing"
             print(src, total, flush=True)
             part(
                 media / src,
