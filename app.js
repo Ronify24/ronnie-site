@@ -13,7 +13,7 @@ function getSceneIndex() {
 }
 // Add MP4 or Vimeo entries here; the first entry is selected by default.
 const videos = [
- { type: 'mp4', src: './assets/inside-lumify.mp4?v=quartet-02', poster: './assets/inside-lumify.jpg?v=moonlit-painter-01', title: 'Inside Lumify' },
+ { type: 'mp4', src: './assets/inside-lumify.mp4?v=empty-workshop-01', poster: './assets/inside-lumify.jpg?v=empty-workshop-01', title: 'Inside Lumify' },
  { type: 'mp4', src: './assets/GenAI_Animation_HDR_v2.mp4', sources: { hdr: './assets/GenAI_Animation_HDR_v2.mp4', sdr: './assets/GenAI_Animation_SDR.mp4' }, poster: './assets/Ronnie Cleland Generative Media Studio.webp', title: 'Generative Media | Animation' },
  { type: 'vimeo', src: 'https://player.vimeo.com/video/1123301848', poster: './assets/reel-1123301848.jpg', title: '2024 Locations Reel' },
  { type: 'vimeo', src: 'https://player.vimeo.com/video/462445892?h=3cdd3f57a6', poster: './assets/reel-462445892.jpg', title: 'The Croods: A New Age | Locations Look Development' },

@@ -3,7 +3,7 @@
 const projects = [
  {
   id:'cinema', tool:'Canvas Edit', slug:'from-concept-to-cinema', label:'The Workshop', title:['The','Workshop'],
-  credit:'Inside Lumify', thumb:'atelier', thumbnail:'media/atelier/reel-thumb.webp',
+  credit:'Inside Lumify', thumb:'atelier', thumbnail:'media/atelier/reel-thumb.webp?v=empty-workshop-01',
   story:'Follow a Florentine painter from daylight to moonlight. Separate him from the room and turn him toward the window.'
  },
  {

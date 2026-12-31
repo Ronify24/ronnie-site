@@ -37,8 +37,8 @@ python3 "$S/finish.py"
 node "$S/check.cjs"
 ```
 
-The poster and three-second opening card share `scripts/inside-reel/workshop.png`, a cinematic interpretation with fine film grain. Cool window light wraps around the painter’s face and near arm, and amber candlelight catches the back of his cloak. The build adds the original typography separately. To capture the original scene for reference, run `node "$S/capture.cjs" title`. This saves the live Workshop at 63 seconds as `moonlight.png`.
+The poster and three-second opening card share `scripts/inside-reel/workshop.png`. Keep the workshop empty so the painter first appears in the walkthrough. The build adds the title separately. The Portfolio navigation uses a 480 × 270 copy without type at `portfolio/media/atelier/reel-thumb.webp`. The optional `node "$S/capture.cjs" title` reference capture shows the painter at 63 seconds.
 
-For the Workshop, use a fresh capture of the live 3D turn and Lens Finish. Check that the face stays sharp in cool window light, the room softens and warm light catches the cloak. The final caption reads “Moonlight catches his face. Candlelight edges his cloak.” Older cap0 recordings predate this lighting. The local `tmp/reel-lens` cache contains the updated Workshop capture only, plus the remaining rendered chapters and approved audio mix.
+For the Workshop, use a fresh capture of the live 3D turn and Lens Finish. Check that the face stays sharp in cool window light, the room softens and warm light catches the cloak. The final caption reads “Moonlight catches his face. Candlelight edges his cloak.” Older cap0 recordings predate this lighting. The local `tmp/reel-lens` cache predates the quartet refresh and empty opening card. Use fresh captures and media for a full rebuild.
 
 Check chapter timing in `build.py` and the film cues in `finish.py` after changes to the live tour. Refresh the changed media versions in `app.js` and the script version in `index.html` after a new export. Verify the picture, sound transitions and end stop at `/index.html#reel` before publishing. Keep the MP4 below 100 MiB.
