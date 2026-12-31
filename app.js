@@ -302,13 +302,21 @@ function addReelScrubber(video, slot) {
  stage.addEventListener('focusout', event => { if (!stage.contains(event.relatedTarget)) conceal(); }, opts);
  document.addEventListener('pointerdown', event => { if (!stage.contains(event.target)) { conceal(); closeAudio(); } }, opts);
  video.addEventListener('keydown', event => { if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); togglePlay(); reveal(); } }, opts);
+ const portrait = window.matchMedia('(max-width:999px) and (orientation:portrait)');
  const fit = () => {
+  // Keep touch seeking off the picture without recreating the playing video.
+  const horizontal = portrait.matches;
+  if (horizontal && timeline.parentElement !== bar) bar.prepend(timeline);
+  if (!horizontal && timeline.parentElement !== slot) slot.append(timeline);
+  if (horizontal && !stage.matches(':fullscreen')) {
+   slot.style.removeProperty('width');
+   slot.style.removeProperty('height');
+   return;
+  }
   const ratio = video.videoWidth && video.videoHeight ? video.videoWidth / video.videoHeight : 16/9;
-  const horizontal = window.matchMedia('(max-width:999px) and (orientation:portrait)').matches;
-  const landscapePhone = window.matchMedia('(max-width:999px) and (orientation:landscape)').matches;
   const inset = document.fullscreenElement === stage ? 24 : 0;
   const availableWidth = Math.max(1, stage.clientWidth - inset - (horizontal ? 0 : bar.offsetWidth + 12));
-  const availableHeight = Math.max(1, stage.clientHeight - inset - (horizontal ? (landscapePhone ? 44 : bar.offsetHeight + 8) : 0));
+  const availableHeight = Math.max(1, stage.clientHeight - inset - (horizontal ? bar.offsetHeight + 8 : 0));
   if (stage.clientWidth < 2 || stage.clientHeight < 54) return;
   const width = Math.min(availableWidth, availableHeight * ratio);
   slot.style.width = width + 'px'; slot.style.height = width / ratio + 'px';
@@ -316,6 +324,7 @@ function addReelScrubber(video, slot) {
   stage.parentElement.style.setProperty('--fitted-player-width', (horizontal ? width : width + bar.offsetWidth + 12) + 'px');
  };
  const observer = new ResizeObserver(fit); observer.observe(stage);
+ portrait.addEventListener('change', fit, opts);
  video.addEventListener('loadedmetadata', fit, opts);
  document.addEventListener('fullscreenchange', fit, opts); fit();
  cleanupReelLayout = () => { observer.disconnect(); events.abort(); stage.classList.remove('has-native-hub'); stage.style.removeProperty('--video-fit-width'); stage.parentElement.style.removeProperty('--fitted-player-width'); slot.style.removeProperty('width'); slot.style.removeProperty('height'); conceal(); };
@@ -386,19 +395,22 @@ function renderReel(resume = null) {
   const stage = slot.parentElement;
   stage.classList.add('has-passive-frame');
   const fit = () => {
-   const horizontal = window.matchMedia('(max-width:999px) and (orientation:portrait)').matches;
-   // Wait for the portrait flex layout to settle before sizing the embed.
-   // Never let a transient zero-height stage collapse the navigation width.
+   const phone = window.matchMedia('(max-width:999px)').matches;
+   if (phone && window.matchMedia('(orientation:portrait)').matches) {
+    slot.style.removeProperty('width');
+    slot.style.removeProperty('height');
+    return;
+   }
    if (stage.clientWidth < 2 || stage.clientHeight < 54) return;
-   const width = Math.min(stage.clientWidth - (horizontal ? 0 : 64), (stage.clientHeight - (horizontal ? (window.matchMedia('(orientation:landscape)').matches ? 44 : 52) : 0)) * 16 / 9);
+   const width = Math.min(stage.clientWidth - (phone ? 0 : 64), stage.clientHeight * 16 / 9);
    slot.style.width = width + 'px'; slot.style.height = width * 9 / 16 + 'px';
-   stage.parentElement.style.setProperty('--fitted-player-width', (width + (horizontal ? 0 : 64)) + 'px');
+   stage.parentElement.style.setProperty('--fitted-player-width', (width + (phone ? 0 : 64)) + 'px');
   };
   const observer = new ResizeObserver(fit); observer.observe(stage);
   const layoutFrame = requestAnimationFrame(fit);
   cleanupReelLayout = () => { cancelAnimationFrame(layoutFrame); observer.disconnect(); stage.classList.remove('has-passive-frame'); slot.style.removeProperty('width'); slot.style.removeProperty('height'); stage.parentElement.style.removeProperty('--fitted-player-width'); };
  }
- document.querySelector('.reel-note').textContent = reel.title + ' · Press play. Let the work speak.';
+ document.querySelector('.reel-note').textContent = reel.title;
  document.getElementById('reelCount').textContent = `${String(currentReel + 1).padStart(2,'0')} / ${String(videos.length).padStart(2,'0')}`;
  const dots = document.getElementById('dots'); dots.replaceChildren();
  videos.forEach((_, index) => { const button = document.createElement('button'); button.type = 'button'; button.className = 'dot'; button.setAttribute('aria-label', `Show ${videos[index].title}`); button.setAttribute('aria-pressed', String(index === currentReel)); button.textContent = String(index + 1).padStart(2,'0'); button.addEventListener('click', () => { currentReel = index; renderReel(); }); dots.append(button); });

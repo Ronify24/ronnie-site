@@ -5,7 +5,8 @@ const assert = require('node:assert/strict');
   const browser = await chromium.launch({ channel: 'chrome' });
   try {
     for (const width of [1440, 390]) {
-      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      const phone = width === 390;
+      const page = await browser.newPage({ viewport: { width, height: 900 }, isMobile: phone, hasTouch: phone });
       page.setDefaultTimeout(9000);
       const errors = [];
       page.on('pageerror', err => errors.push(err.message));
@@ -21,6 +22,26 @@ const assert = require('node:assert/strict');
       await page.screenshot({ path: 'reel-' + width + '.jpg' });
       await page.click('#reel-scrubber [aria-label="Play"]');
       await page.waitForFunction(() => document.querySelector('#reel-slot video').currentTime > 0.3);
+      if (phone) {
+        await page.locator('[aria-label="Seek video"]').tap();
+        await page.waitForFunction(() => document.querySelector('#reel-slot video').currentTime > 60);
+        for (const [w, h] of [[844, 390], [320, 568], [667, 262], [390, 844]]) {
+          const time = await video.evaluate(v => v.currentTime);
+          await page.setViewportSize({ width: w, height: h });
+          await page.waitForFunction(({ time, portrait }) => {
+            const video = document.querySelector('#reel-slot video');
+            const timeline = document.querySelector('#reel-scrubber .reel-timeline');
+            return !!timeline === portrait && !video.paused && video.currentTime > time + 0.15;
+          }, { time, portrait: w < h });
+          const clipped = await page.locator('#dots button, #reel-scrubber button:visible, #reel-slot').evaluateAll(nodes =>
+            nodes.filter(node => {
+              const r = node.getBoundingClientRect();
+              return r.top < 0 || r.left < 0 || r.bottom > innerHeight || r.right > innerWidth;
+            }).map(node => node.getAttribute('aria-label') || node.id)
+          );
+          assert.deepEqual(clipped, [], 'Controls outside ' + w + 'x' + h + ' ' + clipped);
+        }
+      }
       await page.click('#reel-scrubber [aria-label="Pause"]');
       const range = page.locator('[aria-label="Seek video"]');
       for (const t of [102.8, 119, 52, 144, 149.5]) {
