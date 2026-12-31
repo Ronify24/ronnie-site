@@ -36,11 +36,10 @@ document.addEventListener('error',({target})=>{
 <script defer src="sparks.js?v=distance4"></script>
 <link rel="stylesheet" href="hermes.css?v=inside8">
 <script defer src="hermes.js?v=references"></script>
-<link rel="stylesheet" href="ultramarine.css?v=smooth-cut">
-<script defer src="cut-audio.js?v=inside8"></script>
-<script defer src="ultramarine.js?v=beulahmix"></script>
 <link rel="stylesheet" href="inside.css?v=flight3">
-<script defer src="portfolio.js?v=stag1"></script>
+<link rel="stylesheet" href="atelier.css?v=12">
+<script defer src="atelier.js?v=11"></script>
+<script defer src="portfolio.js?v=atelier2"></script>
 </head>
 <body>
 <header>
@@ -54,41 +53,64 @@ document.addEventListener('error',({target})=>{
 <main>
  <section id="frame" aria-label="Interactive artwork">
   <div id="stage">
-   <div id="ultramarineStudy" hidden>
-    <div id="ultramarineWelcome" hidden>
-     <div id="cutReview">
-      <div class="studioHeading"><strong><small>Story Review</small>Cut</strong><span>5 shots &nbsp; · &nbsp; 26.5 s</span></div>
-      <button id="ultramarinePreview" aria-label="Pause film"></button>
-      <div id="studioShots" role="group" aria-label="Jump to a shot"></div>
-     </div>
-     <aside id="studioIntro">
-      <img src="media/workflows/studio.webp" alt="Audio Studio in Cut with Score and Listen and mix selected">
-      <div id="studioSolo" role="group" aria-label="Listen to individual tracks"></div>
-      <button id="studioMix">▶ &nbsp; Play full mix</button>
-     </aside>
+   <div id="atelier" hidden>
+    <div class="atHead">
+     <strong><img src="media/atelier/ui/NavBulb.svg" alt="">LUMIFY</strong>
+     <div class="atMenus" aria-hidden="true"><img src="media/atelier/ui/NavFile.svg" alt="">File ▾ <img src="media/atelier/ui/NavProjects.svg" alt="">Projects <img src="media/atelier/ui/NavAssets.svg" alt="">Assets</div>
+     <span>artroom.png</span>
+     <button id="atCompare" aria-pressed="false">Compare</button>
     </div>
-    <div id="ultramarineDesk">
-    <div id="ultramarineGate">
-     <video id="ultramarineFilm" playsinline muted preload="none" aria-label="A cellist brings a painted blue horse to life."></video>
-     <div id="ultramarinePass" hidden>
-      <div id="ultramarineArt"></div>
-      <div id="ultramarineScope" hidden>
-       <div id="ultramarineSafe"></div><strong></strong>
-       <div id="ultramarineMeter"><canvas width="192" height="64"></canvas><span></span></div>
+    <div class="atBody">
+     <div id="atRail" role="group" aria-label="Edit rail">
+      <button id="atExpand" aria-label="Expand edit rail" aria-expanded="false"><i></i><span>Edit</span></button>
+     </div>
+     <div id="atCanvas">
+      <div id="atScene">
+       <img id="atRoom" alt="A window lights an empty workshop and a suspended flying machine">
+       <svg id="atPot" viewBox="0 0 2720 1530" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+         <!-- Only the visible ceramic, excluding the handle opening and the paper roll. -->
+         <clipPath id="atCeramic"><path clip-rule="evenodd" transform="translate(2110 692)" d="M69 56H132L126 65V72C160 59 166 86 160 103L153 127Q164 158 141 206L57 199Q28 132 68 109Q79 105 75 66ZM127 82L128 101L143 115Q162 76 134 80Z"/></clipPath>
+         <filter id="atMatte" color-interpolation-filters="sRGB">
+          <feGaussianBlur stdDeviation="1.3"/>
+          <feColorMatrix values=".15 .23 .04 0 .015  .25 .58 .09 0 .074  .24 .54 .09 0 .07  0 0 0 1 0"/>
+         </filter>
+        </defs>
+        <image width="2720" height="1530" clip-path="url(#atCeramic)" filter="url(#atMatte)"/>
+       </svg>
+       <img id="atNight" alt="A candle glows by the brush pot in the moonlit workshop">
+       <div id="atShadow"></div>
+       <div id="atFigure">
+        <img id="atTurn" alt="The painter looks up at the window">
+        <canvas hidden id="atMesh" aria-label="Textured 3D artist"></canvas>
+        <div id="atBounds"><span></span></div>
+       </div>
+       <div id="atLens"></div>
+       <div id="atCrop"><b>16:9</b></div>
+       <div id="atPin"></div>
       </div>
+      <div id="atHud">
+       <div id="atGrip" aria-hidden="true">⠿</div>
+       <div class="atTitle"><strong></strong><span></span></div>
+       <div id="atFields"></div>
+       <button id="atApply"></button>
+      </div>
+      <div id="atActions" hidden><span>☷  Actions</span><button id="atGenerateMesh">Generate a 3D mesh</button></div>
+      <div id="atOrbit" hidden><label>Rotate Y <input id="atYaw" type="range" min="-180" max="180" value="0"></label><label>Move X <input id="atPosition" type="range" min="-30" max="115" value="0"></label></div>
+      <button id="atLensToggle" hidden>Before lens</button>
+      <div id="atOriginal" hidden>Original · artroom.png</div>
      </div>
-     <div id="ultramarineSplit" hidden><span aria-hidden="true">↔</span></div>
-     <input id="ultramarineWipe" type="range" min="0" max="100" value="50" aria-label="Compare production stage with final film" hidden>
     </div>
-    <div id="ultramarineWaves" aria-label="Synchronized audio tracks"></div>
+    <div id="atDock">
+     <button data-jump="0"><img src="media/atelier/ui/Edit_Entry_Idle.svg" alt="">Edit</button>
+     <button data-jump="1"><img src="media/atelier/ui/Prompt_Entry_Idle.svg" alt="">Prompt</button>
+     <button data-jump="2"><img src="media/atelier/ui/LumiLayers.svg" alt="">Layers</button>
+     <button data-jump="3"><img src="media/atelier/ui/Control_Entry_Idle.svg" alt="">Material</button>
+     <span><small>Target source</small><b id="atTarget"></b></span>
+     <button data-jump="5"><img src="media/atelier/ui/Create_Entry_Idle.svg" alt="">3D Mesh</button>
     </div>
-    <div id="ultramarineLine">
-     <strong><b>Lumify</b></strong>
-     <span id="ultramarineShot"></span>
-     <button id="ultramarineStudio" aria-expanded="false" aria-controls="projectCutAudioStudio"></button>
-     <button id="ultramarineCompare" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 1v18M7 4H2v12h5m6 0h5V4h-5"/></svg>Compare</button>
-    </div>
-    <div id="ultramarineStages" role="group" aria-label="Production stages"></div>
+    <div class="atFooter"><span id="atCount"></span><span id="atCaption"></span><button id="atNext"></button></div>
+    <div id="atChapters" role="group" aria-label="Walkthrough chapters"></div>
    </div>
    <div id="hermesStudy" hidden>
     <div id="hermesDesk" hidden>
@@ -419,11 +441,11 @@ document.addEventListener('error',({target})=>{
   </div>
   <div id="reelTitle" aria-hidden="true"><span></span><strong></strong></div>
   <div id="tools">
-   <div id="ultramarineTransport" hidden>
-    <button id="ultramarinePlay" aria-label="Play film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3v18l15-9z"/></svg></button>
-    <button id="ultramarineSetup" title="Replay the Audio Studio introduction">Setup</button>
-    <input id="ultramarineSeek" type="range" min="0" max="636" step="1" value="0" aria-label="Scrub film">
-    <span id="ultramarineTime">00:00.0 / 00:26.5</span>
+   <div id="atTransport" hidden>
+    <button id="atPlay" aria-label="Play walkthrough"></button>
+    <input id="atSeek" type="range" min="0" step="0.05" value="0" aria-label="Scrub the workshop walkthrough">
+    <span id="atTime"></span>
+    <button id="atReplay" aria-label="Replay walkthrough">↺ Replay</button>
    </div>
    <div id="hermesTransport" hidden>
     <button id="hermesPlay" aria-label="Play walkthrough"></button>
@@ -517,15 +539,13 @@ document.addEventListener('error',({target})=>{
   <button class="circle" id="next" aria-label="Next project">→</button>
  </div>
 </footer>
-<dialog id="ultramarineInfo" aria-labelledby="ultramarineHeading">
- <button class="circle close" aria-label="Close film notes">×</button>
- <small>Inside Lumify · Audio Studio</small>
- <h2 id="ultramarineHeading">Music, SFX, and Dialogue Creation</h2>
- <p>A cellist draws her bow. A streak of blue breaks free of the gallery wall and gallops back to her.</p>
- <p>Turn on audio to hear the cello give way to hoofbeats. Select a track to hear it on its own or choose Full mix.</p>
- <p>Switch stages during playback, or pause and drag the Compare line across a frame.</p>
- <p>This playback demo combines an Eleven Music v2.5 score with Mirelo SFX 2.1 effects, edited and mixed locally.</p>
- <small>Kling 4.5 + custom brush animation · 1080p · 26.5 seconds · 24 fps</small>
+<dialog id="atInfo" aria-labelledby="atHeading">
+ <button class="circle close" aria-label="Close workshop notes">×</button>
+ <small>Inside Lumify · Canvas Edit</small>
+ <h2 id="atHeading">The workshop</h2>
+ <p>Follow a Florentine artist from daylight to moonlight. Select a tool to revisit its settings, or pause and use Compare to see the empty room.</p>
+ <p>Separate the artist from the room, change the finish on the brush pot, then turn the artist toward the moonlit window.</p>
+ <p>This guided reconstruction uses Lumify interface assets and prepared images. One textured Hunyuan mesh carries the artist through the turn. Choose Before lens to isolate the glow from the lighting change. No generation runs here.</p>
 </dialog>
 <dialog id="hermesInterface" aria-labelledby="hermesInterfaceTitle">
  <button class="circle close" aria-label="Close Lumify interface">×</button>

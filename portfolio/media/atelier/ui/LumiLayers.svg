@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="metal">
+      <stop stop-color="#65dfdb"/>
+      <stop offset=".08" stop-color="#1e494f"/>
+      <stop offset=".44" stop-color="#314048"/>
+      <stop offset=".59" stop-color="#a5a296"/>
+      <stop offset=".68" stop-color="#17222a"/>
+      <stop offset=".73" stop-color="#67888a"/>
+      <stop offset=".77" stop-color="#0c252e"/>
+      <stop offset="1" stop-color="#206270"/>
+    </linearGradient>
+    <linearGradient id="lid" x2=".85" y2=".5">
+      <stop stop-color="#244955"/>
+      <stop offset=".5" stop-color="#427778"/>
+      <stop offset="1" stop-color="#8ff6df"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".55" cy=".95" r=".54" gradientTransform="translate(0 -1.9) scale(1 3)">
+      <stop stop-color="#fff9ad"/>
+      <stop offset=".3" stop-color="#ffb32b"/>
+      <stop offset=".64" stop-color="#a04811"/>
+      <stop offset="1" stop-color="#092e36"/>
+    </radialGradient>
+    <path id="face" d="M2 16Q2 15 5 14L23 6Q25 5 29 5L60 8Q64 9 60 11L46 20Q44 21 40 21L5 18Q2 18 2 16Z"/>
+    <g id="plate">
+      <path fill="url(#metal)" d="M2 16V21Q2 23 5 23L40 26Q44 26 46 25L61 15Q62 14 62 13V10L42 17Z"/>
+      <use href="#face" stroke="#9df7e8" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <g fill="url(#light)">
+    <use href="#plate" y="33"/>
+    <use href="#plate" y="22"/>
+    <use href="#plate" y="11"/>
+  </g>
+  <use href="#plate" fill="url(#lid)"/>
+</svg>

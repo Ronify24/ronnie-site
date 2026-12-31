@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <!-- Resting icon: luminous cream catchlight; glimmer rays reserved for active state. -->
+  <defs>
+    <linearGradient id="promptSeafoam" x1="7" y1="8" x2="28" y2="31" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B5F0E1"/>
+      <stop offset="1" stop-color="#63CFB8"/>
+    </linearGradient>
+    <linearGradient id="softCatchlight" x1="25" y1="12" x2="33" y2="19" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF5DF" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#FFF5DF" stop-opacity="0.85"/>
+      <stop offset=".75" stop-color="#FFF5DF" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#FFF5DF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softCatchlightEdge" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation=".35"/>
+    </filter>
+    <filter id="creamHalo" x="-80%" y="-80%" width="260%" height="260%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="1.1"/>
+    </filter>
+  </defs>
+  <rect x="3" y="12" width="30" height="17" rx="5" fill="#91C7B9" fill-opacity=".12" stroke="url(#promptSeafoam)" stroke-width="2.3"/>
+  <path d="M9 17V24M14 21H22" stroke="url(#promptSeafoam)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M25 12H28Q33 12 33 17V19" stroke="url(#softCatchlight)" stroke-width="4.8" opacity=".7" filter="url(#creamHalo)" stroke-linecap="round"/>
+  <path d="M25 12H28Q33 12 33 17V19" stroke="url(#softCatchlight)" stroke-width="2.8" filter="url(#softCatchlightEdge)" stroke-linecap="round"/>
+</svg>

@@ -35,9 +35,9 @@ const projects = [
   story:'Carry the glow of a passing float through six shots.'
  },
  {
-  id:'cinema', tool:'Audio Studio', slug:'from-concept-to-cinema', label:'Music, SFX, and Dialogue Creation', title:['Music, SFX,','and Dialogue Creation'],
-  credit:'Inside Lumify', thumb:'ultramarine', thumbnail:'media/ultramarine/shot2.jpg?v=3',
-  story:'Sync the score and hoofbeats as a painted horse comes to life.'
+  id:'cinema', tool:'Canvas Edit', slug:'from-concept-to-cinema', label:'The Workshop', title:['The','Workshop'],
+  credit:'Inside Lumify', thumb:'atelier', thumbnail:'media/atelier/thumb.webp?v=2',
+  story:'Follow a Florentine painter from daylight to moonlight. Separate him from the room and turn him toward the window.'
  }
 ];
 
@@ -49,7 +49,7 @@ const nav = get('nav');
 const views = get('#views');
 // Each saved study owns its monitor, transport and breakdown.
 const studies = {
- cinema: {player:createUltramarine(), panel:'#ultramarineStudy', controls:'#ultramarineTransport', info:'#ultramarineInfo'},
+ cinema: {player:createAtelier(), panel:'#atelier', controls:'#atTransport', info:'#atInfo'},
  hermes: {player:createHermes(), panel:'#hermesStudy', controls:'#hermesTransport', info:'#hermesInfo'},
  layers: {player:createLivingLayers(), panel:'#living', controls:'#layerTransport', info:'#layerBreakdown'},
  continuity: {player:createContinuity(), panel:'#continuity', controls:'#cutTransport', info:'#cutBreakdown'},
@@ -654,12 +654,12 @@ autoTour.onclick = () => {
  if (touring) show(projects.indexOf(current));
 };
 // Capture the play/pause intent before the active monitor updates its clock.
-const transport = '#playDemo,#worldDesk,#layerWelcome,#layerPlay,#cutPlay,#cutToggle,#cutCanvas,#passPlay,#passToggle,#lightPlay,#lightToggle,#sparkPlay,#hermesPlay,#ultramarinePlay,#ultramarinePreview';
+const transport = '#playDemo,#worldDesk,#layerWelcome,#layerPlay,#cutPlay,#cutToggle,#cutCanvas,#passPlay,#passToggle,#lightPlay,#lightToggle,#sparkPlay,#hermesPlay,#atPlay';
 function takeControl(event) {
  if (!tourEnabled) return;
  const target=event.target;
  if (target.closest('#expand,#autoTour,#ultramarineListen,[aria-haspopup="dialog"],#review')) return;
- if(target.closest('#ultramarineSetup,#lightReturn,#passReplay,#sparkReplay,#replayFrame')){
+ if(target.closest('#atReplay,#lightReturn,#passReplay,#sparkReplay,#replayFrame')){
   if(event.type==='click')followTour(true);
   return;
  }

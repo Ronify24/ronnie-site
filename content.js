@@ -103,7 +103,7 @@ const portfolioContent = {
       },
       "example": {
         "slug": "from-concept-to-cinema",
-        "title": "Ultramarine"
+        "title": "The Workshop"
       }
     },
     {

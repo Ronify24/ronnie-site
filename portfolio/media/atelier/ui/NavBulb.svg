@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <title>Lumify</title>
+  <defs>
+    <radialGradient id="glass" cx=".51" cy=".48" r=".6">
+      <stop stop-color="#00151e"/>
+      <stop offset=".65" stop-color="#004854"/>
+      <stop offset="1" stop-color="#078b90"/>
+    </radialGradient>
+    <linearGradient id="rim" x1=".26" y1="0" x2=".68" y2=".92">
+      <stop stop-color="#f0ffff"/>
+      <stop offset=".24" stop-color="#4bffe7"/>
+      <stop offset=".75" stop-color="#00d8dc"/>
+      <stop offset="1" stop-color="#56fbed"/>
+    </linearGradient>
+    <linearGradient id="mint" x2=".2" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".48" stop-color="#77ffe1"/>
+      <stop offset="1" stop-color="#17e9ce"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".15" y2="1">
+      <stop stop-color="#e5ffff"/>
+      <stop offset=".4" stop-color="#5af5ec"/>
+      <stop offset="1" stop-color="#00bed6"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M81 144C73 142 78 127 64 109C55 97 50 87 50 71A50 51 0 0 1 150 71C150 87 145 97 136 109C122 127 127 142 119 144" fill="url(#glass)" stroke="url(#rim)" stroke-width="3.6"/>
+    <path d="M62 65Q65 48 81 39" fill="none" stroke="url(#metal)" stroke-width="9"/>
+    <g id="nib" fill="none" stroke="url(#mint)" stroke-width="5">
+      <path d="M94 142V106L84 94H79L100 49L121 94H116L106 106V142"/>
+      <path d="M96 72H104M100 72V93M96 93H104" stroke-width="3.5"/>
+    </g>
+  </g>
+  <g id="base" fill="url(#metal)">
+    <rect x="78" y="147" width="44" height="7" rx="3.5"/>
+    <rect x="79" y="156" width="42" height="7" rx="3.5"/>
+    <rect x="81" y="165" width="38" height="7" rx="3.5"/>
+    <path d="M88 174H112Q100 188 88 174Z"/>
+  </g>
+</svg>
