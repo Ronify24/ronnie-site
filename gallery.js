@@ -24,10 +24,10 @@
             Skybound: ["Skybound", "Use Edit to match the light on the girl and her sky dragon."],
             Wake: ["Wake", "Adjust the camera angle to frame the speedboat and the breaching whale."],
             Beacon: ["Beacon", "Use video references to guide the rescue ship through the snowstorm."],
-            Canopy: ["Canopy", "Plan a storyboard for the rider’s dash through the jungle ruins."],
-            Clockwork: ["Clockwork", "Use Edit to balance the glow of the jewel against the warm vault lights."],
-            Encore: ["Encore", "Describe a lighting change for the singer in the image-to-image prompt."],
-            Sunrunner: ["Sunrunner", "Use Camera Control to frame the plane as it banks over the canyon."],
+            Canopy: ["Canopy", "Browse scene assets and adjust the time of day in the jungle."],
+            Clockwork: ["Clockwork", "Compare earlier stills in Visual lineage and pick the opening frame for the heist."],
+            Encore: ["Encore", "Review the concert cut and balance the mix in Audio Studio."],
+            Sunrunner: ["Sunrunner", "Select four canyon shots and review them together in Batch stills."],
             "Director Desk": ["Director’s desk", "Plan the framing, action and camera movement for a scene."],
             GShaded: ["3D layout", "Check the staging in a gray 3D scene before exploring light and materials."],
             Layers: ["Layers", "Move a musician independently while the rest of the scene stays in place."]
@@ -68,7 +68,7 @@
             const first = ["Skybound", "Wake", "Beacon", "Canopy", "Clockwork", "Encore", "Sunrunner"];
             const folder = `/gallery/${galleryVersion}/`;
             const paths = new Set(galleryFiles);
-            const url = path => '.' + path.split('/').map(encodeURIComponent).join('/');
+            const url = path => '.' + path.split('/').map(encodeURIComponent).join('/') + (galleryVersion === "v2" ? "?v=workspace2" : "");
             return galleryFiles.filter(path => path.startsWith(folder) && !path.slice(folder.length).includes('/') && /\.(png|jpe?g|webp|avif|gif)$/i.test(path))
                 .map(path => {
                     const stem = path.slice(folder.length).replace(/\.[^.]+$/, '');
