@@ -8,7 +8,7 @@ Supported formats: PNG, JPG/JPEG, WebP, AVIF, and GIF. Use unique filenames.
 Commit the images and publish to `main` as usual. GitHub Pages builds
 `gallery/manifest.json` from these folders automatically; no JavaScript image
 list needs editing. Removed or renamed images are reflected on the next publish.
-V2 opens by default. Skybound, Wake, Beacon, Canopy, Clockwork, Encore, and Sunrunner stay first;
+V2 opens by default. Skybound, Wake, Beacon, Canopy, Reference Library, Clockwork, Encore, and Sunrunner stay first;
 other images follow in natural filename order. V1 uses natural filename order.
 
 V2 uses desktop WebPs with optional matching WebPs in `gallery/v2/phone/` for compact layouts. Keep the original PNGs in

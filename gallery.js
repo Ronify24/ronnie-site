@@ -25,6 +25,7 @@
             Wake: ["Wake", "Adjust the camera angle to frame the speedboat and the breaching whale."],
             Beacon: ["Beacon", "Use video references to guide the rescue ship through the snowstorm."],
             Canopy: ["Canopy", "Browse scene assets and adjust the time of day in the jungle."],
+            "Reference Library": ["Reference Library", "Compare the squirrel and bulldog character sheets before their Clockwork heist."],
             Clockwork: ["Clockwork", "Compare earlier stills in Visual lineage and pick the opening frame for the heist."],
             Encore: ["Encore", "Review the concert cut and balance the mix in Audio Studio."],
             Sunrunner: ["Sunrunner", "Select four canyon shots and review them together in Batch stills."],
@@ -65,7 +66,7 @@
         const galleryMaxZoom = 4;
 
         function discoverGalleryImages() {
-            const first = ["Skybound", "Wake", "Beacon", "Canopy", "Clockwork", "Encore", "Sunrunner"];
+            const first = ["Skybound", "Wake", "Beacon", "Canopy", "ReferenceLibrary", "Clockwork", "Encore", "Sunrunner"];
             const folder = `/gallery/${galleryVersion}/`;
             const paths = new Set(galleryFiles);
             const url = path => '.' + path.split('/').map(encodeURIComponent).join('/') + (galleryVersion === "v2" ? "?v=workspace2" : "");

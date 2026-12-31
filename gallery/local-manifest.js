@@ -18,6 +18,7 @@ window.lumifyGalleryFiles = [
   "/gallery/v2/lumify_v2_Encore.webp",
   "/gallery/v2/lumify_v2_GShaded.webp",
   "/gallery/v2/lumify_v2_Layers.webp",
+  "/gallery/v2/lumify_v2_ReferenceLibrary.webp",
   "/gallery/v2/lumify_v2_Skybound.webp",
   "/gallery/v2/lumify_v2_Sunrunner.webp",
   "/gallery/v2/lumify_v2_Wake.webp",
@@ -25,6 +26,7 @@ window.lumifyGalleryFiles = [
   "/gallery/v2/phone/lumify_v2_Canopy.webp",
   "/gallery/v2/phone/lumify_v2_Clockwork.webp",
   "/gallery/v2/phone/lumify_v2_Encore.webp",
+  "/gallery/v2/phone/lumify_v2_ReferenceLibrary.webp",
   "/gallery/v2/phone/lumify_v2_Skybound.webp",
   "/gallery/v2/phone/lumify_v2_Sunrunner.webp",
   "/gallery/v2/phone/lumify_v2_Wake.webp",
@@ -35,6 +37,7 @@ window.lumifyGalleryFiles = [
   "/gallery/v2/thumbnails/lumify_v2_Encore.webp",
   "/gallery/v2/thumbnails/lumify_v2_GShaded.webp",
   "/gallery/v2/thumbnails/lumify_v2_Layers.webp",
+  "/gallery/v2/thumbnails/lumify_v2_ReferenceLibrary.webp",
   "/gallery/v2/thumbnails/lumify_v2_Skybound.webp",
   "/gallery/v2/thumbnails/lumify_v2_Sunrunner.webp",
   "/gallery/v2/thumbnails/lumify_v2_Wake.webp"
