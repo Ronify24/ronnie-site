@@ -8,10 +8,10 @@ Supported formats: PNG, JPG/JPEG, WebP, AVIF, and GIF. Use unique filenames.
 Commit the images and publish to `main` as usual. GitHub Pages builds
 `gallery/manifest.json` from these folders automatically; no JavaScript image
 list needs editing. Removed or renamed images are reflected on the next publish.
-V2 opens by default. Workspace, Shots, Cut, Assets, and Reference stay first;
+V2 opens by default. Skybound, Wake, Beacon, Canopy, Clockwork, Encore, and Sunrunner stay first;
 other images follow in natural filename order. V1 uses natural filename order.
 
-V2 uses full-resolution, lossless WebP screenshots. Keep the original PNGs in
+V2 uses desktop WebPs with optional matching WebPs in `gallery/v2/phone/` for compact layouts. Keep the original PNGs in
 `gallery/masters/v2/`, which GitHub Pages excludes. Put WebP thumbnails in
 `gallery/v2/thumbnails/` with the same filename stem as their screenshots.
 The gallery uses the full screenshot as a fallback for entries without a thumbnail.

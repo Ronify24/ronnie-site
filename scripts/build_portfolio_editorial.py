@@ -65,7 +65,7 @@ def photo(src,y,h,area=(0,0,1,1),x=0,w=W,url=None):
     elif src.endswith('.jpg'):
         img=ImageReader(str(assets/src))
     else:
-        im=Image.open(root/'gallery'/'v2'/('lumify_v2_'+src+'.webp'))
+        im=Image.open(root/'gallery'/'masters'/'v2'/('lumify_v2_'+src+'.png')).convert('RGB')
         buf=BytesIO()
         im.thumbnail((2350,1600),Image.Resampling.LANCZOS)
         im.save(buf,'JPEG',quality=90,subsampling=0,optimize=True)

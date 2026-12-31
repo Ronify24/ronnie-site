@@ -4,7 +4,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 gallery = root / 'gallery'
 paths = sorted('/' + p.relative_to(root).as_posix()
-               for folder in (gallery / 'v1', gallery / 'v2', gallery / 'v2' / 'thumbnails')
+               for folder in (gallery / 'v1', gallery / 'v2', gallery / 'v2' / 'thumbnails', gallery / 'v2' / 'phone')
                for p in folder.glob('*')
                if p.is_file() and p.suffix.lower() in {'.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif'})
 (root / 'gallery/local-manifest.js').write_text(

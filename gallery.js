@@ -21,13 +21,13 @@
         const galleryFooter = galleryPanel.querySelector(".lumify-gallery-footer");
         const galleryFigure = galleryImage.parentElement;
         const galleryViews = {
-            Workspace: ["Canvas", "Shape the light, color and mood of an image while keeping the original within reach."],
-            Shots: ["Shots", "Set the camera direction and compare different takes of a shot."],
-            Cut: ["The cut", "Choose which takes enter the edit and preview the timing of the sequence."],
-            Assets: ["Assets", "Organize the images and materials you’ll reuse across shots."],
-            Reference: ["References", "Choose the visual references that keep characters and locations consistent."],
-            Audio: ["Sound", "Review dialogue, music and sound effects against the picture."],
-            Batch: ["Batch planning", "Select several shots and check the cost before generating stills."],
+            Skybound: ["Skybound", "Use Edit to match the light on the girl and her sky dragon."],
+            Wake: ["Wake", "Adjust the camera angle to frame the speedboat and the breaching whale."],
+            Beacon: ["Beacon", "Use video references to guide the rescue ship through the snowstorm."],
+            Canopy: ["Canopy", "Plan a storyboard for the rider’s dash through the jungle ruins."],
+            Clockwork: ["Clockwork", "Use Edit to balance the glow of the jewel against the warm vault lights."],
+            Encore: ["Encore", "Describe a lighting change for the singer in the image-to-image prompt."],
+            Sunrunner: ["Sunrunner", "Use Camera Control to frame the plane as it banks over the canyon."],
             "Director Desk": ["Director’s desk", "Plan the framing, action and camera movement for a scene."],
             GShaded: ["3D layout", "Check the staging in a gray 3D scene before exploring light and materials."],
             Layers: ["Layers", "Move a musician independently while the rest of the scene stays in place."]
@@ -65,7 +65,7 @@
         const galleryMaxZoom = 4;
 
         function discoverGalleryImages() {
-            const first = ["Workspace", "Shots", "Cut", "Assets", "Reference"];
+            const first = ["Skybound", "Wake", "Beacon", "Canopy", "Clockwork", "Encore", "Sunrunner"];
             const folder = `/gallery/${galleryVersion}/`;
             const paths = new Set(galleryFiles);
             const url = path => '.' + path.split('/').map(encodeURIComponent).join('/');
@@ -73,8 +73,10 @@
                 .map(path => {
                     const stem = path.slice(folder.length).replace(/\.[^.]+$/, '');
                     const thumbnail = `${folder}thumbnails/${stem}.webp`;
+                    const phonePath = `${folder}phone/${stem}.webp`;
+                    const phone = paths.has(phonePath) ? url(phonePath) : null;
                     const src = url(path);
-                    return {src, thumbnail: paths.has(thumbnail) ? url(thumbnail) : src, name: stem.replace(/^lumify_v\d+_/, '')};
+                    return {src, phone, thumbnail: paths.has(thumbnail) ? url(thumbnail) : src, name: stem.replace(/^lumify_v\d+_/, '')};
                 })
                 .sort((a, b) => {
                     const rank = item => galleryVersion === 'v2' && first.includes(item.name) ? first.indexOf(item.name) : 100;
@@ -245,8 +247,8 @@
                 galleryStatus.hidden = false;
                 galleryStatus.querySelector("span:last-child").textContent = "This frame could not be loaded.";
             };
-            galleryImage.src = item.src;
-            galleryImage.alt = `Lumify ${galleryVersion.toUpperCase()} ${item.name || "creative platform interface"}, gallery view ${galleryCurrent + 1} of ${galleryItems.length}`;
+            galleryImage.src = galleryCompact.matches && item.phone ? item.phone : item.src;
+            galleryImage.alt = `Lumify ${galleryVersion.toUpperCase()} ${item.name || "creative platform interface"}, gallery view ${galleryCurrent + 1} of ${galleryItems.length}. ${mobileView(item)[1]}`.trim();
             updateGalleryImageToggle();
             galleryFrame.textContent = item.name;
             galleryJump.selectedIndex = galleryCurrent;
@@ -259,7 +261,13 @@
             galleryThumbs.querySelectorAll(".lumify-gallery-thumb").forEach((thumb, index) => {
                 const isActive = index === galleryCurrent;
                 thumb.classList.toggle("is-active", isActive);
-                if (isActive) thumb.setAttribute("aria-current", "true");
+                if (isActive) {
+                    thumb.setAttribute("aria-current", "true");
+                    const offset = thumb.getBoundingClientRect().left - galleryThumbs.getBoundingClientRect().left;
+                    if (offset < 0 || offset + thumb.offsetWidth > galleryThumbs.clientWidth) {
+                        galleryThumbs.scrollLeft += offset - (galleryThumbs.clientWidth - thumb.offsetWidth) / 2;
+                    }
+                }
                 else thumb.removeAttribute("aria-current");
             });
         }
@@ -304,7 +312,7 @@
             if (sequence !== galleryLoadSequence || galleryPanel.hidden) return;
             const updated = discoverGalleryImages();
             if (!updated.length || updated.length !== items.length ||
-                updated.some((item, index) => item.src !== items[index].src || item.thumbnail !== items[index].thumbnail)) {
+                updated.some((item, index) => item.src !== items[index].src || item.phone !== items[index].phone || item.thumbnail !== items[index].thumbnail)) {
                 const currentSrc = galleryItems[galleryCurrent]?.src;
                 galleryCurrent = Math.max(0, updated.findIndex(item => item.src === currentSrc));
                 renderGalleryCollection(updated);
@@ -342,7 +350,10 @@
         galleryViewport?.addEventListener("resize", fitGalleryViewport);
         galleryViewport?.addEventListener("scroll", fitGalleryViewport);
         positionGalleryNav();
-        galleryCompact.addEventListener("change", positionGalleryNav);
+        galleryCompact.addEventListener("change", () => {
+            positionGalleryNav();
+            if (galleryItems[galleryCurrent]?.phone) renderGalleryImage();
+        });
         galleryJump.addEventListener("change", () => {
             galleryCurrent = galleryJump.selectedIndex;
             renderGalleryImage();
