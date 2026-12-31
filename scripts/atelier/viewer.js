@@ -1,6 +1,6 @@
 // Build from the repository root using scripts/atelier/build.sh.
 import {WebGLRenderer,PerspectiveCamera,Scene,Group,Box3,Vector3,HemisphereLight,
- DirectionalLight,Color,MathUtils} from 'three';
+ DirectionalLight,PointLight,Color,MathUtils} from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 // Preserve the GLB's authored pose. Set the pivot between the soles and
@@ -47,10 +47,16 @@ export async function createViewer(canvas){
  const bounce=new DirectionalLight(0xffb574,1);
  bounce.position.set(4,1,1);
  const day=new Color(0xffe4cb),moon=new Color(0x85baff);
- scene.add(ambient,windowLight,rim,bounce);
+ // Coordinates are in body heights. Keep the window key high and close
+ // so the exposure falls off naturally from the cheek to the boots.
+ const key=new PointLight(0xc3e6ff,0);
+ key.position.set(-.36,1.09,.09);
+ const candle=new PointLight(0xff9e50,0);
+ candle.position.set(.62,.62,-.46);
+ scene.add(ambient,windowLight,rim,bounce,key,candle);
  let previous;
- return {draw(angle,night){
-  const state=[angle,night].join('/');
+ return {draw(angle,night,lens=0){
+  const state=[angle,night,lens].join('/');
   if(previous===state)return;
   pivot.rotation.y=MathUtils.degToRad(angle);
   ambient.color.copy(day).lerp(moon,night);
@@ -61,6 +67,8 @@ export async function createViewer(canvas){
   rim.color.copy(day).lerp(new Color(0xaddaff),night);
   rim.intensity=5.4;
   bounce.intensity=1.17-.52*night;
+  key.intensity=1.13*lens;
+  candle.intensity=3.1*lens;
   renderer.render(scene,camera);
   previous=state;
  }};

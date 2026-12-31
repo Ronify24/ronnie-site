@@ -27,7 +27,7 @@ function createAtelier(){
    action:'Review generation',hint:'Rotate the artist on the Y axis.',result:'The artist now faces the moonlit window.'},
   {label:'Lens',title:'Lens Finish',tool:'MiniMax H3 Image',duration:9,rail:'Lens Finish',
    fields:'<div>Lens <b>Vintage Anamorphic</b></div><div>Focus <b>Subject Priority</b></div><div>Strength <span id="atStrength"></span><b id="atValue">85%</b></div>',
-   hint:'Bloom the window and candle highlights.',result:'Compare the lens glow with the untreated night scene.'}
+   hint:'Keep his face sharp as the room softens.',result:'Moonlight catches his face. Candlelight edges his cloak.'}
  ];
  const seek=el('Seek'), playBtn=el('Play'), hud=el('Hud'), apply=el('Apply');
  const listen=document.getElementById('ultramarineListen');
@@ -69,7 +69,7 @@ function createAtelier(){
   if(loading)return;
   // Never paint the window-facing fallback while the opening pose loads.
   el('Turn').hidden=true;
-  loading=import('./media/atelier/viewer.js?v=7').then(m=>m.createViewer(el('Mesh'))).then(viewer=>{
+  loading=import('./media/atelier/viewer.js?v=8').then(m=>m.createViewer(el('Mesh'))).then(viewer=>{
    mesh=viewer;
   }).catch(()=>{
    el('Turn').hidden=false;
@@ -123,7 +123,9 @@ function createAtelier(){
   el('Original').hidden=!compare;
   el('Compare').setAttribute('aria-pressed',compare);
   write(el('Compare'),compare?'Back to edit':'Compare');
-  const result=i===5 && t<12.15 ? (mesh?'Drag Rotate Y to turn the model in place.':'The artist faces the moonlit window.') : step.result;
+  let result=step.result;
+  if(i===5&&t<12.15)result=mesh?'Drag Rotate Y to turn the model in place.':'The artist faces the moonlit window.';
+  if(rawLens)result='Before Lens Finish · Night';
   write(el('Caption'),compare?'The original workshop before any edits.':t<end?step.hint:result);
   if(i===1)write(el('Prompt'),prompt.slice(0,Math.ceil(prompt.length*(reduced.matches?1:clamp((t-start)/3.6)))));
   if(i===6){
@@ -138,6 +140,8 @@ function createAtelier(){
   const x=-.096/.85*crop-zoom*2.28, y=-.076/.85*crop-zoom*1.40;
   el('Scene').style.transform='translate('+x*100+'%,'+y*100+'%) scale('+scale+')';
   const night=blend(4),size=1-.15*blend(2);
+  const finish=blend(6), lens=rawLens?0:finish;
+  el('Scene').style.setProperty('--lens',lens);
   // Keep one mesh in the room from the very first reveal to the final grade.
   const turn=i===5?ease((t-6.35)/4.85):Number(i>5);
   // Keep the final composition fixed throughout the walkthrough.
@@ -152,10 +156,10 @@ function createAtelier(){
   if(i===2)write(el('Size'),Math.round(size*100)+'%');
   const view3D=i===5&&!compare&&t>=6.25&&t<=12.15;
   if(mesh&&blend(1)>0){
-   mesh.draw(angle,night);
+   mesh.draw(angle,night,lens);
    el('Mesh').hidden=false;
   }
-  el('Turn').style.filter='brightness('+(1-.28*night)+') saturate(.8)';
+  el('Turn').style.filter='brightness('+(1-.28*night+.16*lens)+') saturate(.8)';
   el('Shadow').style.setProperty('--dark',night);
   el('Shadow').style.setProperty('--spread',Math.abs(Math.cos((angle-45)*Math.PI/180)));
   el('Orbit').hidden=!view3D||!mesh;
@@ -163,8 +167,6 @@ function createAtelier(){
   write(el('Bounds').firstChild,i===2?'Artist · '+Math.round(size*100)+'%':mesh?'Y '+Math.round(angle)+'°':'Window pose');
   el('Pot').style.opacity=blend(3);
   el('Night').style.opacity=night;
-  const finish=blend(6);
-  el('Lens').style.opacity=rawLens?0:finish;
   el('LensToggle').hidden=finish<1||compare;
   el('LensToggle').setAttribute('aria-pressed',rawLens);
   write(el('LensToggle'),rawLens?'Show finish':'Before lens');

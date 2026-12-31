@@ -15,7 +15,7 @@ Disable Auto tour, expand the artwork, then scrub or use the chapter buttons. Pa
 | 0:33 | Time of Day | Empty night plate, offscreen moon and candle |
 | 0:41 | Foreground → Actions → Generate a 3D mesh | Textured Hunyuan 3D 3.1 Pro |
 | 0:47.35–0:52.20 | Rotate Y | The rigid model turns in place from −178° to 0° |
-| 0:55 | Lens Finish | Vintage Anamorphic at 85%, with window and candle bloom |
+| 0:55 | Lens Finish | Vintage Anamorphic at 85%, with soft background focus and light from the window and candle |
 | 1:02 | Before lens | Pause and toggle the finish on the same night frame |
 | 1:04 | End | Hold the finished room |
 
@@ -37,3 +37,5 @@ Scrub to 0:50 to rotate the mesh in place. Press play to replay the turn.
 The renderer loads on entering The Workshop. A single textured mesh appears from the Prompt reveal through Lens Finish. Its source was the isolated artist looking toward the window. The renderer keeps the GLB pose fixed and rotates the entire model around the vertical axis between the boots. The artist and shadow stay at the same location on the floor. The 3D chapter demonstrates the workflow using the saved model. No second generation is needed.
 
 Browsers without WebGL use the isolated window-facing still with no orbit controls. Reduced motion skips the interpolated turn. The night lighting on the mesh, contact shadow, atmospheric haze and lens treatment are all live composites. The room plates and the master mesh are unchanged.
+
+Lens Finish keeps the camera and floor anchor fixed. The same strength value drives two point lights on the model and the background treatment behind its shadow. The window mask follows the panes in `empty.webp`. The Reel artwork appears only in the navigation thumbnail.

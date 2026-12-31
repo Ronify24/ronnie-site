@@ -37,9 +37,9 @@ document.addEventListener('error',({target})=>{
 <link rel="stylesheet" href="hermes.css?v=four1">
 <script defer src="hermes.js?v=four1"></script>
 <link rel="stylesheet" href="inside.css?v=flight3">
-<link rel="stylesheet" href="atelier.css?v=12">
-<script defer src="atelier.js?v=12"></script>
-<script defer src="portfolio.js?v=four1"></script>
+<link rel="stylesheet" href="atelier.css?v=14">
+<script defer src="atelier.js?v=14"></script>
+<script defer src="portfolio.js?v=workshop-reel2"></script>
 </head>
 <body>
 <header>
@@ -79,13 +79,15 @@ document.addEventListener('error',({target})=>{
         <image width="2720" height="1530" clip-path="url(#atCeramic)" filter="url(#atMatte)"/>
        </svg>
        <img id="atNight" alt="A candle glows by the brush pot in the moonlit workshop">
+       <div id="atGlass"></div>
+       <div id="atFocus"></div>
+       <div id="atLens"></div>
        <div id="atShadow"></div>
        <div id="atFigure">
         <img id="atTurn" alt="The painter looks up at the window">
         <canvas hidden id="atMesh" aria-label="Textured 3D artist"></canvas>
         <div id="atBounds"><span></span></div>
        </div>
-       <div id="atLens"></div>
        <div id="atCrop"><b>16:9</b></div>
        <div id="atPin"></div>
       </div>
@@ -529,7 +531,8 @@ document.addEventListener('error',({target})=>{
  <h2 id="atHeading">The workshop</h2>
  <p>Follow a Florentine artist from daylight to moonlight. Select a tool to revisit its settings, or pause and use Compare to see the empty room.</p>
  <p>Separate the artist from the room, change the finish on the brush pot, then turn the artist toward the moonlit window.</p>
- <p>This guided reconstruction uses Lumify interface assets and prepared images. The textured Hunyuan model rotates in place around its vertical axis. Choose Before lens to isolate the glow from the lighting change. No generation runs here.</p>
+ <p>Choose Before lens to see how the light falls on the painter and how the background softens. The camera and painter stay in place.</p>
+ <p>This guided reconstruction uses Lumify interface assets, a rotating Hunyuan model and prepared images. No generation runs here.</p>
 </dialog>
 <dialog id="hermesInfo" aria-labelledby="hermesHeading">
  <button class="circle close" aria-label="Close walkthrough notes">×</button>
