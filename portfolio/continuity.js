@@ -263,13 +263,13 @@ function createContinuity() {
  function preload(){
   if (!movie.hasAttribute('src') || movie.error) {
    if(lead){
-    capture.src='media/workflows/quartet-workspace.webp';
-    capture.nextElementSibling.src='media/workflows/quartet-start.webp';
+    capture.src='media/workflows/quartet-workspace.webp?v=quartet-01';
+    capture.nextElementSibling.src='media/workflows/quartet-start.webp?v=quartet-01';
    }
-   movie.poster = master.src = 'media/quartet.webp';
-   movie.src = 'media/jazz-swing.mp4?v=cue2';
+   movie.poster = master.src = 'media/quartet.webp?v=quartet-01';
+   movie.src = 'media/jazz-swing.mp4?v=quartet-02';
    movie.preload = 'auto';
-   rows.forEach((row,i) => row.querySelector('img').src = 'media/jazz-'+(i+1)+'.jpg?v=cue2');
+   rows.forEach((row,i) => row.querySelector('img').src = 'media/jazz-'+(i+1)+'.jpg?v=quartet-02');
    dialog.querySelectorAll('img').forEach((img,i) => img.src = rows[i+1].querySelector('img').src);
 
   }

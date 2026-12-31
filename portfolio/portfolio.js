@@ -12,7 +12,7 @@ const projects = [
   views:[]
  },
  {
-  id:'continuity', tool:'Multi Shot', label:'Cinematic Continuity', title:['Cinematic','Continuity'], credit:'Inside Lumify', thumb:'quartet',
+  id:'continuity', tool:'Multi Shot', label:'Cinematic Continuity', title:['Cinematic','Continuity'], credit:'Inside Lumify', thumb:'quartet', thumbnail:'media/quartet-thumb.webp?v=quartet-01',
   source:['quartet','Opening frame','A clarinetist exchanges a glance with the pianist'],
   story:'Follow a musical cue across five shots, from the clarinet to the full quartet.'
  },

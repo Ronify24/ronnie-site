@@ -42,7 +42,7 @@ main:has([data-project=continuity]) h1{font-size:min(5.2vw,9dvh)}
 #cutStrip,#cutSeek{position:absolute;inset:0;width:100%;height:100%;margin:0}
 #cutStrip{border-radius:4px;overflow:hidden;display:flex}
 #cutStrip span{flex:1;overflow:hidden;display:grid;place-items:center}
-#cutStrip span:before{content:"";height:100%;aspect-ratio:16/9;justify-self:center;background:url(media/jazz-swing-strip.jpg?v=cue2) var(--pos) center/1400% 100%;min-width:100%}
+#cutStrip span:before{content:"";height:100%;aspect-ratio:16/9;justify-self:center;background:url(media/jazz-swing-strip.jpg?v=quartet-02) var(--pos) center/1400% 100%;min-width:100%}
 #cutTrack:before{content:"";position:absolute;inset:0;border-radius:4px;background:linear-gradient(90deg,#04151a18 var(--time),#04151a80 var(--time));pointer-events:none;z-index:1}
 #cutStrip i{position:absolute;inset-block:0;width:3px;background:#071318}
 #cutTrack:after{z-index:2;content:"";position:absolute;top:-3px;bottom:-3px;left:var(--time);width:3px;background:var(--mint);border-radius:2px;pointer-events:none;transform:translateX(-50%)}
