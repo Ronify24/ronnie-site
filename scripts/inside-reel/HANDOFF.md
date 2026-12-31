@@ -29,7 +29,6 @@ Start `python3 scripts/preview_server.py` at the repository root. In a second te
 mkdir -p tmp/reel-v2
 cd tmp/reel-v2
 S=../../scripts/inside-reel
-node "$S/capture.cjs" title
 node "$S/capture.cjs" 0 2
 node "$S/capture.cjs" 2 4
 node "$S/capture.cjs" 4 0
@@ -38,4 +37,6 @@ python3 "$S/finish.py"
 node "$S/check.cjs"
 ```
 
-Reuse `moonlight.png` and the cap0, cap2 and cap4 folders to skip capture. The title capture uses the live Workshop at 63 seconds with the controls hidden. Check chapter timing in `build.py` and the film cues in `finish.py` after changes to the live tour. Refresh both media versions in `app.js` and the script version in `index.html` after a new export. Verify the picture, sound transitions and end stop at `/index.html#reel` before publishing. Keep the MP4 below 100 MiB.
+The poster and three-second opening card share `scripts/inside-reel/workshop.png`, a cinematic reinterpretation of the moonlit scene with fine film grain. The build adds the original typography separately. To capture the original scene for reference, run `node "$S/capture.cjs" title`. This saves the live Workshop at 63 seconds as `moonlight.png`.
+
+Reuse the cap0, cap2 and cap4 folders to skip capture. Check chapter timing in `build.py` and the film cues in `finish.py` after changes to the live tour. Refresh both media versions in `app.js` and the script version in `index.html` after a new export. Verify the picture, sound transitions and end stop at `/index.html#reel` before publishing. Keep the MP4 below 100 MiB.

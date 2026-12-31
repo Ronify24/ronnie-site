@@ -32,10 +32,8 @@ def bg():
 
 
 def slate(end):
-    im = bg()
-    if not end:
-        with Image.open("moonlight.png") as scene:
-            im.paste(scene, (0, 0), scene)
+    # Keep the typography above the film grain on both the poster and frame one.
+    im = bg() if end else Image.open(Path(__file__).with_name("workshop.png"))
     draw = ImageDraw.Draw(im)
     if end:
         draw.text((960, 509), "RONNIE CLELAND", anchor="mm", font=font(152), fill=white)
@@ -62,7 +60,7 @@ def slate(end):
         typeLine(draw, 100, 789, "ARTIST & PLATFORM ARCHITECT", 32, white, 2)
     im.save(["start.png", "end.png"][end])
     if not end:
-        im.save(assets / "inside-lumify.jpg", quality=93)
+        im.save(assets / "inside-lumify.jpg", quality=95, optimize=True)
 
 
 def data(g):
