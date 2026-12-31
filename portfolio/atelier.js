@@ -24,7 +24,7 @@ function createAtelier(){
    hint:'Let cool light filter through the high window.',result:'A candle warms the drawings on the bench.'},
   {label:'3D',title:'Generate a 3D mesh',tool:'',duration:14,rail:'Foreground',
    fields:'<div>Model</div><div><b>Hunyuan 3D 3.1 Pro · Runway</b></div><div>Textured <b>✓ PBR</b></div>',
-   action:'Review generation',hint:'Turn the artist toward the light from the window.',result:'Rotate the mesh and place the artist in the moonlight.'},
+   action:'Review generation',hint:'Rotate the artist on the Y axis.',result:'The artist now faces the moonlit window.'},
   {label:'Lens',title:'Lens Finish',tool:'MiniMax H3 Image',duration:9,rail:'Lens Finish',
    fields:'<div>Lens <b>Vintage Anamorphic</b></div><div>Focus <b>Subject Priority</b></div><div>Strength <span id="atStrength"></span><b id="atValue">85%</b></div>',
    hint:'Bloom the window and candle highlights.',result:'Compare the lens glow with the untreated night scene.'}
@@ -33,7 +33,7 @@ function createAtelier(){
  const listen=document.getElementById('ultramarineListen');
  let total=0, active=false, running=false, compare=false, index=-1, time=0, last=0, raf;
  let rawLens=false, waitingForArtist=true;
- let railOverride=null,mesh,loading,manualAngle=null,manualX=null;
+ let railOverride=null,mesh,loading,manualAngle=null;
  const buttons=steps.map((step,i)=>{
   step.start=total;
   total+=step.duration;
@@ -69,7 +69,7 @@ function createAtelier(){
   if(loading)return;
   // Never paint the window-facing fallback while the opening pose loads.
   el('Turn').hidden=true;
-  loading=import('./media/atelier/viewer.js?v=6').then(m=>m.createViewer(el('Mesh'))).then(viewer=>{
+  loading=import('./media/atelier/viewer.js?v=7').then(m=>m.createViewer(el('Mesh'))).then(viewer=>{
    mesh=viewer;
   }).catch(()=>{
    el('Turn').hidden=false;
@@ -98,7 +98,7 @@ function createAtelier(){
   const i=steps.findLastIndex(step=>time>=step.start);
   const step=steps[i], t=time-step.start, p=t/step.duration;
   if(index!==i){
-   index=i;rawLens=false;railOverride=manualAngle=manualX=null;
+   index=i;rawLens=false;railOverride=manualAngle=null;
    root.dataset.step=i;
    hud.querySelector('strong').textContent=step.title;
    hud.querySelector('span').textContent=step.tool;
@@ -123,7 +123,7 @@ function createAtelier(){
   el('Original').hidden=!compare;
   el('Compare').setAttribute('aria-pressed',compare);
   write(el('Compare'),compare?'Back to edit':'Compare');
-  const result=i===5 && t<12.15 ? (mesh?'Rotate or slide the artist. Press play to replay the move.':'Place the artist in the moonlight.') : step.result;
+  const result=i===5 && t<12.15 ? (mesh?'Drag Rotate Y to turn the model in place.':'The artist faces the moonlit window.') : step.result;
   write(el('Caption'),compare?'The original workshop before any edits.':t<end?step.hint:result);
   if(i===1)write(el('Prompt'),prompt.slice(0,Math.ceil(prompt.length*(reduced.matches?1:clamp((t-start)/3.6)))));
   if(i===6){
@@ -140,26 +140,26 @@ function createAtelier(){
   const night=blend(4),size=1-.15*blend(2);
   // Keep one mesh in the room from the very first reveal to the final grade.
   const turn=i===5?ease((t-6.35)/4.85):Number(i>5);
-  const place=manualX??turn*.45;
+  // Keep the final composition fixed throughout the walkthrough.
   const angle=manualAngle??(-178*(1-turn));
   const figure=el('Figure');
   const waiting=waitingForArtist&&!compare&&(i>1||i===1&&p>=.589);
   if(waiting)write(el('Caption'),'Loading the artist…');
   figure.style.setProperty('--dark',night);
   figure.style.opacity=el('Shadow').style.opacity=waiting?0:blend(1);
-  figure.style.transform=el('Shadow').style.transform='translateX('+place*38+'%) scale('+size+')';
+  figure.style.transform=el('Shadow').style.transform='translateX(17.1%) scale('+size+')';
   el('Bounds').hidden=compare||!(i===2&&t>2&&t<7.6||i===5&&t>5.8&&t<12.7);
   if(i===2)write(el('Size'),Math.round(size*100)+'%');
   const view3D=i===5&&!compare&&t>=6.25&&t<=12.15;
   if(mesh&&blend(1)>0){
-   mesh.draw(angle,night,turn);
+   mesh.draw(angle,night);
    el('Mesh').hidden=false;
   }
   el('Turn').style.filter='brightness('+(1-.28*night)+') saturate(.8)';
   el('Shadow').style.setProperty('--dark',night);
   el('Shadow').style.setProperty('--spread',Math.abs(Math.cos((angle-45)*Math.PI/180)));
   el('Orbit').hidden=!view3D||!mesh;
-  if(view3D){el('Yaw').value=angle;el('Position').value=place*100;}
+  if(view3D)el('Yaw').value=angle;
   write(el('Bounds').firstChild,i===2?'Artist · '+Math.round(size*100)+'%':mesh?'Y '+Math.round(angle)+'°':'Window pose');
   el('Pot').style.opacity=blend(3);
   el('Night').style.opacity=night;
@@ -179,7 +179,6 @@ function createAtelier(){
  el('LensToggle').onclick=()=>{pause();rawLens=!rawLens;render();};
  el('Expand').onclick=()=>{pause();railOverride=!el('Rail').classList.contains('expanded');render();};
  el('GenerateMesh').onclick=()=>{time=steps[5].start+3.3;render();play();};
- el('Position').oninput=()=>{pause();manualX=el('Position').valueAsNumber/100;render();};
  el('Yaw').oninput=()=>{pause();manualAngle=el('Yaw').valueAsNumber;render();};
  function pause(){
   running=false;
@@ -200,8 +199,8 @@ function createAtelier(){
   if(running||!active||document.hidden||document.querySelector('dialog[open]:not(#large)'))return;
   if(time>=total)time=0;
   rawLens=false;
-  if(manualAngle!==null||manualX!==null){
-   manualAngle=manualX=null;
+  if(manualAngle!==null){
+   manualAngle=null;
    time=steps[5].start+6.25;
   }
   compare=false;
@@ -216,7 +215,7 @@ function createAtelier(){
  function jump(n){
   pause();
   compare=false;
-  manualX=manualAngle=railOverride=null;
+  manualAngle=railOverride=null;
   time=steps[n].start;
   render();
   play();
@@ -225,7 +224,7 @@ function createAtelier(){
  el('Replay').onclick=()=>jump(0);
  el('Next').onclick=()=>jump((index+1)%steps.length);
  el('Compare').onclick=()=>{pause();compare=!compare;render();};
- seek.oninput=()=>{pause();time=seek.valueAsNumber;compare=rawLens=false;manualX=manualAngle=railOverride=null;render();};
+ seek.oninput=()=>{pause();time=seek.valueAsNumber;compare=rawLens=false;manualAngle=railOverride=null;render();};
  apply.onclick=()=>{
   time=steps[index].start+(index===5?5.45:steps[index].duration*.58);
   render();

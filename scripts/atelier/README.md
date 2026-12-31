@@ -14,7 +14,7 @@ Disable Auto tour, expand the artwork, then scrub or use the chapter buttons. Pa
 | 0:24 | Material | Original 2720 × 1530 pixels, SVG mask in portfolio/index.html |
 | 0:33 | Time of Day | Empty night plate, offscreen moon and candle |
 | 0:41 | Foreground → Actions → Generate a 3D mesh | Textured Hunyuan 3D 3.1 Pro |
-| 0:47.35–0:52.20 | Rotate Y and Move X | One continuous turn from −178° to 0°, X from 0 to 45 |
+| 0:47.35–0:52.20 | Rotate Y | The rigid model turns in place from −178° to 0° |
 | 0:55 | Lens Finish | Vintage Anamorphic at 85%, with window and candle bloom |
 | 1:02 | Before lens | Pause and toggle the finish on the same night frame |
 | 1:04 | End | Hold the finished room |
@@ -32,8 +32,8 @@ npm install --prefix artifacts/local-only/atelier/tools --ignore-scripts --no-au
 sh scripts/atelier/build.sh
 ```
 
-Scrub to 0:50 to rotate the mesh or move it along the floor. Press play to restore the authored movement.
+Scrub to 0:50 to rotate the mesh in place. Press play to replay the turn.
 
-The renderer loads on entering The Workshop. A single textured mesh appears from the Prompt reveal through Lens Finish. Its source was the isolated artist looking toward the window. The vertex shader in scripts/atelier/viewer.js turns the head and torso and offsets each boot during the pivot. The two floor compensation constants are the turn in radians (178°) and travel in body heights (0.45 × 0.38 × 2/3 ÷ 0.85). Update them if the angle, translation or scale changes. The 3D chapter demonstrates the workflow using the saved model. No second generation is needed.
+The renderer loads on entering The Workshop. A single textured mesh appears from the Prompt reveal through Lens Finish. Its source was the isolated artist looking toward the window. The renderer keeps the GLB pose fixed and rotates the entire model around the vertical axis between the boots. The artist and shadow stay at the same location on the floor. The 3D chapter demonstrates the workflow using the saved model. No second generation is needed.
 
 Browsers without WebGL use the isolated window-facing still with no orbit controls. Reduced motion skips the interpolated turn. The night lighting on the mesh, contact shadow, atmospheric haze and lens treatment are all live composites. The room plates and the master mesh are unchanged.

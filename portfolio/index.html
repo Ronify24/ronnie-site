@@ -38,7 +38,7 @@ document.addEventListener('error',({target})=>{
 <script defer src="hermes.js?v=references"></script>
 <link rel="stylesheet" href="inside.css?v=flight3">
 <link rel="stylesheet" href="atelier.css?v=12">
-<script defer src="atelier.js?v=11"></script>
+<script defer src="atelier.js?v=12"></script>
 <script defer src="portfolio.js?v=atelier2"></script>
 </head>
 <body>
@@ -96,7 +96,7 @@ document.addEventListener('error',({target})=>{
        <button id="atApply"></button>
       </div>
       <div id="atActions" hidden><span>☷  Actions</span><button id="atGenerateMesh">Generate a 3D mesh</button></div>
-      <div id="atOrbit" hidden><label>Rotate Y <input id="atYaw" type="range" min="-180" max="180" value="0"></label><label>Move X <input id="atPosition" type="range" min="-30" max="115" value="0"></label></div>
+      <div id="atOrbit" hidden><label>Rotate Y <input id="atYaw" type="range" min="-180" max="180" value="0"></label></div>
       <button id="atLensToggle" hidden>Before lens</button>
       <div id="atOriginal" hidden>Original · artroom.png</div>
      </div>
@@ -545,7 +545,7 @@ document.addEventListener('error',({target})=>{
  <h2 id="atHeading">The workshop</h2>
  <p>Follow a Florentine artist from daylight to moonlight. Select a tool to revisit its settings, or pause and use Compare to see the empty room.</p>
  <p>Separate the artist from the room, change the finish on the brush pot, then turn the artist toward the moonlit window.</p>
- <p>This guided reconstruction uses Lumify interface assets and prepared images. One textured Hunyuan mesh carries the artist through the turn. Choose Before lens to isolate the glow from the lighting change. No generation runs here.</p>
+ <p>This guided reconstruction uses Lumify interface assets and prepared images. The textured Hunyuan model rotates in place around its vertical axis. Choose Before lens to isolate the glow from the lighting change. No generation runs here.</p>
 </dialog>
 <dialog id="hermesInterface" aria-labelledby="hermesInterfaceTitle">
  <button class="circle close" aria-label="Close Lumify interface">×</button>
