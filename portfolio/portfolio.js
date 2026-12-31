@@ -26,7 +26,7 @@ const projects = [
   story:'Separate one frame into six layers and a rebuilt background.'
  },
  {
-  id:'light', tool:'Living LookDev', label:'Living Motion', title:['Living','Motion'], credit:'Inside Lumify', thumb:'first-light',
+  id:'light', tool:'Living LookDev', label:'Light in Motion', title:['Light in','Motion'], credit:'Inside Lumify', thumb:'first-light',
   story:'Follow the eclipse, then move the sun through a forest to light a white stag.'
  },
  {
@@ -960,7 +960,7 @@ document.addEventListener('touchend', event => {
  start = null;
 });
 function openPortfolioLink(){
- const hash=location.hash==='#light-in-motion' ? '#living-motion' : location.hash;
+ const hash=location.hash==='#living-motion' ? '#light-in-motion' : location.hash;
  show(Math.max(0,projects.findIndex(item=>sectionHash(item)===hash)));
 }
 window.addEventListener('hashchange',openPortfolioLink);
