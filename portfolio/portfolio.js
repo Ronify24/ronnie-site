@@ -2,14 +2,14 @@
 
 const projects = [
  {
+  id:'cinema', tool:'Canvas Edit', slug:'from-concept-to-cinema', label:'The Workshop', title:['The','Workshop'],
+  credit:'Inside Lumify', thumb:'atelier', thumbnail:'media/atelier/thumb.webp?v=2',
+  story:'Follow a Florentine painter from daylight to moonlight. Separate him from the room and turn him toward the window.'
+ },
+ {
   id:'world', label:'World View', tool:'World View', title:['Spatial','Camera'], credit:'Inside Lumify', thumb:'world-0',
   story:'Orbit, crane and dolly from one frame. Generate what the camera reveals.',
   views:[]
- },
- {
-  id:'layers', label:'Living Layers', tool:'LumiLayers', title:['Layer','Extraction'], credit:'Inside Lumify', thumb:'breakwater',
-  source:['breakwater','Source','A tiger leaps through a flooded temple as egrets take flight'],
-  story:'Separate one frame into six layers and a rebuilt background.'
  },
  {
   id:'continuity', tool:'Multi Shot', label:'Cinematic Continuity', title:['Cinematic','Continuity'], credit:'Inside Lumify', thumb:'quartet',
@@ -17,27 +17,27 @@ const projects = [
   story:'Follow a musical cue across five shots, from the clarinet to the full quartet.'
  },
  {
+  id:'sparks', label:'Sparks', tool:'Sparks', title:['Story','to Film'], credit:'Inside Lumify', thumb:'beulah', thumbnail:'media/beulah/thumb.jpg',
+  story:'Sketch a character. Direct the action. Watch her fly.'
+ },
+ {
+  id:'layers', label:'Living Layers', tool:'LumiLayers', title:['Layer','Extraction'], credit:'Inside Lumify', thumb:'breakwater',
+  source:['breakwater','Source','A tiger leaps through a flooded temple as egrets take flight'],
+  story:'Separate one frame into six layers and a rebuilt background.'
+ },
+ {
+  id:'light', tool:'Living LookDev', label:'Living Motion', title:['Living','Motion'], credit:'Inside Lumify', thumb:'first-light',
+  story:'Follow the eclipse, then move the sun through a forest to light a white stag.'
+ },
+ {
   id:'director', label:'Creative Direction', slug:'directors-pass', tool:'Director Pass', title:['Creative','Direction'], credit:'Inside Lumify', thumb:'desserts',
   source:['desserts','Source','A raccoon chef reaches for a tipping cake'],
   story:'Replace the icing across a moving shot. Keep the timing of the catch.'
  },
  {
-  id:'light', tool:'Living LookDev', label:'Light in Motion', title:['Light in','Motion'], credit:'Inside Lumify', thumb:'first-light',
-  story:'Follow the eclipse, then move the sun through a forest to light a white stag.'
- },
- {
-  id:'sparks', label:'Sparks', tool:'Sparks', title:['Story','to Film'], credit:'Inside Lumify', thumb:'beulah', thumbnail:'media/beulah/thumb.jpg',
-  story:'Sketch a character. Direct the action. Watch her fly.'
- },
- {
   id:'hermes', tool:'Hermes', label:'Intelligent Art Direction', title:['Intelligent','Art Direction'],
   credit:'Inside Lumify', thumb:'hermes', thumbnail:'media/hermes/parade/thumb.jpg',
   story:'Carry the glow of a passing float through six shots.'
- },
- {
-  id:'cinema', tool:'Canvas Edit', slug:'from-concept-to-cinema', label:'The Workshop', title:['The','Workshop'],
-  credit:'Inside Lumify', thumb:'atelier', thumbnail:'media/atelier/thumb.webp?v=2',
-  story:'Follow a Florentine painter from daylight to moonlight. Separate him from the room and turn him toward the window.'
  }
 ];
 
@@ -81,7 +81,7 @@ const shots = [
   alt:'The full whale banks above the clouds beside the girl and the curving viaduct'},
 ];
 // One source of truth for the timeline, camera pad and full-size plates.
-projects[0].views = shots.map(({id,label,alt,assets})=>[assets?.result || id,label,alt]);
+projects.find(project=>project.id==='world').views = shots.map(({id,label,alt,assets})=>[assets?.result || id,label,alt]);
 review.querySelector('b').textContent = shots.length;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const settings = get('#settings');
@@ -261,7 +261,6 @@ function openDesk(time){
 function closeDesk(){
  if(!setup)return;
  setup=false;
- setOpening(false);
  cancelAnimationFrame(deskTick);
  desk.pause();
  desk.hidden=true;
@@ -275,6 +274,20 @@ function finishDesk(){
  if(!setup)return;
  closeDesk();
  if(wantsPlayback)playCapture();
+}
+// Play the title once on entry. Its clock is independent of the study's
+// transport so pausing or scrubbing cannot hide the article or replay the intro.
+let openingFrame;
+function openTourTitle(){
+ const start=performance.now();
+ function animate(now){
+  const t=(now-start)/1000;
+  const opening=t<intro && !reducedMotion.matches;
+  setOpening(opening,t);
+  if(opening)openingFrame=requestAnimationFrame(animate);
+  else if(large.open)cueTitle();
+ }
+ animate(start);
 }
 function setOpening(active,t=0){
  const root=document.body;
@@ -322,10 +335,7 @@ function renderDesk(){
  if(t>=lead)return finishDesk();
  setProgress(t);
  const fade=matchFraming(t);
- const opening=!reducedMotion.matches && t<intro;
- if(!opening && document.body.classList.contains('opening') && large.open)cueTitle();
- setOpening(opening,t);
- desk.style.opacity=opening ? smooth((t+.08)/1.12) : 1-fade;
+ desk.style.opacity=1-fade;
 
  // Match the lens and orbit adjustments visible in the screen recording.
  const moveTime=t-intro;
@@ -686,6 +696,9 @@ document.addEventListener('visibilitychange',()=>{
 setTour(!reducedMotion.matches);
 
 function show(i) {
+ const firstVisit=!current;
+ cancelAnimationFrame(openingFrame);
+ setOpening(false);
  studies[current?.id]?.player.leave();
  pauseCapture();
  closeDesk();
@@ -713,11 +726,14 @@ function show(i) {
   nav.scrollBy({left:offset + (card.offsetWidth - nav.clientWidth)/2, behavior:reducedMotion.matches?'instant':'smooth'});
  }
  update(true);
+ if(firstVisit && i===0 && !reducedMotion.matches)openTourTitle();
  studies[current.id]?.player.enter(touring);
  if (current.id === 'world') {
   manual = '';
   capture.currentTime = 0;
-  if(touring || !reducedMotion.matches)openDesk(0);
+  // The recording's first five seconds held the former title. Setup
+  // still replays the full recording, including that opening hold.
+  if(touring || !reducedMotion.matches)openDesk(firstVisit ? 0 : intro);
   syncPlayer();
   if (!document.hidden && (touring || !reducedMotion.matches)) playCapture();
  }
@@ -944,7 +960,8 @@ document.addEventListener('touchend', event => {
  start = null;
 });
 function openPortfolioLink(){
- show(Math.max(0,projects.findIndex(item=>sectionHash(item)===location.hash)));
+ const hash=location.hash==='#light-in-motion' ? '#living-motion' : location.hash;
+ show(Math.max(0,projects.findIndex(item=>sectionHash(item)===hash)));
 }
 window.addEventListener('hashchange',openPortfolioLink);
 openPortfolioLink();
