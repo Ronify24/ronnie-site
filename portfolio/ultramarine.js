@@ -103,9 +103,9 @@ function createUltramarine(){
   for(const name of ['playing','seeked'])film.addEventListener(name,sync);
   function sound(value){
    on=value;film.muted=!on||solo>=0;
-   document.getElementById('jazzFilm').muted=!on;
+   for(const id of ['jazzFilm','sparkFilm'])document.getElementById(id).muted=!on;
    listen.setAttribute('aria-checked',String(on));
-   listen.title=on?'Mute portfolio audio':'Enable audio for the jazz quartet and the Audio Studio film';
+   listen.title=on?'Mute portfolio audio':'Enable audio for the jazz quartet, Beulah and the Audio Studio film';
    listen.querySelector('span').textContent=on?'Audio on':'Audio off';
    el('Speaker').setAttribute('d',on?'M16 8q4 4 0 8m3-11q7 7 0 14':'M16 9l6 6m0-6-6 6');
    if(!on)hold();else sync();

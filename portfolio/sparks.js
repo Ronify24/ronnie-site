@@ -7,7 +7,7 @@ function createSparks(){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const beats=['A shadow crosses the farm','Who ordered a sheepdog?','Meet Beulah','Round them up!','Look, no paws!','Home by sunset'];
  const directions=[
-  ['Push in','Natural','Relaxed','Heads pop up across the meadow.'],
+  ['Push in','Natural','Relaxed','One sheep hops a beat late.'],
   ['Hold','Expressive','Balanced','One slow side-eye. Keep chewing.'],
   ['Follow','Expressive','Energetic','Beulah spots her flock and banks low.'],
   ['Follow','Dramatic','Energetic','The flock bounces into line.'],
@@ -22,7 +22,7 @@ function createSparks(){
  const featured=[1,4];
  let inspection=null;
  const images=beats.map((_,i)=>root+'panel'+(i+1)+'.webp');
- const scenes=beats.map((_,i)=>root+'scene'+(i+1)+'.webp?v=kling45');
+ const scenes=beats.map((_,i)=>root+'scene'+(i+1)+'.webp?v=prop45');
  const sketch=el('Sketch'), controls=el('Direction');
  const fields=['Camera','Acting','Pace'].map(label=>{
   const dt=document.createElement('dt'),dd=document.createElement('dd');
@@ -41,7 +41,7 @@ function createSparks(){
  }
  function preload(){
   if(preloadTask)return preloadTask;
-  film.poster=root+'opening.jpg?v=kling45';film.src=root+'flight.mp4?v=kling45';film.preload='auto';
+  film.poster=root+'opening.jpg?v=hybrid1';film.src=root+'flight.mp4?v=distance4';film.preload='auto';
   el('Cuts').querySelectorAll('img').forEach(img=>img.src=img.dataset.src);
   [...sketch.children].slice(0,2).forEach((img,i)=>img.src=root+(i?'paint':'pencil')+'.webp');
   preloadTask=Promise.allSettled([...images,...scenes].map(path=>{
@@ -136,7 +136,12 @@ function createSparks(){
   if(phase===2&&inspection!==null)return jump(times[3]+cuts[inspection],true);
   running=true;clock=performance.now();
   toggle.textContent='Ⅱ';toggle.setAttribute('aria-label','Pause walkthrough');
-  if(phase===3)film.play().catch(e=>{if(e.name!=='AbortError')pause()});
+  if(phase===3)film.play().catch(e=>{
+   if(e.name==='NotAllowedError'&&active&&running&&!film.muted){
+    document.getElementById('ultramarineListen').click();
+    film.play().catch(pause);
+   }else if(e.name!=='AbortError')pause();
+  });
   cancelTick();schedule();
  }
  function tick(now,frame){
