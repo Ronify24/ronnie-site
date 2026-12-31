@@ -85,11 +85,11 @@ function createLightStudy() {
  ];
  // Per-frame mean luma measured on a 256 × 144 area-downsample of the saved clip.
  const samples = [{"label":"Frame","x":0.5,"y":0.5,"dx":1,"dy":1,"trace":[27.4,27.5,27.5,27.6,27.6,27.6,27.6,27.7,27.6,27.7,27.7,27.7,27.7,27.7,27.7,27.7,27.6,27.6,27.6,27.6,27.5,27.5,27.4,27.4,27.1,26.9,26.8,26.5,26.3,26.1,25.8,25.6,25.1,24.7,24.2,23.8,23.2,22.6,22,21.3,20.5,19.9,19.1,18.6,17.9,17.4,16.9,16.6,16.3,16,15.9,15.8,15.7,15.6,15.6,15.5,15.5,15.5,15.5,15.5,15.5,15.5,15.5,15.5,15.4,15.4,15.4,15.4,15.4,15.5,15.5,15.5,15.5,15.5,15.5,15.5,15.5,15.4,15.5,15.4,15.5,15.5,15.5,15.6,15.7,15.8,16.1,16.3,16.9,17.3,17.9,18.4,19,19.6,20.3,20.9,21.8,22.4,23,23.6,24.1,24.6,25.3,25.7,26.3,26.8,27.3,27.7,28.1,28.3,28.6,28.8,29.2,29.5,29.8,30,30.1,30.3,30.6,30.7,31,31.1,31.3,31.4,31.5,31.6,31.7,31.7,31.9,31.9,31.9,31.9,32,32,32,32,32.1,32.1,32.2,32.2,32.2,32.3,32.3,32.3,32.4,32.5,32.5,32.5,32.6,32.6,32.7,32.7,32.7,32.7,32.8,32.7,32.8,32.8,32.8,32.7,32.7,32.7,32.7,32.6,32.6,32.6,32.6,32.5,32.5,32.4,32.4,32.4,32.4,32.3,32.3,32.3,32.3,32.3,32.3,32.3,32.2,32.3,32.3,32.3,32.2,32.2,32.2,32.2,32.3,32,32.4,32.4]},{"label":"Rider","x":0.318,"y":0.682,"dx":0.111,"dy":0.268,"trace":[28.3,28.4,28.5,28.6,28.6,28.6,28.6,28.6,28.5,28.4,28.3,28.2,27.9,27.8,27.7,27.6,27.5,27.4,27.4,27.3,27.2,27.2,27.1,27.1,26.8,26.8,26.6,26.6,26.3,26.2,25.9,25.7,25.4,25.2,24.7,24.2,23.5,22.6,21.3,20.3,18.9,17.6,16.3,15.3,14.3,13.5,12.7,12.1,11.5,11.1,10.7,10.4,10.2,10,9.9,9.8,9.8,9.7,9.7,9.6,9.7,9.6,9.6,9.6,9.4,9.4,9.4,9.4,9.4,9.4,9.4,9.4,9.4,9.4,9.4,9.6,9.5,9.6,9.6,9.6,9.7,9.7,9.8,9.8,9.8,9.9,9.8,9.7,9.8,9.7,9.8,9.9,9.9,9.8,9.9,9.9,10.1,10.1,10.2,10.3,10.3,10.4,10.5,10.5,10.9,11,11.2,11.3,11.5,11.6,11.6,11.6,11.9,12,12.2,12.3,12.7,13.4,14.2,15.1,16.2,17.3,18.2,18.7,19.1,19.5,19.9,20.2,20.7,21.1,21.5,21.8,22.1,22.4,22.6,22.8,22.9,22.9,23.1,23.2,23.3,23.4,23.5,23.6,23.8,23.9,24.1,24.1,24.3,24.4,24.7,25,25.7,26.3,27.1,27.7,28.3,28.9,29.5,30,30.6,31.2,31.8,32.1,32.2,32.3,32.3,32.3,31.8,31.5,31,30.6,30,29.5,29.2,28.9,28.7,28.5,28.4,28.1,27.8,27.7,27.5,27.3,27.1,27.1,27.1,26.9,26.8,26.7,26.7,26.7]},{"label":"Stone","x":0.89,"y":0.385,"dx":0.107,"dy":0.52,"trace":[24.2,24.3,24.3,24.3,24.3,24.3,24.3,24.3,24.3,24.4,24.4,24.4,24.3,24.4,24.4,24.4,24.3,24.4,24.3,24.3,24.3,24.3,24.3,24.3,24.1,24.1,24.1,24,23.9,23.8,23.7,23.5,22.9,22.6,22,21.7,21,20.3,19.5,18.4,17,15.6,14.3,13.2,11.7,10.8,10.5,10.3,10.2,10.1,10.1,10.1,10.1,10.1,10.1,10.1,10.1,10.1,10.1,10.1,10.1,10.1,10.1,10.1,10,10,10,10,10,10,10.1,10.1,10.2,10.1,10.1,10.3,10.1,10.1,10.1,10,10.2,10.2,10.2,10.3,10.6,11.3,12.3,13.7,15.6,17.1,19.1,20.6,22.2,23.9,25.5,26.9,28.3,29,29.9,30.2,30.6,30.5,30.9,30.8,30.5,30,30.2,29.6,28.9,27.7,27.6,26.9,26.9,26.7,27,27,26.9,26.5,26.7,26.5,26.7,26.7,26.8,26.8,26.7,26.7,26.7,26.7,26.9,26.9,27,26.9,26.9,26.9,27,27,27,27,27.1,27,27,27,27,27,27.1,27.1,27.1,27,27.1,27,27,27,27.1,27.1,27.1,27,27.1,27,27,26.9,27.1,27.1,27.1,27.1,27,27,27.1,27,27.1,27.1,27.1,27,27,27.1,27,27,27,27.1,27,27,27,26.9,26.9,26.9,26.8,26.6,26.7,26.7,26.8,25.7,26.8,26.8]},{"label":"Dust","x":0.59,"y":0.685,"dx":0.145,"dy":0.24,"trace":[35.7,35.7,35.7,35.7,35.7,35.7,35.7,35.7,35.7,35.7,35.7,35.7,35.7,35.7,35.6,35.6,35.6,35.5,35.5,35.5,35.4,35.4,35.3,35.3,35.1,35.1,35,34.9,34.7,34.7,34.6,34.5,34.3,34.2,34,33.8,33.6,33.6,33.4,33.1,33,32.8,32.5,32.4,32.2,32.1,31.9,31.9,31.7,31.6,31.6,31.5,31.5,31.5,31.5,31.5,31.5,31.5,31.5,31.5,31.5,31.5,31.5,31.5,31.5,31.5,31.5,31.4,31.5,31.5,31.5,31.5,31.5,31.4,31.4,31.4,31.4,31.3,31.3,31.3,31.5,31.5,31.4,31.4,31.5,31.4,31.4,31.3,31.7,31.7,31.7,31.7,31.9,31.9,32,31.9,32.4,32.5,32.7,32.8,33,33.2,33.6,34.3,36.1,38.3,40.6,42.9,45.2,47.4,49.3,50.7,51.8,52.5,52.9,53.5,53.8,54.6,55.2,55.8,56.7,57.1,57.5,57.8,58.1,58.4,58.6,58.7,59,58.8,58.3,57.7,57.2,56.7,56.1,55.6,55.1,54.4,54,53.7,53.5,53.3,53,52.6,52.3,51.9,51.6,51.2,51,50.9,50.9,51,50.9,50.8,50.8,50.6,50.5,50.4,50.4,50.3,50.2,50,49.8,49.6,49.3,49,48.8,48.6,48.4,48.2,48.1,48,47.9,47.9,47.7,47.6,47.4,47.3,47.1,47,46.9,46.8,46.7,46.6,46.6,46.4,46.4,46.3,46.3,46.1,46.1,46.1]}];
- // Normalized source + aim coordinates submitted to Lumify's Shift Light workflow.
+ // Normalized sun and aim points for the three forest previews.
  const positions = [
-  {id:'west',name:'West',points:[.045,.45,.32,.72]},
-  {id:'horizon',name:'Horizon',points:[.52,.49,.32,.84]},
-  {id:'east',name:'East',points:[.73,.27,.19,.48]}
+  {id:'west',name:'West',points:[.12,.23,.31,.43]},
+  {id:'horizon',name:'Horizon',points:[.51,.59,.36,.68]},
+  {id:'east',name:'East',points:[.86,.07,.44,.38]}
  ];
  let active=false, mode='sweep', frame=0, area=0, chapter=-1, view='guide', preset=0, custom=false;
  let aimNext=false, points, tickId, resume=false, tour=false, pausedTour=false, timer, drag=null, loadPromise;
@@ -129,7 +129,7 @@ function createLightStudy() {
   const b=button(el('Positions'),p.name,()=>placement(i,true));
   const thumb=new Image(),still=new Image();
   thumb.alt='';
-  still.alt=p.name+' light placement rendered by Shift Light';
+  still.alt='White stag in the flooded forest · '+p.name+' light';
   previews.push(thumb);
   plates.push(still);
   el('Plates').append(still);
@@ -138,10 +138,10 @@ function createLightStudy() {
  });
  function load() {
   if(loadPromise) return;
-  el('Base').src='media/first-light.webp';
+  el('Base').src='media/stag-source.webp';
   positions.forEach(({id},i)=>{
-   previews[i].src='media/shift-'+id+'-thumb.webp'+(id==='west'?'?v=side2':'');
-   plates[i].src='media/shift-'+id+'.webp'+(id==='west'?'?v=side2':'');
+   previews[i].src='media/stag-'+id+'-thumb.webp';
+   plates[i].src='media/stag-'+id+'.webp';
    plates[i].onload=()=>{ if(mode==='shift' && preset===i) setView(view); };
    plates[i].onerror=()=>{ if(mode==='shift' && preset===i) el('Note').textContent='Placement unavailable'; };
   });
@@ -294,7 +294,7 @@ function createLightStudy() {
   el('Ray').style.visibility=aimNext?'hidden':'visible';
   if(aimNext) el('Angle').textContent='—';
   el('State').textContent=custom?'Custom guide':positions[preset].name+' light';
-  el('Note').textContent=view==='source'?'Original frame':view==='result'?'Shift Light · 2K result':aimNext?'Tap the scene to aim the ray':custom?'Guide only · Reset for result':'Place light · Drag to adjust';
+  el('Note').textContent=view==='source'?'Original frame':view==='result'?'Shift Light · '+positions[preset].name+' preview':aimNext?'Tap the scene to aim the ray':custom?'Guide only · Reset for result':'Place light · Drag to adjust';
  }
  function placement(i,showResult,auto=false) {
   const previous=mode==='shift' && view==='result' && preset!==i ? plates[preset] : null;
@@ -394,7 +394,7 @@ function createLightStudy() {
  }
  el('Info').onclick=info;
  el('Try').onclick=()=>{resume=pausedTour=false;dialog.close();placement(0,true);};
- el('Explanation').textContent='Choose a saved position to see the finished lighting. Drag either point to preview a new direction.';
+ el('Explanation').textContent='Choose West, Horizon or East to see the light move across the stag and its reflection. In Guide, drag either point to plan a new direction.';
  function preload(){
   load();
   if(!film.hasAttribute('src')){

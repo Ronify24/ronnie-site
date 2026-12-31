@@ -23,7 +23,7 @@ const projects = [
  },
  {
   id:'light', tool:'Living LookDev', label:'Light in Motion', title:['Light in','Motion'], credit:'Inside Lumify', thumb:'first-light',
-  story:'Watch the eclipse change the light, then move its source across the scene.'
+  story:'Follow the eclipse, then move the sun through a forest to light a white stag.'
  },
  {
   id:'sparks', label:'Sparks', tool:'Sparks', title:['Story','to Film'], credit:'Inside Lumify', thumb:'beulah', thumbnail:'media/beulah/thumb.jpg',
