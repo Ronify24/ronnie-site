@@ -2164,6 +2164,14 @@ body:has(.workspace-scene.is-maximized) { overflow:hidden; }
   }
   .document-actions svg { width:32px; height:32px; padding:7px; }
 }
+@media(max-width:405px) {
+  .document-actions a { padding:5px 5px 5px 12px; gap:6px; font-size:13px; }
+  .document-actions svg { width:28px; height:28px; padding:6px; }
+}
+@media(max-width:359px) {
+  .document-actions a { justify-content:center; padding-inline:12px; }
+  .document-actions svg { display:none; }
+}
 
 /* Warm, readable accents over the launch artwork. */
 #panel-overview .scene-topline > .micro,
